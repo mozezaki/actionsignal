@@ -1,0 +1,129 @@
+{
+  "n": 54,
+  "class_counts": {
+    "suspicious_activity": 6,
+    "subscription_renewal": 6,
+    "price_increase": 6,
+    "failed_payment": 6,
+    "refund_update": 6,
+    "low_balance": 6,
+    "promotion": 6,
+    "routine_financial": 6,
+    "non_financial": 6
+  },
+  "split_counts": {
+    "train": 36,
+    "validation": 18
+  },
+  "review_counts": {
+    "pending": 54
+  },
+  "word_lengths": {
+    "min": 10,
+    "median": 15.0,
+    "max": 21
+  },
+  "lengths": [
+    19,
+    16,
+    17,
+    18,
+    17,
+    18,
+    14,
+    14,
+    18,
+    17,
+    21,
+    15,
+    17,
+    17,
+    14,
+    17,
+    13,
+    17,
+    16,
+    11,
+    15,
+    13,
+    14,
+    15,
+    17,
+    16,
+    14,
+    15,
+    16,
+    15,
+    11,
+    13,
+    14,
+    14,
+    12,
+    18,
+    15,
+    13,
+    16,
+    16,
+    19,
+    14,
+    11,
+    12,
+    12,
+    14,
+    13,
+    16,
+    15,
+    13,
+    10,
+    13,
+    10,
+    10
+  ],
+  "label_by_channel": {
+    "suspicious_activity": {
+      "sms": 3,
+      "email": 3
+    },
+    "subscription_renewal": {
+      "sms": 3,
+      "email": 3
+    },
+    "price_increase": {
+      "sms": 3,
+      "email": 3
+    },
+    "failed_payment": {
+      "sms": 3,
+      "email": 3
+    },
+    "refund_update": {
+      "sms": 3,
+      "email": 3
+    },
+    "low_balance": {
+      "sms": 3,
+      "email": 3
+    },
+    "promotion": {
+      "sms": 3,
+      "email": 3
+    },
+    "routine_financial": {
+      "sms": 3,
+      "email": 3
+    },
+    "non_financial": {
+      "sms": 3,
+      "email": 3
+    }
+  },
+  "issues": [],
+  "near_duplicates": [],
+  "limits": [
+    "No real-data realism comparison yet.",
+    "Word counts are not model-token counts.",
+    "Jaccard is a screening heuristic, not a semantic-duplicate guarantee.",
+    "Human label correctness is not established while review is pending.",
+    "Check class-specific vocabulary and other shortcuts on the expanded batch."
+  ]
+}

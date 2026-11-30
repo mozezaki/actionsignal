@@ -1,0 +1,1640 @@
+[
+  {
+    "batch_id": "generic_000",
+    "arm": "generic",
+    "group_id": "api_scenario_000",
+    "split": "train",
+    "attributes": {
+      "channel": "sms",
+      "tone": "formal",
+      "merchant": "Cedar",
+      "amount": 12,
+      "timing": "tomorrow"
+    },
+    "specs": [
+      {
+        "id": "generic_000_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_000_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_000_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_000_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_000_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_000_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_000_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_000_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_000_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "generic_001",
+    "arm": "generic",
+    "group_id": "api_scenario_001",
+    "split": "train",
+    "attributes": {
+      "channel": "email",
+      "tone": "plain",
+      "merchant": "Harbor",
+      "amount": 25,
+      "timing": "in three days"
+    },
+    "specs": [
+      {
+        "id": "generic_001_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_001_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_001_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_001_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_001_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_001_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_001_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_001_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_001_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "generic_002",
+    "arm": "generic",
+    "group_id": "api_scenario_002",
+    "split": "train",
+    "attributes": {
+      "channel": "app",
+      "tone": "concise",
+      "merchant": "Maple",
+      "amount": 48,
+      "timing": "next month"
+    },
+    "specs": [
+      {
+        "id": "generic_002_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_002_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_002_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_002_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_002_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_002_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_002_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_002_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_002_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "generic_003",
+    "arm": "generic",
+    "group_id": "api_scenario_003",
+    "split": "train",
+    "attributes": {
+      "channel": "sms",
+      "tone": "formal",
+      "merchant": "Summit",
+      "amount": 73,
+      "timing": "tomorrow"
+    },
+    "specs": [
+      {
+        "id": "generic_003_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_003_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_003_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_003_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_003_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_003_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_003_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_003_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_003_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "generic_004",
+    "arm": "generic",
+    "group_id": "api_scenario_004",
+    "split": "train",
+    "attributes": {
+      "channel": "email",
+      "tone": "plain",
+      "merchant": "Cedar",
+      "amount": 12,
+      "timing": "in three days"
+    },
+    "specs": [
+      {
+        "id": "generic_004_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_004_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_004_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_004_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_004_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_004_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_004_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_004_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_004_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "generic_005",
+    "arm": "generic",
+    "group_id": "api_scenario_005",
+    "split": "train",
+    "attributes": {
+      "channel": "app",
+      "tone": "concise",
+      "merchant": "Harbor",
+      "amount": 25,
+      "timing": "next month"
+    },
+    "specs": [
+      {
+        "id": "generic_005_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_005_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_005_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_005_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_005_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_005_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_005_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_005_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_005_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "generic_006",
+    "arm": "generic",
+    "group_id": "api_scenario_006",
+    "split": "train",
+    "attributes": {
+      "channel": "sms",
+      "tone": "formal",
+      "merchant": "Maple",
+      "amount": 48,
+      "timing": "tomorrow"
+    },
+    "specs": [
+      {
+        "id": "generic_006_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_006_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_006_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_006_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_006_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_006_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_006_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_006_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_006_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "generic_007",
+    "arm": "generic",
+    "group_id": "api_scenario_007",
+    "split": "train",
+    "attributes": {
+      "channel": "email",
+      "tone": "plain",
+      "merchant": "Summit",
+      "amount": 73,
+      "timing": "in three days"
+    },
+    "specs": [
+      {
+        "id": "generic_007_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_007_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_007_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_007_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_007_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_007_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_007_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_007_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_007_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "generic_008",
+    "arm": "generic",
+    "group_id": "api_scenario_008",
+    "split": "train",
+    "attributes": {
+      "channel": "app",
+      "tone": "concise",
+      "merchant": "Cedar",
+      "amount": 12,
+      "timing": "next month"
+    },
+    "specs": [
+      {
+        "id": "generic_008_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_008_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_008_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_008_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_008_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_008_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_008_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_008_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_008_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "generic_009",
+    "arm": "generic",
+    "group_id": "api_scenario_009",
+    "split": "train",
+    "attributes": {
+      "channel": "sms",
+      "tone": "formal",
+      "merchant": "Harbor",
+      "amount": 25,
+      "timing": "tomorrow"
+    },
+    "specs": [
+      {
+        "id": "generic_009_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_009_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_009_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_009_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_009_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_009_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_009_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_009_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_009_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "generic_010",
+    "arm": "generic",
+    "group_id": "api_scenario_010",
+    "split": "validation",
+    "attributes": {
+      "channel": "email",
+      "tone": "plain",
+      "merchant": "Maple",
+      "amount": 48,
+      "timing": "in three days"
+    },
+    "specs": [
+      {
+        "id": "generic_010_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_010_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_010_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_010_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_010_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_010_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_010_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_010_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_010_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "generic_011",
+    "arm": "generic",
+    "group_id": "api_scenario_011",
+    "split": "validation",
+    "attributes": {
+      "channel": "app",
+      "tone": "concise",
+      "merchant": "Summit",
+      "amount": 73,
+      "timing": "next month"
+    },
+    "specs": [
+      {
+        "id": "generic_011_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_011_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_011_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_011_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_011_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_011_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_011_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_011_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_011_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "generic_012",
+    "arm": "generic",
+    "group_id": "api_scenario_012",
+    "split": "validation",
+    "attributes": {
+      "channel": "sms",
+      "tone": "formal",
+      "merchant": "Cedar",
+      "amount": 12,
+      "timing": "tomorrow"
+    },
+    "specs": [
+      {
+        "id": "generic_012_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "generic_012_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "generic_012_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "generic_012_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "generic_012_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "generic_012_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "generic_012_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "generic_012_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "generic_012_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_000",
+    "arm": "targeted",
+    "group_id": "api_scenario_000",
+    "split": "train",
+    "attributes": {
+      "channel": "sms",
+      "tone": "formal",
+      "merchant": "Cedar",
+      "amount": 12,
+      "timing": "tomorrow"
+    },
+    "specs": [
+      {
+        "id": "targeted_000_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_000_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_000_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_000_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_000_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_000_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_000_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_000_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_000_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_001",
+    "arm": "targeted",
+    "group_id": "api_scenario_001",
+    "split": "train",
+    "attributes": {
+      "channel": "email",
+      "tone": "plain",
+      "merchant": "Harbor",
+      "amount": 25,
+      "timing": "in three days"
+    },
+    "specs": [
+      {
+        "id": "targeted_001_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_001_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_001_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_001_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_001_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_001_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_001_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_001_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_001_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_002",
+    "arm": "targeted",
+    "group_id": "api_scenario_002",
+    "split": "train",
+    "attributes": {
+      "channel": "app",
+      "tone": "concise",
+      "merchant": "Maple",
+      "amount": 48,
+      "timing": "next month"
+    },
+    "specs": [
+      {
+        "id": "targeted_002_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_002_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_002_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_002_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_002_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_002_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_002_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_002_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_002_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_003",
+    "arm": "targeted",
+    "group_id": "api_scenario_003",
+    "split": "train",
+    "attributes": {
+      "channel": "sms",
+      "tone": "formal",
+      "merchant": "Summit",
+      "amount": 73,
+      "timing": "tomorrow"
+    },
+    "specs": [
+      {
+        "id": "targeted_003_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_003_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_003_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_003_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_003_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_003_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_003_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_003_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_003_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_004",
+    "arm": "targeted",
+    "group_id": "api_scenario_004",
+    "split": "train",
+    "attributes": {
+      "channel": "email",
+      "tone": "plain",
+      "merchant": "Cedar",
+      "amount": 12,
+      "timing": "in three days"
+    },
+    "specs": [
+      {
+        "id": "targeted_004_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_004_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_004_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_004_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_004_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_004_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_004_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_004_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_004_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_005",
+    "arm": "targeted",
+    "group_id": "api_scenario_005",
+    "split": "train",
+    "attributes": {
+      "channel": "app",
+      "tone": "concise",
+      "merchant": "Harbor",
+      "amount": 25,
+      "timing": "next month"
+    },
+    "specs": [
+      {
+        "id": "targeted_005_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_005_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_005_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_005_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_005_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_005_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_005_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_005_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_005_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_006",
+    "arm": "targeted",
+    "group_id": "api_scenario_006",
+    "split": "train",
+    "attributes": {
+      "channel": "sms",
+      "tone": "formal",
+      "merchant": "Maple",
+      "amount": 48,
+      "timing": "tomorrow"
+    },
+    "specs": [
+      {
+        "id": "targeted_006_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_006_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_006_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_006_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_006_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_006_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_006_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_006_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_006_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_007",
+    "arm": "targeted",
+    "group_id": "api_scenario_007",
+    "split": "train",
+    "attributes": {
+      "channel": "email",
+      "tone": "plain",
+      "merchant": "Summit",
+      "amount": 73,
+      "timing": "in three days"
+    },
+    "specs": [
+      {
+        "id": "targeted_007_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_007_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_007_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_007_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_007_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_007_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_007_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_007_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_007_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_008",
+    "arm": "targeted",
+    "group_id": "api_scenario_008",
+    "split": "train",
+    "attributes": {
+      "channel": "app",
+      "tone": "concise",
+      "merchant": "Cedar",
+      "amount": 12,
+      "timing": "next month"
+    },
+    "specs": [
+      {
+        "id": "targeted_008_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_008_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_008_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_008_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_008_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_008_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_008_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_008_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_008_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_009",
+    "arm": "targeted",
+    "group_id": "api_scenario_009",
+    "split": "train",
+    "attributes": {
+      "channel": "sms",
+      "tone": "formal",
+      "merchant": "Harbor",
+      "amount": 25,
+      "timing": "tomorrow"
+    },
+    "specs": [
+      {
+        "id": "targeted_009_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_009_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_009_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_009_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_009_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_009_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_009_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_009_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_009_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_010",
+    "arm": "targeted",
+    "group_id": "api_scenario_010",
+    "split": "validation",
+    "attributes": {
+      "channel": "email",
+      "tone": "plain",
+      "merchant": "Maple",
+      "amount": 48,
+      "timing": "in three days"
+    },
+    "specs": [
+      {
+        "id": "targeted_010_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_010_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_010_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_010_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_010_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_010_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_010_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_010_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_010_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_011",
+    "arm": "targeted",
+    "group_id": "api_scenario_011",
+    "split": "validation",
+    "attributes": {
+      "channel": "app",
+      "tone": "concise",
+      "merchant": "Summit",
+      "amount": 73,
+      "timing": "next month"
+    },
+    "specs": [
+      {
+        "id": "targeted_011_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_011_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_011_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_011_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_011_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_011_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_011_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_011_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_011_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  },
+  {
+    "batch_id": "targeted_012",
+    "arm": "targeted",
+    "group_id": "api_scenario_012",
+    "split": "validation",
+    "attributes": {
+      "channel": "sms",
+      "tone": "formal",
+      "merchant": "Cedar",
+      "amount": 12,
+      "timing": "tomorrow"
+    },
+    "specs": [
+      {
+        "id": "targeted_012_suspicious_activity",
+        "label": "suspicious_activity",
+        "definition": "Explicit warning about unusual activity or a request to verify a transaction."
+      },
+      {
+        "id": "targeted_012_subscription_renewal",
+        "label": "subscription_renewal",
+        "definition": "An upcoming recurring charge or trial conversion with no explicit price increase."
+      },
+      {
+        "id": "targeted_012_price_increase",
+        "label": "price_increase",
+        "definition": "An explicit rise in a price, fee or recurring charge."
+      },
+      {
+        "id": "targeted_012_failed_payment",
+        "label": "failed_payment",
+        "definition": "A current payment attempt declined or failed; a resolved past failure alone does not qualify."
+      },
+      {
+        "id": "targeted_012_refund_update",
+        "label": "refund_update",
+        "definition": "Status of a refund or chargeback, including pending, completed or rejected."
+      },
+      {
+        "id": "targeted_012_low_balance",
+        "label": "low_balance",
+        "definition": "An explicit low-balance, overdraft or insufficient-funds risk warning."
+      },
+      {
+        "id": "targeted_012_promotion",
+        "label": "promotion",
+        "definition": "An optional commercial offer or upsell, not a change to an existing obligation."
+      },
+      {
+        "id": "targeted_012_routine_financial",
+        "label": "routine_financial",
+        "definition": "Financial information without another current alert event, such as a receipt or statement."
+      },
+      {
+        "id": "targeted_012_non_financial",
+        "label": "non_financial",
+        "definition": "No personal financial event or offer."
+      }
+    ],
+    "system": "Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.\nReturn only a JSON object with key \"messages\", an array of objects with exactly: id, label, text, evidence_span.\nFor each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.\nDo not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.\nOnly one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.\nGeneric arm: compose each message independently and vary sentence structure.\nTargeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.\nThe specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.\n\n",
+    "prompt_version": "generate-v1",
+    "prompt_sha256": "3953bf3009fae8a9144192f75cf89dd5bf8152b1ee70e1708ef9331bd4923557"
+  }
+]

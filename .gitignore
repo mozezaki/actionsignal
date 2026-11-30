@@ -1,0 +1,9 @@
+.venv/
+.deps/
+__pycache__/
+.env
+data/private/
+data/generated/
+runs/api/
+*.zip
+
