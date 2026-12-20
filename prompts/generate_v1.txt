@@ -1,9 +1,0 @@
-Write fictional English financial notifications from the supplied specification. Each requested id and label is fixed. The label is a target, not a guarantee: a human will verify the result.
-Return only a JSON object with key "messages", an array of objects with exactly: id, label, text, evidence_span.
-For each item, use 15–70 words. Use the specified channel, tone, merchant, amount and timing naturally where relevant; do not mention irrelevant financial details in a non-financial message.
-Do not include label names, metadata, explanations or instructions to the classifier inside message text. Use fictional identities; no real accounts, links, phone numbers or personal details.
-Only one primary current event per message. A resolved past failure is routine; a renewal with an explicitly higher price is price_increase; refund updates are refund_update even if processing was rejected.
-Generic arm: compose each message independently and vary sentence structure.
-Targeted arm: create two coherent contrast pairs: subscription_renewal versus price_increase, and failed_payment versus routine_financial. Within each pair keep the surrounding details similar and change the decisive event. Do not just negate words mechanically. The remaining five classes use independent examples.
-The specification includes the exact label definitions and attributes. evidence_span must be a literal substring that supports the target label. Never assume an unfamiliar merchant proves fraud.
-

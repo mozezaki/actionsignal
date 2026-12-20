@@ -1,0 +1,6 @@
+{
+  "data/synthetic/original_v2/general.jsonl": "3ed123a19183d58d810ddf40feb88f44fa8df05335b6db9cdbe0eb6cdd42ccea",
+  "data/synthetic/original_v2/targeted.jsonl": "9b75fa9ce1662789a647b05739279137152d05450d4148f2d2d2e829e0e22730",
+  "data/synthetic/reviewed_pilot/general.jsonl": "3572decff3447ef7473e6c600f8c574782e8b2e7a25699b9621593d384692525",
+  "data/synthetic/reviewed_pilot/targeted.jsonl": "41de9eaadf38885ef1bd86defd2aadfae98a3b593bc8a44e3659554b8d2a0d28"
+}

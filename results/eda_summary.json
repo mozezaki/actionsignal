@@ -1,0 +1,56 @@
+{
+  "Real development": {
+    "n": 36,
+    "classes": {
+      "urgent": 6,
+      "non_urgent": 19,
+      "unclear": 11
+    },
+    "languages": {
+      "he": 27,
+      "en": 9
+    },
+    "missing_receipt": 0,
+    "empty_text": 0,
+    "exact_duplicate_text": 0,
+    "min_chars": 89,
+    "median_chars": 272.0,
+    "max_chars": 659
+  },
+  "Original synthetic": {
+    "n": 180,
+    "classes": {
+      "urgent": 60,
+      "non_urgent": 60,
+      "unclear": 60
+    },
+    "languages": {
+      "he": 120,
+      "en": 60
+    },
+    "missing_receipt": 180,
+    "empty_text": 0,
+    "exact_duplicate_text": 0,
+    "min_chars": 30,
+    "median_chars": 57.0,
+    "max_chars": 102
+  },
+  "Reviewed pilot": {
+    "n": 30,
+    "classes": {
+      "urgent": 10,
+      "non_urgent": 10,
+      "unclear": 10
+    },
+    "languages": {
+      "he": 18,
+      "en": 12
+    },
+    "missing_receipt": 0,
+    "empty_text": 0,
+    "exact_duplicate_text": 0,
+    "min_chars": 201,
+    "median_chars": 216.5,
+    "max_chars": 267
+  }
+}

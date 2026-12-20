@@ -1,9 +1,9 @@
+__pycache__/
+*.py[cod]
 .venv/
 .deps/
-__pycache__/
-.env
+.env*
 data/private/
-data/generated/
-runs/api/
-*.zip
-
+runs/
+local_results/
+*.csv

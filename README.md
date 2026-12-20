@@ -1,64 +1,46 @@
-# Finance alerts: targeted synthetic data
-Research question: Does equal-size, targeted contrastive generation reduce confusion between renewal and price-increase alerts, and between failed and completed/resolved payments, compared with generic generation?
+# Notification Urgency: Synthetic Data Study
 
-This is a student experiment, not financial advice or a production inbox service. Counterfactual augmentation is established research; the contribution being tested is its application to these specific event boundaries. Real-message evidence must first establish the gap.
+Can targeted synthetic training improve urgency classification on real Hebrew and English notifications?
 
-## Current status (30 November 2026)
-- Nine labels defined in [label handbook](docs/label_handbook.md).
-- 54 fictional ChatGPT-authored pipeline fixtures; all await Daniel's review.
-- EDA and fixed-rule baseline executed: 18 validation fixtures, 15 correct, macro-F1 0.8222. **Unreviewed synthetic smoke result only.**
-- Logged local/OpenRouter generation, review import, leakage checks and TF-IDF/logistic-regression implementation prepared.
-- No model API generation, trained classifier experiment, or real-data evaluation completed yet.
-- GPU verified locally: RTX 5070 Ti, approximately 16 GB VRAM.
-- Python ML dependency installation failed in the restricted workspace. Use the setup instructions or Colab notebook.
-- Repository: https://github.com/mozezaki/finance-alert-synthetic-data. The starter includes automated integrity checks. Local staging/commit in the original Work Mode workspace is blocked by read-only Git metadata permissions; use a normal Git clone for local development.
+**Midterm status — 20 December 2026:** implemented and trained a linear baseline, ran two local Qwen prompts, reviewed additional real/synthetic messages, and measured three development comparisons. **Targeted training has not shown a consistent advantage. No independent test result exists.**
 
-## Start
-Install Python 3.11+ if needed. From this directory in PowerShell:
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe src/finance.py eda
+Labels are **urgent / non_urgent / unclear**. Judge required action and timing at receipt, not the subject. Urgent means required within48h or explicitly now/ASAP. Optional or resolved notices are non-urgent. Missing necessary context is unclear. The project now covers payment, appointment, delivery and administrative notices; it no longer predicts nine finance categories.
+
+## Start here
+
+- [Public presentation PDF](presentation/Public_Midterm.pdf) · [editable PPTX](presentation/Public_Midterm.pptx)
+- [15-minute preparation checklist](docs/presentation_checklist.md)
+- [Measured results](results/README.md) · [machine-readable metrics](results/summary.json)
+- [Experiment and completion plan](docs/experiment.md)
+- [Label policy](docs/label_policy.md) · [three-paper comparison](docs/related_work.md)
+- [Data and provenance](data/README.md) · [running the code](docs/reproduction.md)
+
+## Current evidence
+
+| Material | Count | Status |
+|---|---:|---|
+| Original synthetic arms | 90 + 90 | AI-reviewed; later human sample18 |
+| New realistic synthetic arms | 15 + 15 | All30 reviewed and policy-adjudicated |
+| Real development | 15 + 21 = 36 | Reviewed, already seen, six urgent examples total |
+| Reserved real candidates | 9 | Not evaluated; labels/split still to validate |
+
+Original15: general90 macro-F1 **.555**, targeted90 **.302**. Additional21: **.411 vs .324**; revised Qwen **.400**. Combined36 with new reviewed15/arm: **.432 vs .344**. These are separate experiments, not interchangeable headline scores.
+
+![Class distribution and text lengths](figures/data_eda.png)
+
+Class imbalance, short synthetic text, missing original receipt times and unclear-label errors explain why this remains exploratory. Real messages and raw model logs are private. Only synthetic data and aggregate evidence are published; the public slides omit private excerpts.
+
+## Quick integrity check
+
+```bash
+python -m unittest discover -s tests -v
+python src/check_public_artifacts.py
 ```
-EDA and tests use only Python's standard library. Open reports/pilot/pilot_report.html.
-The optional [Colab notebook](notebooks/colab_baseline.ipynb) is a fallback for the linear baseline.
 
-## Review before training
-Open data/review_queue.csv in a spreadsheet. For every accepted row fill:
-- decision: accept; realism: pass; corrected_label: one of the nine labels;
-- evidence_span: an exact substring justifying the label;
-- reviewer: your name; reason: explanation, especially for corrections.
-Reject unclear/unrealistic rows with decision=reject and a reason. Do not approve automatically.
-```powershell
-python src/finance.py review
-python src/finance.py train
-```
-The default trainer refuses unreviewed examples. Its three C settings are validation tuning, not final test results.
+For training and optional Ollama evaluation, follow [reproduction instructions](docs/reproduction.md). Private evaluation text is not distributed, so exact external reproduction of the private scores is limited.
 
-## Generate locally
-Follow [local setup](docs/local_setup.md). First run only two requests, inspect raw outputs and review quality.
-```powershell
-$env:LLM_BASE_URL='http://localhost:11434/v1'
-$env:LLM_MODEL='qwen2.5:7b'
-python src/finance.py generate --max-requests 2
-python src/finance.py collect --arm generic --out data/generated/generic_pilot.jsonl
-```
-Generation is sequential: the default manifest has all generic batches before targeted batches. The first two requests are a format/quality check, not a comparison. Review before continuing.
-Raw outputs are stored under runs/api; rejected schema outputs are logged and not silently retried. Use a new output directory after changing a prompt. Record Ollama version and model digest alongside runs.
-For each arm, collect to a new file, edit its .review.csv, then run:
-```powershell
-python src/finance.py review --data data/generated/generic_pilot.jsonl --review data/generated/generic_pilot.review.csv --out data/generated/generic_reviewed.jsonl
-```
-Do not compare the arms on their separate generated validation sets. The controlled comparison needs a shared independent validation set, matched accepted class counts, and a frozen test set; see docs/experiment.md.
+## Next milestone
 
-## Midterm
-[Three-week schedule](docs/three_week_plan.md) | [Evidence checklist](docs/midterm_checklist.md) | [Three-paper comparison](docs/related_work.md)
+Validate and lock a new unseen evaluation set, finish synthetic review, compare equal-size arms, train/fine-tune the chosen final classifier, and evaluate once. Working dates and fallbacks are in the experiment plan. The midterm package is frozen for rehearsal.
 
-The main blocker is a credible independent evaluation corpus. Banking77 consists of customer intents and does not directly represent these nine provider-alert labels. No suitable public corpus has yet been verified. If real messages cannot be obtained with permission, narrow the claims to controlled synthetic robustness and discuss that limitation with the professor.
-
-## Reproducibility and ownership
-Keep related messages/templates in one split. Never generate from test examples. Keep model/prompt versions, raw responses, rejection counts, hashes and environment versions. Fix seeds for trained models; API generation may remain nondeterministic.
-Daniel must personally review labels and explain TF-IDF, split leakage, metrics, generation and observed errors.
-Private data, raw generation logs, credentials and virtual environments are ignored by Git.
-
+Obsolete nine-class prototype files, Indian/public SMS import artifacts, old notebooks and stale plans were removed from the current tree. Earlier work remains in Git history. See [changelog](CHANGELOG.md).

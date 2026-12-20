@@ -1,26 +1,34 @@
-# Experiment v1: targeted event contrasts
-Question: at equal class counts and training size, do targeted event contrasts reduce renewal/price-change and failed/resolved-payment confusions versus generic synthetic messages?
+# Experimental design and progress
 
-## Planned arms
-A: 90 generic messages, 10 per class, for the first API pilot.
-B: 90 messages with identical class counts and attribute schedule; 40 belong to two targeted contrast pairs, the remaining 50 cover the other labels.
-Generate an additional 27 validation messages per arm in separate scenario groups. For the scientific comparison, select one common, independently reviewed validation set before tuning; do not select each arm using its own easier validation set.
-Each round contains all nine labels. Keep every round, paired variant and paraphrase in one split. The same source scenario must have the same split across arms. Prefixes in record IDs are never classifier inputs.
+Question: can targeted synthetic examples improve three-class urgency recognition on real Hebrew/English notifications? The label depends on required action and time at receipt, not the subject category.
 
-## Fair comparison
-Use the same generator ID, prompt version, temperature, attribute schedule, training size, class counts and classifier settings. Record token usage and actual costs if available. Use three seeds after the pilot; report mean and spread. Log all exclusions. Replace rejected examples within the same label/attribute cell, not by changing the class balance.
-Control quantity first; the original 450–4500 size sweep is secondary and postponed.
+Baseline: character TF-IDF 3-5 grams, min_df=1, balanced logistic regression C=1, max_iter=2000, seed=42. Input is receipt time + subject + text; labels and review metadata never enter features. Groups, IDs and normalized exact texts must not overlap across train/evaluation. Semantic near-duplicates still require manual checks.
 
-## Evaluation
-Do not call synthetic validation "real-world performance".
-First establish a gap using development examples and a generic baseline. Candidate challenges are hypotheses until measured.
-Create a separate, locked real-message test set (original proposal target: 270, 30/class; collection feasibility unknown), with 90 separate real development examples. If infeasible, revise scope before testing.
-Never show test messages to a generator or choose training prompts based on test errors. Provider-published examples are a distinct source slice, not delivered inbox messages.
-Primary: nine-class macro-F1. Secondary: per-class precision/recall, confusion counts, two-class confusion rates for the planned pairs, and response latency. Report support counts.
-Use a separately authored, manually verified contrast challenge set for both-correct pair accuracy, with source groups absent from training. Label it synthetic.
-A useful outcome would be a reduction in planned pair confusions without a broad macro-F1 decline; thresholds and minimum sample size must be set before final testing.
-A null or negative effect is valid. Do not claim invention of counterfactual augmentation or proven domain novelty.
+Qwen2.5:7b is a prompted local baseline, 7.6B Q4_K_M; temperature=0, seed=42, context=4096, max prediction tokens=64. Both prompts are saved. No LLM fine-tuning has been completed. Prompt authors saw development data. The linear classifier was trained.
 
-## Privacy and provenance
-Use only consented, locally redacted messages or public material with suitable reuse permission. Do not export a private inbox or send it to the generator. Track original source/template groups and permission basis. Synthetic samples can use fictional facts.
+Three separate comparisons:
+1. Original 90 vs 90 synthetic training, original 15 real development messages.
+2. Same frozen models/prompts on an additional 21 real messages; two human labels were corrected under policy v1.1 and existing predictions rescored. No new predictions were created during rescoring.
+3. New reviewed 15 vs 15 training, evaluated on combined 36 seen real messages. Different training size, format and review status prevent a clean causal comparison with experiments 1-2.
 
+Primary metric is macro-F1 (equal weight to three classes). Also report accuracy, urgent recall with denominator, false urgent alerts and unclear recall. Compare against always-non-urgent; class imbalance makes accuracy alone misleading.
+
+Original learning curve: 30/60/90 rows per arm, scenario-group subsampling seeds 13/42/73, fixed model seed42 and original15 dev. General mean macro-F1 .559/.530/.555; targeted .335/.237/.302. Repeated full90 sets are identical, not independent replicates. Ranges show subset sensitivity, not confidence intervals. No steady size benefit was demonstrated.
+
+Generation/review: vary domain, language, action requirement, deadline and optionality. Targeted triples change decisive context while keeping scenario stable. Reject contradictory timing, unclear references, unnatural wording and label-preserving edits that claim a changed label. The 30-row pilot had 17/30 first-pass agreement and 13 policy corrections. Both authored generation and adjudication can introduce bias.
+
+Failed local generation is part of progress: the attempted 90-row batch stopped after a malformed first nine-row response, with repetition/language mixing and token-limit issues. Zero usable rows were added from that attempt. A smaller retry also failed schema/language checks. Keep the reviewed authored pilot; retry constrained one-row generation later.
+
+Main risks: only six urgent development examples; repeated development access; incomplete human review of original synthetic labels; receipt-time and format mismatch; unseen sender/template transfer unmeasured. Do not tune against the reserved candidates. Validate sender/template grouping and obtain blind labels before final testing.
+
+## Completion plan (Daniel owns each item)
+
+Dates below are working targets, not confirmed course deadlines. Move them earlier if the official final is sooner.
+
+| Target | Deliverable | Risk / fallback |
+|---|---|---|
+| Dec 22 | Independently label reserved candidates; validate split groups | Too few urgent cases: collect additional real messages before locking test |
+| Dec 24 | Review and expand equal-size synthetic arms | Failed generation: small constrained batches plus manual review |
+| Dec 27 | Train/fine-tune one chosen classifier and compare against frozen baselines | GPU/time limits: efficient encoder + trained classifier |
+| Dec 29 | One final evaluation on locked unseen test; per-class error analysis | Small sample: report counts and uncertainty honestly |
+| Dec 30 | Final presentation and repository submission | Confirm official deadline; finish earlier if needed |

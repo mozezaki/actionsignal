@@ -1,4 +1,0 @@
-﻿id,text,label,prediction,analysis_status
-pilot_price_increase_4,Your next storage renewal will cost $45. The previous yearly charge was $39.,price_increase,subscription_renewal,pending_human_error_analysis
-pilot_low_balance_4,Only $9 is available in your account. This triggered your balance warning.,low_balance,non_financial,pending_human_error_analysis
-pilot_routine_financial_5,The card payment was not declined. Your order is paid and no further action is needed.,routine_financial,failed_payment,pending_human_error_analysis
