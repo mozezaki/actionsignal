@@ -1,0 +1,50 @@
+{
+  "source_rows": {
+    "reviewed_recent": 38,
+    "unreviewed_older": 7,
+    "historical_development": 36
+  },
+  "pending_rows": 45,
+  "proposed_components": 66,
+  "pending_components": 32,
+  "pending_rows_linked_to_seen_development": 1,
+  "pending_rows_with_screening_flags": 3,
+  "flag_counts": {
+    "possible_encoding_damage": 1,
+    "long_digit_identifier_pattern": 2
+  },
+  "pair_link_reason_counts": {
+    "body_character_5gram_dice_at_least_085": 23,
+    "same_normalized_subject": 9,
+    "existing_development_family": 1
+  },
+  "assigned_to_test": 0,
+  "human_family_confirmations": 0,
+  "training_eligible": 0,
+  "reserved_candidates_read": false,
+  "limitations": [
+    "Conservative automated suggestions; not semantic duplicate adjudication.",
+    "Matching subjects or boilerplate can overgroup unrelated messages.",
+    "Different wording/provider aliases can hide family overlap; an unlinked row is not proven independent.",
+    "Privacy/scope patterns are flags, not confirmed violations or automatic exclusions.",
+    "The nine reserved candidates are not read; cross-reserved overlap remains unaudited."
+  ],
+  "screening_by_source": {
+    "reviewed_recent": {
+      "rows": 38,
+      "rows_linked_to_seen_development": 1,
+      "rows_with_flags": 1
+    },
+    "unreviewed_older": {
+      "rows": 7,
+      "rows_linked_to_seen_development": 0,
+      "rows_with_flags": 2
+    }
+  },
+  "source_sha256": {
+    "reviewed_recent": "2c3495355d4cf4d6285c031c042a5f4ac0cfcd1b0735f18f4ad7c7382370e492",
+    "unreviewed_older": "605b603dd273999735bd7787be6ecc9944cafe8aa9a662f15577a89b4d14b7ed",
+    "historical_development": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118"
+  },
+  "runner_sha256": "e9d83fc2e864c7b6e1f47090fd27c55048f5f53c79e5ff602e43930691c0c616"
+}

@@ -162,3 +162,12 @@ Next action for Daniel:review ActionSignal_Synthetic_Pilot_Review.html and retur
 - [x] Added paired source-family bootstrap tooling and5,000-draw descriptive development intervals. Extraction minus three-shot interval spans[-0.1915,0.2586]; no reliable winner claim.
 - [x] Added14 fixture tests;75 total tests pass. Public aggregate report contains no email text or evidence spans. See docs/extraction_development_ablation.md.
 - [ ] Final real-data family audit, seed variation, locked evaluation and human error attribution still required. The new analysis is development-only.
+
+### Intake family screening and review tooling,30Dec2026
+
+- [x] Screened45 pending real candidates against36 seen development rows without reading the9 reserved candidates. Found1 possible seen-family link and3 privacy/encoding flags. No labels or splits changed.
+- [x] Recorded32 provisional components for the45 pending candidates. These are not confirmed independent families. Aggregate source/runner hashes are in results/final_family_audit_summary.json.
+- [x] Seven new family-audit tests pass;82 total tests pass.
+- [x] Partially exercised the synthetic review UI using isolated fixtures: loading, read-only fields and export guards work. User stopped Computer Use; no browser testing resumed.
+- [ ] CSV download/reload/import round trip and real-review UI remain unverified. See docs/review_ui_verification.md.
+- [ ] Resolve private flags and family links, finish human reviews, and compare reserved families before final split freeze. All45 pending messages remain unassigned.
