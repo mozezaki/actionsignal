@@ -1,0 +1,19 @@
+{
+  "recent_action_search_new_candidates": 0,
+  "older_action_search_hits": 17,
+  "review_candidates": 7,
+  "provisional_subject_families": 5,
+  "languages": {
+    "en": 6,
+    "he": 1
+  },
+  "human_labels": 0,
+  "assigned_to_test": 0,
+  "selection": "Keyword-directed search across six2026 date windows excluding reserved evaluation dates; newsletters removed and repeated subject families capped at two examples.",
+  "limitations": [
+    "Not a random sample; cannot estimate natural class prevalence.",
+    "Family similarity to earlier development/reserved messages still needs audit.",
+    "Keyword matches do not establish urgency.",
+    "Automated redaction requires human confirmation."
+  ]
+}

@@ -156,3 +156,18 @@ Relabels and exclusions do not count as first-pass agreement. Even a numeric pas
 does not authorize scaling: inspect systematic errors, family coherence and semantic
 duplicates first. All imported decisions remain unassigned and training-ineligible.
 The destination must be new so earlier review rounds cannot be overwritten.
+
+
+## Additional older real-message review
+
+The7 selected older candidates use an explicit intake window. Preserve the original
+recent-intake default for the first38-message review. For the additional export:
+
+```powershell
+python src/import_final_review.py --source data/private/rare_mail_review_candidates_20261230.jsonl --csv PATH_TO_ADDITIONAL_REAL_CSV --reviewer Daniel --min-received-at 2026-01-01T00:00:00Z --out data/private/additional_real_review_round1.jsonl
+```
+
+The selected source was built from six date windows excluding reserved evaluation
+dates. This prevents direct reuse of reserved messages, but not family overlap;
+that audit is still required. The review page's export filename is
+ActionSignal_Additional_Real_Decisions.csv. All emails and review files remain private.

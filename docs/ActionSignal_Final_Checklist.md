@@ -131,3 +131,11 @@ Next action for Daniel:review ActionSignal_Synthetic_Pilot_Review.html and retur
 - [ ] Retrieve additional real candidates with genuine required action and missing timing; do not manufacture rare-class labels or count synthetic data as real.
 - [x] Saved the60-message synthetic review page separately. It has blank labels, hides label-bearing IDs, and preserves original wording for first-pass quality assessment.
 - [x] Synthetic CSV importer implemented with five fixture tests. Partial review cannot pass the numeric gate; relabels/exclusions reduce agreement; scaling still requires family/semantic audit. No synthetic human review has been imported yet.
+
+
+### Additional real-message search,30Dec2026
+
+- [x] Targeted recent-window search found no new action-related candidates beyond the first intake.
+- [x] Searched six older2026 windows excluding all reserved evaluation dates using date metadata only;17 hits reduced to7 review candidates across5 provisional subject families. No reserved message bodies inspected.
+- [x] Saved ActionSignal_Additional_Real_Review.html (6 English,1 Hebrew) with blank labels and privacy checks. Labels and family independence remain unverified.
+- [ ] Daniel returns this seven-message review CSV; then audit family overlap with historical development/reserved groups before split assignment.

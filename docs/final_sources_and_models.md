@@ -39,3 +39,12 @@ at851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a and uses the official
 These tests do not measure their classification accuracy. The current60-message
 review pilot is separately assistant-authored, with explicit non-replayable
 interactive-generation provenance. No model-quality improvement is claimed.
+
+
+Possible additional real-English source: the original researchers'
+[NUS SMS Corpus repository](https://github.com/kite1988/nus-sms-corpus) lists55,835
+English SMS in its March2015 release. This has not been imported. Verify the
+release's license/attribution, receipt-time semantics, country metadata and scope
+before use. Do not assume its informal SMS are urgency-labeled or representative
+of modern service notifications. The authors request citation of Chen and Kan2013;
+no email has been sent to them.

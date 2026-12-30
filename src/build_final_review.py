@@ -14,10 +14,10 @@ el('prev').onclick=()=>{stash();idx=Math.max(0,idx-1);show()};el('next').onclick
 function csv(v){v=String(v??'');if(/^[=+@-]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}
 el('export').onclick=()=>{stash();const selected=rows.filter(r=>answers[r.id]?.label);if(!selected.length){el('msg').textContent='Review at least one message first.';return}if(selected.some(r=>answers[r.id].label!=='exclude'&&!answers[r.id].privacy)){el('msg').textContent='Confirm privacy/context for every included message.';return}const header=['id','label','privacy_checked','subject','text','note','received_at','source_sha256'];const lines=[header.map(csv).join(',')];for(const r of selected){const a=answers[r.id];lines.push([r.id,a.label,a.privacy,a.subject,a.text,a.note,r.received_at,sourceHash].map(csv).join(','))}const blob=new Blob(['\\ufeff'+lines.join('\\r\\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ActionSignal_Real_Review_Decisions.csv';a.click();URL.revokeObjectURL(a.href);el('msg').textContent=`Exported ${selected.length} reviewed decisions. Labels still require import validation.`};show();</script></html>'''
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--data',required=True,type=Path);p.add_argument('--out',required=True,type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--data',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--min-received-at',default='2026-12-21T00:00:00Z');a=p.parse_args()
     raw=a.data.read_bytes();rows=[json.loads(s) for s in raw.decode('utf-8').splitlines() if s.strip()]
     # Earlier pilot collected through Dec20. Exclude that day conservatively.
-    rows=[r for r in rows if r['received_at']>='2026-12-21T00:00:00Z' and r['text'].strip()]
+    rows=[r for r in rows if r['received_at']>=a.min_received_at and r['text'].strip()]
     text=HTML.replace('__ROWS__',json.dumps(rows,ensure_ascii=False).replace('<','\\u003c')).replace('__HASH__',hashlib.sha256(raw).hexdigest())
     a.out.parent.mkdir(parents=True,exist_ok=True);a.out.write_text(text,encoding='utf-8')
     print(json.dumps({'review_candidates':len(rows),'approved_labels':0,'output':str(a.out)}))

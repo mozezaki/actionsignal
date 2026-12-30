@@ -16,7 +16,7 @@ def unescape(value):
     return value[1:] if len(value) > 1 and value[0] == "'" and value[1] in '=+@-' else value
 
 
-def validate(source_bytes, csv_text, reviewer):
+def validate(source_bytes, csv_text, reviewer, minimum_received_at='2026-12-21T00:00:00Z'):
     if not reviewer.strip():
         raise ValueError('A reviewer identifier is required')
     source_hash = hashlib.sha256(source_bytes).hexdigest()
@@ -39,7 +39,7 @@ def validate(source_bytes, csv_text, reviewer):
         original = by_id[item_id]
         if row['source_sha256'] != source_hash or row['received_at'] != original['received_at']:
             raise ValueError(f'Source hash or receipt time mismatch at row {line_number}')
-        if original['received_at'] < '2026-12-21T00:00:00Z':
+        if original['received_at'] < minimum_received_at:
             raise ValueError(f'Candidate outside this review window at row {line_number}')
         if row['label'] not in LABELS or row['privacy_checked'] not in {'true', 'false'}:
             raise ValueError(f'Invalid decision at row {line_number}')
@@ -68,10 +68,11 @@ def main():
     parser.add_argument('--csv', type=Path, required=True)
     parser.add_argument('--reviewer', required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--min-received-at', default='2026-12-21T00:00:00Z')
     args = parser.parse_args()
     source = args.source.read_bytes()
     csv_bytes = args.csv.read_bytes()
-    rows = validate(source, csv_bytes.decode('utf-8-sig'), args.reviewer)
+    rows = validate(source, csv_bytes.decode('utf-8-sig'), args.reviewer, args.min_received_at)
     imported_at = datetime.now(timezone.utc).isoformat()
     for row in rows:
         row['review_csv_sha256'] = hashlib.sha256(csv_bytes).hexdigest()

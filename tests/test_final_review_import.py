@@ -58,6 +58,19 @@ class ReviewImportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_import([])
 
+    def test_older_intake_requires_explicit_window(self):
+        self.source = self.source.replace(b'2026-12-22', b'2026-02-22')
+        self.row['received_at'] = '2026-02-22T10:00:00Z'
+        self.row['source_sha256'] = hashlib.sha256(self.source).hexdigest()
+        with self.assertRaises(ValueError):
+            self.run_import()
+        stream = io.StringIO()
+        writer = csv.DictWriter(stream, fieldnames=FIELDS)
+        writer.writeheader(); writer.writerow(self.row)
+        result = validate(self.source, stream.getvalue(), 'fixture-reviewer', '2026-01-01T00:00:00Z')
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]['split'], 'unassigned')
+
 
 if __name__ == '__main__':
     unittest.main()
