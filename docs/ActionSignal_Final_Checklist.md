@@ -191,5 +191,7 @@ Next action:review and audit the expanded REAL message pool, as Daniel requested
 - [x] Completed broader cached-prefix screening:314,027 entries inspected;500 candidates from89 mailboxes; zero exact pilot overlaps and zero approved urgency labels. Separate privacy review copy prepared; no source text published.
 - [ ] Finish scope/family/privacy review and determine a usable public diagnostic subset. All500 sender dates remain distinct from unverified receipt times.
 - [x] Assistant reviewed40 of the500:30 provisional labels (2 urgent,14 non-urgent,14 unclear),9 exclusions,1 timing hold. Both urgent rows share one provisional family. All40 are development-exposed; no new human gold or public-release approval.
+- [x] Assistant reviewed60 NUS SMS from35 contributors:43 provisional labels (8 urgent,15 non-urgent,20 unclear),14 exclusions,3 holds. Urgent rows span8 contributors, not verified independent templates.
+- [x] Combined public semantic review:100 messages,73 provisional AI labels (10 urgent,29 non-urgent,34 unclear),23 exclusions,4 holds. Exposure ledgers preserve the distinction from final evaluation. No new human gold labels or training eligibility.
 - [ ] Resolve whether same-day cancellations count as urgent through immediate plan changes. Question is pending with Daniel; no historical policy or labels changed.
 - [ ] Obtain human review for any final gold evaluation labels. Assistant source/scope reviews remain explicitly AI reviews.

@@ -94,6 +94,16 @@ False keyword cues occur in quoted completed requests, sender promises, conditio
 
 All40 are now development-exposed; this supersedes their initial unreviewed exposure flags in the immutable screening snapshot. The local `development_exposure.jsonl` ledger now records70 IDs plus raw/body hashes, combining this batch with the earlier30-message suitability pilot. `audit_enron_real.py` accepts this ledger by default in its source directory or through `--exposure-manifest`; explicitly missing ledgers fail. Thread and near-duplicate exposure still require grouping. No final test has been locked or evaluated.
 
+## First NUS semantic review and combined progress
+
+The assistant read60 complete SMS from35 contributors, excluding the earlier30 suitability examples. Selection used20 immediacy keyword matches,20 other action matches and20 other messages, hash-ranked with the `nus-review1:` salt and capped at3 rows per contributor across strata. Decisions:43 provisional labels (8 urgent,15 non-urgent,20 unclear),14 exclusions and3 timing/rescheduling holds. Aggregate source/decision hashes are in `results/nus_semantic_review_round1.json`.
+
+The8 urgent SMS come from8 distinct contributors; this improves observed contributor diversity but does not prove independent conversations or templates. Direct ASAP requests differ from sender promises, optional offers and get-well wishes. Two similar meeting-existence questions have been marked as a provisional common template. Garbled text, unrelated social conversation and clinical triage advice were excluded. These scope judgments still require a consistency audit; they are not a universal taxonomy of phone messages.
+
+All60 reviewed SMS are development-exposed, unassigned to final evaluation, forbidden generation inputs, and not approved for public release or training. The local NUS exposure ledger under `screen_v1/development_exposure.jsonl` now contains90 IDs and normalized body hashes, including the earlier30 suitability rows. This ledger must be merged with any future split plan; original screening flags are historical snapshots.
+
+Across both new public sources, semantic review has covered100 messages:73 provisional AI labels (10 urgent,29 non-urgent,34 unclear),23 exclusions and4 holds. This is separate from the earlier qualitative suitability samples, the38 existing human private decisions, the7 provisional private-email labels and all synthetic data. **Zero new human gold labels are claimed.** `src/summarize_public_real_reviews.py` validates AI attribution, development exposure and disabled approval/training flags before producing `results/public_real_review_progress.json`. Input-file hashes are recorded; no text or identities are included in the public summary.
+
 1. Sample full Enron messages for domain relevance before a large annotation investment; retain source dates without fabricating receipt-time semantics.
 2. Review candidate scope, redact remaining identifiers and group threads/templates/contributors before assigning splits. Do not force rare urgent labels.
 3. Keep AI annotations explicitly provisional. Final human-reviewed evaluation remains an outstanding requirement.

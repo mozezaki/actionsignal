@@ -1,0 +1,32 @@
+{
+  "reviewed_rows": 60,
+  "reviewer_type": "ai",
+  "human_approved": 0,
+  "labels": {
+    "urgent": 8,
+    "unclear": 20,
+    "non_urgent": 15
+  },
+  "decisions": {
+    "provisional_label": 43,
+    "exclude": 14,
+    "hold": 3
+  },
+  "reviewed_contributors": 35,
+  "urgent_contributors": 8,
+  "source_sha256": "ca175f4fb7977a259cdb80dd3cd72011a4c4649a8ee70dcdf565c9a45ddc0c5b",
+  "decisions_sha256": "724c424a2ef654d051abbb15116e80543e10c64534a1d16313ac303d5ae6757a",
+  "independent_human_gold": 0,
+  "public_release_approved": 0,
+  "training_eligible": 0,
+  "generation_input_allowed": 0,
+  "sampling": "20 immediacy keyword matches,20 other action matches,20 others; hash-ranked; maximum3 rows/contributor; prior30 suitability rows excluded.",
+  "limitations": [
+    "AI labels are provisional, not human gold.",
+    "Contributor count is not proof of independent templates or conversations.",
+    "Missing receipt times are not replaced with source message dates.",
+    "Three timing/change-of-plans cases remain on hold.",
+    "Scope judgments exclude casual/off-topic/garbled content and need consistency audit.",
+    "Public corpus may be in model pretraining; viewed rows are development-exposed."
+  ]
+}
