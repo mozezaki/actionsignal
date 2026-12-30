@@ -1,0 +1,42 @@
+{
+  "rows": 60,
+  "sources": {
+    "nus": {
+      "eligible_rows_after_seen_group_exclusion": 49,
+      "selected": 20,
+      "target": 20,
+      "automated_family_rejections": 0
+    },
+    "enron": {
+      "eligible_rows_after_seen_group_exclusion": 290,
+      "selected": 40,
+      "target": 40,
+      "automated_family_rejections": 0
+    }
+  },
+  "approved_labels": 0,
+  "final_test_locked": false,
+  "assistant_semantic_review": false,
+  "automated_grouping_only": true,
+  "input_hashes": {
+    "data/external/nus_real_audit_v1/screen_v1/screening_candidates.jsonl": "bb85307905b0302fe00c53ea1f815803596ada0dbc90d7983b00707ec4d228e2",
+    "data/external/nus_real_audit_v1/screen_v1/development_exposure.jsonl": "6e606b3bb651e67911b435ce3ac3dddca93a1a9ab2c0a8490eb714f53ca1d02e",
+    "data/external/enron_real_audit_v1/cached_screen_v1/screening_candidates.jsonl": "f6dc58bf574dc6286f5cf30a9502fcbff26ae140c3e8cb93331f4dff3e6a1835",
+    "data/external/enron_real_audit_v1/development_exposure.jsonl": "510e65e1bbb04ef995d4de692275fba016ec9c624e132418d0855e031f51ce3b",
+    "data/private/development36_adjudicated_v1.jsonl": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+    "data/private/final_review_round1.jsonl": "2c3495355d4cf4d6285c031c042a5f4ac0cfcd1b0735f18f4ad7c7382370e492",
+    "data/private/additional_real_ai_review_v1/reviewed.jsonl": "188a8605a781c34a6c7a41131c7a573a479f48035f5b831587a161fbcd646000",
+    "data/synthetic/final_assistant_reviewed_v1/reviewed.jsonl": "2f38f830108772daef160c5afea548749853bc35ff73138758c1bc3125ecaedd",
+    "data/synthetic/briefed_reviewed_v1/reviewed.jsonl": "421fd0275672e9ac08179eb7255e5636e02fad20fe38c77951c05aeeed834c80"
+  },
+  "review_source_sha256": "1b10bdc07a0862c1f8c5362a5dad87a3834dd81094763b8f43ef27ef09f23753",
+  "receipt_times_verified": 0,
+  "limitations": [
+    "No claims of class balance or semantic suitability before human review.",
+    "One candidate per unviewed contributor/mailbox; this is not verified conversation independence.",
+    "Automated exact/subject/template/near-duplicate screen can miss semantic overlap.",
+    "Receipt time absent; source times are not receipt times.",
+    "Public historical corpora may occur in model pretraining.",
+    "Automatic redaction is incomplete; manual privacy and context review required."
+  ]
+}
