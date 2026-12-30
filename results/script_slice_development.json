@@ -1,0 +1,1128 @@
+{
+  "stage": "posthoc_script_slice_development_analysis",
+  "final_test": false,
+  "development_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+  "slices": {
+    "hebrew_majority": {
+      "n": 27,
+      "class_support": {
+        "urgent": 5,
+        "non_urgent": 15,
+        "unclear": 7
+      }
+    },
+    "no_hebrew_letters": {
+      "n": 9,
+      "class_support": {
+        "urgent": 1,
+        "non_urgent": 4,
+        "unclear": 4
+      }
+    }
+  },
+  "method": "Hebrew Unicode letters / all alphabetic characters in subject+body: >=50% majority, >0% minority, otherwise none.",
+  "summaries": [
+    {
+      "condition": "pilot30",
+      "arm": "general",
+      "script_slice": "hebrew_majority",
+      "mean_macro_f1": 0.4158262848964936,
+      "seed_sd": 0.02510680076835752
+    },
+    {
+      "condition": "pilot30",
+      "arm": "general",
+      "script_slice": "no_hebrew_letters",
+      "mean_macro_f1": 0.5693121693121693,
+      "seed_sd": 0.0628455844217675
+    },
+    {
+      "condition": "pilot30",
+      "arm": "targeted",
+      "script_slice": "hebrew_majority",
+      "mean_macro_f1": 0.4223209500987279,
+      "seed_sd": 0.040130532234737074
+    },
+    {
+      "condition": "pilot30",
+      "arm": "targeted",
+      "script_slice": "no_hebrew_letters",
+      "mean_macro_f1": 0.6680776014109348,
+      "seed_sd": 0.13896856705010405
+    },
+    {
+      "condition": "expanded156",
+      "arm": "general",
+      "script_slice": "hebrew_majority",
+      "mean_macro_f1": 0.3395562570135625,
+      "seed_sd": 0.029520749383820353
+    },
+    {
+      "condition": "expanded156",
+      "arm": "general",
+      "script_slice": "no_hebrew_letters",
+      "mean_macro_f1": 0.7767195767195767,
+      "seed_sd": 0.26159834568559587
+    },
+    {
+      "condition": "expanded156",
+      "arm": "targeted",
+      "script_slice": "hebrew_majority",
+      "mean_macro_f1": 0.3823720874629476,
+      "seed_sd": 0.05366085359871754
+    },
+    {
+      "condition": "expanded156",
+      "arm": "targeted",
+      "script_slice": "no_hebrew_letters",
+      "mean_macro_f1": 0.5523809523809524,
+      "seed_sd": 0.0
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "general",
+      "script_slice": "hebrew_majority",
+      "mean_macro_f1": 0.3681203136465701,
+      "seed_sd": 0.08927316442186285
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "general",
+      "script_slice": "no_hebrew_letters",
+      "mean_macro_f1": 0.6137566137566137,
+      "seed_sd": 0.02749286996141078
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "targeted",
+      "script_slice": "hebrew_majority",
+      "mean_macro_f1": 0.34022479342845474,
+      "seed_sd": 0.12506727572188342
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "targeted",
+      "script_slice": "no_hebrew_letters",
+      "mean_macro_f1": 0.501972101972102,
+      "seed_sd": 0.04530687511784293
+    }
+  ],
+  "runs": [
+    {
+      "condition": "pilot30",
+      "arm": "general",
+      "seed": 42,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          4,
+          1,
+          0
+        ],
+        [
+          3,
+          10,
+          2
+        ],
+        [
+          2,
+          5,
+          0
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.40552995391705066,
+      "accuracy": 0.5185185185185185,
+      "urgent_recall": 0.8,
+      "prediction_sha256": "03d0cabbd0935f1308df04164c0665965d3e1030a93b62c17aae5f7de660e7ba"
+    },
+    {
+      "condition": "pilot30",
+      "arm": "general",
+      "seed": 42,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.5166666666666667,
+      "accuracy": 0.5555555555555556,
+      "urgent_recall": 1.0,
+      "prediction_sha256": "03d0cabbd0935f1308df04164c0665965d3e1030a93b62c17aae5f7de660e7ba"
+    },
+    {
+      "condition": "pilot30",
+      "arm": "general",
+      "seed": 123,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          2,
+          11,
+          2
+        ],
+        [
+          1,
+          6,
+          0
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.39750445632798576,
+      "accuracy": 0.5185185185185185,
+      "urgent_recall": 0.6,
+      "prediction_sha256": "3d7163ccdc739dff4f75f012437742f07dd033a07ed0172bae4da59b0a3e916d"
+    },
+    {
+      "condition": "pilot30",
+      "arm": "general",
+      "seed": 123,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.5523809523809524,
+      "accuracy": 0.7777777777777778,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "3d7163ccdc739dff4f75f012437742f07dd033a07ed0172bae4da59b0a3e916d"
+    },
+    {
+      "condition": "pilot30",
+      "arm": "general",
+      "seed": 2026,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          4,
+          1,
+          0
+        ],
+        [
+          2,
+          11,
+          2
+        ],
+        [
+          1,
+          6,
+          0
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.4444444444444444,
+      "accuracy": 0.5555555555555556,
+      "urgent_recall": 0.8,
+      "prediction_sha256": "b710c1f2c49c5e62401a8a813738ec656a648baf309fb015b1384c88bef999ab"
+    },
+    {
+      "condition": "pilot30",
+      "arm": "general",
+      "seed": 2026,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.6388888888888888,
+      "accuracy": 0.6666666666666666,
+      "urgent_recall": 1.0,
+      "prediction_sha256": "b710c1f2c49c5e62401a8a813738ec656a648baf309fb015b1384c88bef999ab"
+    },
+    {
+      "condition": "pilot30",
+      "arm": "targeted",
+      "seed": 42,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          12,
+          2
+        ],
+        [
+          1,
+          6,
+          0
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.37671957671957673,
+      "accuracy": 0.5185185185185185,
+      "urgent_recall": 0.4,
+      "prediction_sha256": "599ada5f19d4c22b36b632a5bb5b9d6ccf35a79e8c3a826bbe1131787c8e8872"
+    },
+    {
+      "condition": "pilot30",
+      "arm": "targeted",
+      "seed": 42,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.5523809523809524,
+      "accuracy": 0.7777777777777778,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "599ada5f19d4c22b36b632a5bb5b9d6ccf35a79e8c3a826bbe1131787c8e8872"
+    },
+    {
+      "condition": "pilot30",
+      "arm": "targeted",
+      "seed": 123,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          1,
+          14,
+          0
+        ],
+        [
+          1,
+          6,
+          0
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.45225225225225224,
+      "accuracy": 0.6296296296296297,
+      "urgent_recall": 0.6,
+      "prediction_sha256": "0e99ece67afcd4f1b27e200fc2c33d6881a5663dc81f21c8c7116f3e67ae0eb5"
+    },
+    {
+      "condition": "pilot30",
+      "arm": "targeted",
+      "seed": 123,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          2
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.8222222222222222,
+      "accuracy": 0.7777777777777778,
+      "urgent_recall": 1.0,
+      "prediction_sha256": "0e99ece67afcd4f1b27e200fc2c33d6881a5663dc81f21c8c7116f3e67ae0eb5"
+    },
+    {
+      "condition": "pilot30",
+      "arm": "targeted",
+      "seed": 2026,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          1,
+          4,
+          2
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.43799102132435463,
+      "accuracy": 0.4444444444444444,
+      "urgent_recall": 0.6,
+      "prediction_sha256": "433f1894665eb10c09337e5a3899d0fc85cef660b61f383103ef885d34835774"
+    },
+    {
+      "condition": "pilot30",
+      "arm": "targeted",
+      "seed": 2026,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.6296296296296297,
+      "accuracy": 0.8888888888888888,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "433f1894665eb10c09337e5a3899d0fc85cef660b61f383103ef885d34835774"
+    },
+    {
+      "condition": "expanded156",
+      "arm": "general",
+      "seed": 42,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          12,
+          3
+        ],
+        [
+          1,
+          6,
+          0
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.31145431145431146,
+      "accuracy": 0.48148148148148145,
+      "urgent_recall": 0.2,
+      "prediction_sha256": "47e6da42b5239daa21a1f3a40c4227208214c2e64c13976d1d4d83f6267b43c5"
+    },
+    {
+      "condition": "expanded156",
+      "arm": "general",
+      "seed": 42,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.4888888888888889,
+      "accuracy": 0.6666666666666666,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "47e6da42b5239daa21a1f3a40c4227208214c2e64c13976d1d4d83f6267b43c5"
+    },
+    {
+      "condition": "expanded156",
+      "arm": "general",
+      "seed": 123,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          11,
+          2
+        ],
+        [
+          2,
+          5,
+          0
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.33689839572192515,
+      "accuracy": 0.48148148148148145,
+      "urgent_recall": 0.4,
+      "prediction_sha256": "7616460592787617012d21825e9ee9dd91631b59872e6b8483c7b46c536cc76a"
+    },
+    {
+      "condition": "expanded156",
+      "arm": "general",
+      "seed": 123,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          0,
+          3
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.8412698412698413,
+      "accuracy": 0.8888888888888888,
+      "urgent_recall": 1.0,
+      "prediction_sha256": "7616460592787617012d21825e9ee9dd91631b59872e6b8483c7b46c536cc76a"
+    },
+    {
+      "condition": "expanded156",
+      "arm": "general",
+      "seed": 2026,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          3,
+          9,
+          3
+        ],
+        [
+          1,
+          5,
+          1
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.370316063864451,
+      "accuracy": 0.4444444444444444,
+      "urgent_recall": 0.4,
+      "prediction_sha256": "da0d8e949ac93b43f8558eba2bb01c308a42ec2abddb8b48b0af88870ba1365f"
+    },
+    {
+      "condition": "expanded156",
+      "arm": "general",
+      "seed": 2026,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 1.0,
+      "accuracy": 1.0,
+      "urgent_recall": 1.0,
+      "prediction_sha256": "da0d8e949ac93b43f8558eba2bb01c308a42ec2abddb8b48b0af88870ba1365f"
+    },
+    {
+      "condition": "expanded156",
+      "arm": "targeted",
+      "seed": 42,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          2,
+          4,
+          9
+        ],
+        [
+          2,
+          3,
+          2
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.3527841342486651,
+      "accuracy": 0.3333333333333333,
+      "urgent_recall": 0.6,
+      "prediction_sha256": "2b1e8b77d148830f8214e6d8e396583cb2fd37224123a5d252a31a7940e81661"
+    },
+    {
+      "condition": "expanded156",
+      "arm": "targeted",
+      "seed": 42,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.5523809523809524,
+      "accuracy": 0.7777777777777778,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "2b1e8b77d148830f8214e6d8e396583cb2fd37224123a5d252a31a7940e81661"
+    },
+    {
+      "condition": "expanded156",
+      "arm": "targeted",
+      "seed": 123,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          6,
+          6
+        ],
+        [
+          1,
+          3,
+          3
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.4443137254901961,
+      "accuracy": 0.4444444444444444,
+      "urgent_recall": 0.6,
+      "prediction_sha256": "6804b3479c0f7af3ffa32f43aafb26219a56222b80fd6ace98f2c30fa8d9a55e"
+    },
+    {
+      "condition": "expanded156",
+      "arm": "targeted",
+      "seed": 123,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.5523809523809524,
+      "accuracy": 0.7777777777777778,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "6804b3479c0f7af3ffa32f43aafb26219a56222b80fd6ace98f2c30fa8d9a55e"
+    },
+    {
+      "condition": "expanded156",
+      "arm": "targeted",
+      "seed": 2026,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          4,
+          3,
+          8
+        ],
+        [
+          1,
+          3,
+          3
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.3500184026499816,
+      "accuracy": 0.3333333333333333,
+      "urgent_recall": 0.6,
+      "prediction_sha256": "63181b295b8e8161220800f3a1e72ee6b1ccb2a6fbf927fbfd97cd66eb51ecbb"
+    },
+    {
+      "condition": "expanded156",
+      "arm": "targeted",
+      "seed": 2026,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.5523809523809524,
+      "accuracy": 0.7777777777777778,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "63181b295b8e8161220800f3a1e72ee6b1ccb2a6fbf927fbfd97cd66eb51ecbb"
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "general",
+      "seed": 42,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          8,
+          6
+        ],
+        [
+          1,
+          4,
+          2
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.41538952745849295,
+      "accuracy": 0.4444444444444444,
+      "urgent_recall": 0.4,
+      "prediction_sha256": "b31fac2b07aacde3dec330d754c4bead90ceced482651f693a097ca8d8766931"
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "general",
+      "seed": 42,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.6296296296296297,
+      "accuracy": 0.8888888888888888,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "b31fac2b07aacde3dec330d754c4bead90ceced482651f693a097ca8d8766931"
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "general",
+      "seed": 123,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          9,
+          6
+        ],
+        [
+          0,
+          5,
+          2
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.26515151515151514,
+      "accuracy": 0.4074074074074074,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "5f6cad5f5ddae8243d010f54eb267611a03ede9863d6a26d6d46c2da5a03316a"
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "general",
+      "seed": 123,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.6296296296296297,
+      "accuracy": 0.8888888888888888,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "5f6cad5f5ddae8243d010f54eb267611a03ede9863d6a26d6d46c2da5a03316a"
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "general",
+      "seed": 2026,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          2,
+          7,
+          6
+        ],
+        [
+          1,
+          3,
+          3
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.42381989832970224,
+      "accuracy": 0.4444444444444444,
+      "urgent_recall": 0.4,
+      "prediction_sha256": "68266561b8856a20d0a9a8dc7ff5af9e11716dcb748f4afb831bdc00664f0c64"
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "general",
+      "seed": 2026,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.582010582010582,
+      "accuracy": 0.7777777777777778,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "68266561b8856a20d0a9a8dc7ff5af9e11716dcb748f4afb831bdc00664f0c64"
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "targeted",
+      "seed": 42,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          1,
+          2,
+          2
+        ],
+        [
+          0,
+          5,
+          10
+        ],
+        [
+          1,
+          2,
+          4
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.3500690131124914,
+      "accuracy": 0.37037037037037035,
+      "urgent_recall": 0.2,
+      "prediction_sha256": "81d442a03c550bd2eac339828f736c049eb2fe9bcdc0f836af3c7b05ec6b1153"
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "targeted",
+      "seed": 42,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.5523809523809524,
+      "accuracy": 0.7777777777777778,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "81d442a03c550bd2eac339828f736c049eb2fe9bcdc0f836af3c7b05ec6b1153"
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "targeted",
+      "seed": 123,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          12,
+          3
+        ],
+        [
+          0,
+          7,
+          0
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.21052631578947367,
+      "accuracy": 0.4444444444444444,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "1955b8809c0bbd896f4a0be0962aecde1063a1d9b0723d0189de180e44d76c00"
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "targeted",
+      "seed": 123,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          2,
+          2
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.46464646464646464,
+      "accuracy": 0.6666666666666666,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "1955b8809c0bbd896f4a0be0962aecde1063a1d9b0723d0189de180e44d76c00"
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "targeted",
+      "seed": 2026,
+      "script_slice": "hebrew_majority",
+      "n": 27,
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          1
+        ],
+        [
+          2,
+          5,
+          8
+        ],
+        [
+          1,
+          2,
+          4
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.4600790513833992,
+      "accuracy": 0.4444444444444444,
+      "urgent_recall": 0.6,
+      "prediction_sha256": "15f92bb3dc6803df6a05bedd727b90c00c2fdbd881cb1c37f91eadc25ad3a7d2"
+    },
+    {
+      "condition": "expanded30_updates",
+      "arm": "targeted",
+      "seed": 2026,
+      "script_slice": "no_hebrew_letters",
+      "n": 9,
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          0,
+          4
+        ]
+      ],
+      "macro_f1_fixed_three_classes": 0.4888888888888889,
+      "accuracy": 0.6666666666666666,
+      "urgent_recall": 0.0,
+      "prediction_sha256": "15f92bb3dc6803df6a05bedd727b90c00c2fdbd881cb1c37f91eadc25ad3a7d2"
+    }
+  ],
+  "runner_sha256": "44743e5234efc02ce0a63774a2ed536a6fcdaee668b7901d4fe3d5c209c1ffe7",
+  "limitations": [
+    "Writing-system heuristic, not verified language or nationality; English text can contain Hebrew merchant names.",
+    "Posthoc analysis of repeatedly seen36-row development data; no retraining or new final evaluation.",
+    "All three classes stay in macro-F1; absent classes contribute zero. Always inspect support.",
+    "Different class/domain mixes and tiny subsets prevent causal language-performance claims.",
+    "Seed spread is training variation on repeated rows, not population uncertainty."
+  ]
+}
