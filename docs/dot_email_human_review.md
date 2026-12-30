@@ -8,4 +8,12 @@ The page requires a reviewer name, a reason for each exported decision and a pri
 
 Export schema is `dot_email_v1`, with11 fields: id,label,privacy_checked,subject,text,note,received_at,source_sha256,reviewer,review_schema,receipt_evidence. The source hash identifies the parsed text snapshot, not verified original attachment bytes. It is intentionally distinct from the fresh-public60 review schema; do not run the older importer on this export. Import must validate provenance, preserve user edits, and leave family/split approval pending.
 
+The dedicated importer is ready:
+
+```powershell
+python src/import_dot_email_review.py --csv data/private/ActionSignal_Email_Review_Decisions.csv --out data/private/dot_email_review_round1
+```
+
+It rejects altered source hashes, unknown/repeated IDs, invalid decisions and claimed verified receipt times without timezone/evidence. It preserves edits and unresolved CSV escapes. Receipt evidence and reviewer identity remain self-reported; human labels remain pending group audit, not final-test approval. Output is restricted to data/private and existing import folders are never overwritten. No actual human export has been received yet; five invented-data tests passed.
+
 Build: `python src/build_dot_email_review.py` (private source files required). Fixture verification: `node tests/check_email_review_ui.cjs data/private/dot_email_intake_v1/ActionSignal_Email_Review.html`. The Node check substitutes invented texts before executing the page script; it tests export/privacy guards, verified-time syntax/evidence guards, CSV escaping, navigation and autosave. It is not an interactive browser download test.
