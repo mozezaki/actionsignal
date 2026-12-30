@@ -3,7 +3,7 @@
     "revision": "0bd888b6c3ef9fca5f0a9d407bddfbbc7623486b",
     "gated": false,
     "license": "apache-2.0",
-    "status": "selected_not_downloaded_or_tested"
+    "status": "gpu_optimizer_smoke_passed_not_final_trained"
   },
   "Qwen/Qwen3-4B-Instruct-2507": {
     "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",

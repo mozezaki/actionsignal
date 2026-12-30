@@ -1,0 +1,34 @@
+{
+  "purpose": "engineering_smoke_only_not_research_evidence",
+  "model": "knowledgator/gliclass-multilang-mini",
+  "revision": "0bd888b6c3ef9fca5f0a9d407bddfbbc7623486b",
+  "fixture_rows": 6,
+  "optimizer_steps": 1,
+  "gradient_accumulation": 6,
+  "seed": 42,
+  "losses": [
+    2.484375,
+    0.000835418701171875,
+    5.40625,
+    1.9453125,
+    0.00022125244140625,
+    7.21875
+  ],
+  "gradient_norm_before_clip": 98.5,
+  "changed_small_parameter_tensors": 101,
+  "trainable_parameters": 283736834,
+  "elapsed_seconds": 11.77085529989563,
+  "peak_allocated_bytes": 2882985472,
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "cuda": "12.8",
+  "python": "3.13.17",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.27.1",
+    "gliclass": "0.1.22"
+  },
+  "real_data_used": false,
+  "checkpoint_saved": false,
+  "script_sha256": "882df37043f41f95ab33504c22d6aaca077bfdbb2476b3106da3a49ade5e0005",
+  "fixture_sha256": "f7f34ff242e310fe8e5ca66ff53be6603b9b1332b6254007ea2a6afa9d34aa9d"
+}

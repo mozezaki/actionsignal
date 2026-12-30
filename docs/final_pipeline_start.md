@@ -48,15 +48,32 @@ pinned to version0.1.22. The model snapshot remains pinned in config/final_model
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cu128
-.\.venv\Scripts\python.exe -m pip install gliclass==0.1.22 sentencepiece
+.\.venv\Scripts\python.exe -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+.\.venv\Scripts\python.exe -m pip install -r requirements-models-lock.txt
 .\.venv\Scripts\python.exe src/smoke_gliclass.py --out results/gliclass_smoke.json
 ```
 
 The script performs one AdamW update on six authored English/Hebrew fixtures,
 checks finite losses/gradients and changed weights, and records versions, GPU,
 time and peak allocated memory. It does not use real data, save a trained checkpoint,
-or measure research accuracy. Installation and execution are pending; these are
-preparation commands, not a claim that the model has been trained successfully.
+or measure research accuracy. The smoke test passed on30Dec2026: one update,101 small parameter tensors changed,
+11.77seconds and2.88GB peak allocated memory. This excludes download/loading time
+and does not estimate full-run performance. `results/gliclass_smoke.json` records
+the evidence. Use a new output filename when repeating; earlier reports are protected.
 The selected GLiClass checkpoint has a multilingual DeBERTa backbone; distinguish
 its classifier release from the age of the backbone in the presentation.
+
+
+### Setup issues resolved
+
+The environment required `socksio` for its configured proxy; it is included in the lockfile.
+GLiClass0.1.22's collator leaves input tensors on CPU in this path, so the runner explicitly
+moves them to CUDA. Its single-label loss starts with num_labels=-1, so the runner sets
+model.model.num_labels=3 and verifies both target order and logits shape before backpropagation.
+The first attempts failed before completing an optimizer step; only the saved successful
+smoke report counts as evidence. No package source files were patched.
+
+The library emitted a generic AutoTokenizer/config model-type warning and a deprecated
+return-dict warning. The successful fixture run checks execution and class mapping, not
+semantic adequacy. Actual validation and checkpoint save/reload checks remain required
+before final experiments. Full fine-tuning on approved data has not happened yet.

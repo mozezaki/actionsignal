@@ -1,5 +1,6 @@
 """One optimizer update on authored fixtures. Not a research training run or evaluation."""
 import argparse
+import hashlib
 import importlib.metadata
 import json
 import os
@@ -33,6 +34,8 @@ def main():
     model = GLiClassModel.from_pretrained(model_id, revision=revision).to('cuda')
     model.config.problem_type = 'single_label_classification'
     labels = ['urgent', 'non_urgent', 'unclear']
+    # GLiClass 0.1.22 initializes this to -1; exclusive classification needs a fixed count.
+    model.model.num_labels = len(labels)
     fixtures = [
         ('Please confirm the required booking within two hours.', 'urgent'),
         ('Your payment was received. No action is needed.', 'non_urgent'),
@@ -58,8 +61,14 @@ def main():
     losses = []
     for i in range(len(dataset)):
         batch = collator([dataset[i]])
+        batch = {key: value.to('cuda') if isinstance(value, torch.Tensor) else value
+                 for key, value in batch.items()}
+        if int(batch['labels'].item()) != labels.index(fixtures[i][1]):
+            raise RuntimeError('Dataset label order does not match the fixed class order')
         with torch.autocast('cuda', dtype=torch.bfloat16):
             output = model(**batch)
+            if tuple(output.logits.shape) != (1, 3):
+                raise RuntimeError(f'Unexpected classification shape: {tuple(output.logits.shape)}')
             loss = output.loss.mean()
         if not torch.isfinite(loss):
             raise RuntimeError('Nonfinite fixture loss')
@@ -85,6 +94,8 @@ def main():
         'python': platform.python_version(),
         'packages': {name: importlib.metadata.version(name) for name in ['torch', 'transformers', 'gliclass']},
         'real_data_used': False, 'checkpoint_saved': False,
+        'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        'fixture_sha256': hashlib.sha256(json.dumps(fixtures, ensure_ascii=False).encode()).hexdigest(),
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open('x', encoding='utf-8') as f:
