@@ -39,3 +39,24 @@ python src/import_final_review.py --source data/private/final_mail_candidates_20
 Partial reviews are supported. Duplicate IDs, changed source metadata, blank labels, and included messages lacking privacy confirmation are rejected. Edited text and exclusions are preserved. Every imported row remains unassigned and ineligible for training until scope, family overlap, and split audits are complete. Six fixture tests pass; no real human decisions have been imported yet. Retain the original CSV privately as the audit record. The export format cannot distinguish an intentionally typed apostrophe immediately before a formula character from its serialization escape; check any such rare edit against the original review.
 
 Do not publish private source data, generated review pages, or email identifiers. Public-source candidates also stay quarantined until language, scope, labels, semantic duplicates and attribution have been reviewed.
+
+## Modern-model hardware smoke test
+
+Use an isolated project environment; do not install over another project's dependencies.
+The initial CUDA installation uses the official PyTorch cu128 wheel index. GLiClass is
+pinned to version0.1.22. The model snapshot remains pinned in config/final_models.json.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+.\.venv\Scripts\python.exe -m pip install gliclass==0.1.22 sentencepiece
+.\.venv\Scripts\python.exe src/smoke_gliclass.py --out results/gliclass_smoke.json
+```
+
+The script performs one AdamW update on six authored English/Hebrew fixtures,
+checks finite losses/gradients and changed weights, and records versions, GPU,
+time and peak allocated memory. It does not use real data, save a trained checkpoint,
+or measure research accuracy. Installation and execution are pending; these are
+preparation commands, not a claim that the model has been trained successfully.
+The selected GLiClass checkpoint has a multilingual DeBERTa backbone; distinguish
+its classifier release from the age of the backbone in the presentation.
