@@ -1,6 +1,6 @@
 # Dot email candidate intake
 
-Daniel requested mailbox collection through Dot on 30 December 2026. No resulting CSV has yet been received or audited. Do not count the requested150 rows as collected data.
+Daniel requested mailbox collection through Dot on 30 December 2026. The received file contains99 candidates, not the requested maximum150. A parsed-text structural/overlap audit is complete; original-byte verification and human review remain pending. See [audit findings](dot_email_candidate_audit.md). Do not count these candidates as accepted evaluation data.
 
 Keep `ActionSignal_Real_Email_Candidates.csv` under `data/private/`. Run:
 

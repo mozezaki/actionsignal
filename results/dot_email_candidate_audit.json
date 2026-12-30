@@ -1,0 +1,77 @@
+{
+  "stage": "dot_candidate_parsed_text_audit_not_import",
+  "rows": 99,
+  "counts": {
+    "suggested_label": {
+      "unclear": 39,
+      "non_urgent": 50,
+      "urgent": 10
+    },
+    "language": {
+      "en": 44,
+      "he": 55
+    },
+    "domain": {
+      "documents": 4,
+      "service": 8,
+      "appointments": 10,
+      "payments": 16,
+      "account_access": 9,
+      "account_security": 11,
+      "delivery": 6,
+      "education": 9,
+      "employment": 10,
+      "pension": 2,
+      "transport": 2,
+      "subscription": 5,
+      "fines": 2,
+      "administrative": 2,
+      "shopping": 2,
+      "marketplace": 1
+    }
+  },
+  "distinct_family_ids": 83,
+  "issues": {
+    "missing_deadline_at": 92,
+    "escaped_cells_preserved_for_review": 1
+  },
+  "human_approved": 0,
+  "imported_rows": 0,
+  "final_test": false,
+  "limitations": [
+    "Does not verify receipt evidence, redaction completeness or label correctness.",
+    "No texts, identifiers, timestamps or predictions are included in this report.",
+    "Candidates remain AI suggestions; no training, generation or final-test approval.",
+    "Source is complete Library parsed text, not verified original bytes. Digest identifies only this representation.",
+    "Gmail internal-date attribution is an unverified source claim; no mailbox timestamp evidence was supplied here.",
+    "Automated matches include subjects and masked character shingles; they are suggestions, not confirmed duplicates.",
+    "Reserved public60 compared programmatically only; nine private reserved candidates were not read.",
+    "No unlinked row is proven independent. Source family IDs also need verification.",
+    "Source notes say whitespace normalized and footers/quoted history omitted; not guaranteed full original messages.",
+    "All99 were screened by Dot AI. Five were semantically viewed here; no human review is implied."
+  ],
+  "parsed_text_snapshot_sha256": "e718996089a840a5874741a682d9db58ce09049135a8c35e07b829a1f49319a9",
+  "original_bytes_verified": false,
+  "receipt_timestamp_basis_counts": {
+    "gmail_internal_date_utc": 99
+  },
+  "receipt_timestamps_independently_verified": 0,
+  "possible_overlap_rows_by_source": {
+    "historical_development": 9,
+    "provisional_ai7": 3,
+    "pending_human38": 3
+  },
+  "privacy_scope_flag_counts": {},
+  "rows_in_repeated_source_families": 28,
+  "families_with_multiple_rows": 12,
+  "rows_with_any_cross_source_match": 15,
+  "known_pending_cancellation_policy_rows": 1,
+  "assistant_semantically_viewed_rows": 5,
+  "prior_snapshot_sha256": {
+    "historical_development": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+    "pending_human38": "2c3495355d4cf4d6285c031c042a5f4ac0cfcd1b0735f18f4ad7c7382370e492",
+    "provisional_ai7": "188a8605a781c34a6c7a41131c7a573a479f48035f5b831587a161fbcd646000",
+    "reserved_public60": "1b10bdc07a0862c1f8c5362a5dad87a3834dd81094763b8f43ef27ef09f23753"
+  },
+  "runner_sha256": "fda7c4c94887e1d8fe15cb6dce8977c1edf9eb6040843223c05f6621d1d1a490"
+}
