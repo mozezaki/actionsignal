@@ -1,0 +1,24 @@
+{
+  "stage": "development_fixed_update_ablation",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "arms": [
+    "general",
+    "targeted"
+  ],
+  "max_updates": 30,
+  "epochs_ceiling": 5,
+  "selection": "fixed_last_update_no_best_seed",
+  "training_manifest_sha256": "13b99b32ab4cf0cd8a5914e6d68a205274c3f2a02f870ce9212b5594de4b7ffe",
+  "trainer_sha256": "f3ea6af83230a1ee13f4f0de79937a2f836ca778350ede87c8855e745e806462",
+  "final_test": false,
+  "limitations": [
+    "With accumulation5, only150 of156 rows are seen once per seed.",
+    "Old30-row five-epoch runs also used150 examples but repeated30 unique rows.",
+    "Update budget does not isolate semantic content or template diversity.",
+    "Plan written after prior development findings, before these ablation runs."
+  ]
+}

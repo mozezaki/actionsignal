@@ -56,11 +56,14 @@ def main():
     p.add_argument('--dev', type=Path, required=True)
     p.add_argument('--run', type=Path, required=True)
     p.add_argument('--epochs', type=int, default=5)
+    p.add_argument('--max-updates', type=int, default=None, help='Optional fixed optimizer-update cap; never selected using dev scores')
     p.add_argument('--seed', type=int, default=42)
     p.add_argument('--allow-ai-reviewed-synthetic', action='store_true', help='Explicit training-only allowance; never accepts AI evaluation gold')
     a = p.parse_args()
     if a.epochs < 1 or a.run.exists():
         raise ValueError('Positive epoch count and fresh run directory required')
+    if a.max_updates is not None and a.max_updates < 1:
+        raise ValueError('Positive update cap required')
     train, dev = load_checked(a.train, a.dev, a.allow_ai_reviewed_synthetic)
     import torch
     from transformers import AutoTokenizer, set_seed
@@ -107,7 +110,8 @@ def main():
     manifest = dict(stage='legacy_development_exploratory_not_final_test', model=model_id, revision=revision,
                     allow_ai_reviewed_synthetic=a.allow_ai_reviewed_synthetic,
                     seed=a.seed, epochs=a.epochs, learning_rate=1e-5, weight_decay=0.01, micro_batch=1,
-                    accumulation_steps=5, max_length=384, checkpoint_selection='last_epoch_fixed_in_advance',
+                    accumulation_steps=5, max_length=384, checkpoint_selection='fixed_update_cap' if a.max_updates else 'last_epoch_fixed_in_advance',
+                    max_updates=a.max_updates,
                     label_order=LABELS, label_descriptions=DESCRIPTIONS, train_rows=len(train), dev_rows=len(dev),
                     train_sha256=hashlib.sha256(a.train.read_bytes()).hexdigest(), dev_sha256=hashlib.sha256(a.dev.read_bytes()).hexdigest(),
                     script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -119,6 +123,7 @@ def main():
     before = evaluate(model, 'pretrained')
     optimizer = torch.optim.AdamW(model.parameters(), lr=1e-5, weight_decay=0.01)
     torch.cuda.reset_peak_memory_stats(); started = time.perf_counter(); epoch_losses = []
+    updates = 0; examples_seen = 0; distinct_seen = set()
     for epoch in range(a.epochs):
         model.train(); order = list(range(len(train))); random.shuffle(order); losses=[]
         for start in range(0, len(order), 5):
@@ -129,8 +134,11 @@ def main():
                 if not torch.isfinite(loss): raise RuntimeError('Nonfinite training loss')
                 (loss / len(chunk)).backward(); losses.append(float(loss.detach()))
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True); optimizer.step()
+            updates += 1; examples_seen += len(chunk); distinct_seen.update(chunk)
+            if a.max_updates is not None and updates >= a.max_updates: break
         epoch_losses.append(sum(losses)/len(losses))
         print(json.dumps({'epoch':epoch+1,'mean_train_loss':epoch_losses[-1]}), flush=True)
+        if a.max_updates is not None and updates >= a.max_updates: break
     torch.cuda.synchronize(); seconds=time.perf_counter()-started
     peak=torch.cuda.max_memory_allocated(); after=evaluate(model,'finetuned')
     model.eval()
@@ -142,7 +150,8 @@ def main():
     with torch.inference_mode(): reloaded=restored(**batch(train_ds,0)).logits.float().cpu()
     if not torch.allclose(probe,reloaded,rtol=1e-4,atol=1e-4):raise RuntimeError('Saved checkpoint reload mismatch')
     report=dict(pretrained=before,finetuned=after,epoch_losses=epoch_losses,training_seconds=seconds,
-                peak_allocated_bytes=peak,optimizer_steps=a.epochs*math.ceil(len(train)/5),checkpoint_reload_verified=True,
+                peak_allocated_bytes=peak,optimizer_steps=updates,training_examples_seen=examples_seen,
+                distinct_training_rows_seen=len(distinct_seen),checkpoint_reload_verified=True,
                 final_test=False)
     (a.run/'metrics.json').write_text(json.dumps(report,indent=2))
     print(json.dumps({'pretrained_macro_f1':before['macro_f1'],'finetuned_macro_f1':after['macro_f1'],'checkpoint_reload_verified':True}))
