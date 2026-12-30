@@ -26,9 +26,15 @@ class UrgencyTests(unittest.TestCase):
     def test_valid_disjoint_data(self): validate(rows('a'),rows('b'))
     def test_ai_training_requires_explicit_flag(self):
         train=rows('a')
-        for r in train: r.update(source_type='synthetic',annotation_status='ai_reviewed')
+        for r in train: r.update(source_type='synthetic',annotation_status='ai_reviewed',reviewer_type='ai',human_approved=False,training_eligible=True)
         with self.assertRaises(ValueError): validate(train,rows('b'))
         validate(train,rows('b'),True)
+    def test_ai_opt_in_requires_training_eligibility_and_attribution(self):
+        for field, value in [('training_eligible',False),('reviewer_type','human'),('human_approved',True)]:
+            train=rows('a')
+            for r in train:r.update(source_type='synthetic',annotation_status='ai_reviewed',reviewer_type='ai',human_approved=False,training_eligible=True)
+            train[0][field]=value
+            with self.assertRaises(ValueError):validate(train,rows('b'),True)
     def test_ai_flag_cannot_approve_evaluation(self):
         evaluation=rows('b'); evaluation[0]['annotation_status']='ai_reviewed'
         with self.assertRaises(ValueError): validate(rows('a'),evaluation,True)

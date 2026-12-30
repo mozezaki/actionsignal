@@ -1,0 +1,429 @@
+{
+  "stage": "matched_30_per_arm_historical_development",
+  "final_test": false,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "summaries": {
+    "general": {
+      "mean_macro_f1": 0.43333333333333335,
+      "sample_sd_macro_f1": 0.0,
+      "gliclass_mean_macro_f1": 0.4963612529722928,
+      "gliclass_minus_tfidf": 0.06302791963895943
+    },
+    "targeted": {
+      "mean_macro_f1": 0.3682539682539683,
+      "sample_sd_macro_f1": 0.0,
+      "gliclass_mean_macro_f1": 0.534771126368957,
+      "gliclass_minus_tfidf": 0.16651715811498868
+    }
+  },
+  "tfidf_runs": [
+    {
+      "arm": "general",
+      "seed": 42,
+      "model": "character TF-IDF (3-5) + balanced logistic regression C=1",
+      "sklearn_version": "1.10.0",
+      "train_sha256": "ac0fae220d3f86d01c7fbeb15fb1355c99e22a0d81e56c57053e29a217aab886",
+      "eval_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+      "runner_sha256": "08f892fa90bde611549fc6686fd1bfb4214e29a5591c5ec60ec8965a67564231",
+      "result_sha256": "cb1d678522ce18a7217f9cba21bb5d17e9da06271087eb033aaeb0d309de7ee4",
+      "accuracy": 0.4444444444444444,
+      "metrics": {
+        "urgent": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1-score": 0.3333333333333333,
+          "support": 6.0
+        },
+        "non_urgent": {
+          "precision": 0.6363636363636364,
+          "recall": 0.3684210526315789,
+          "f1-score": 0.4666666666666667,
+          "support": 19.0
+        },
+        "unclear": {
+          "precision": 0.46153846153846156,
+          "recall": 0.5454545454545454,
+          "f1-score": 0.5,
+          "support": 11.0
+        },
+        "accuracy": 0.4444444444444444,
+        "macro avg": {
+          "precision": 0.4493006993006993,
+          "recall": 0.47129186602870815,
+          "f1-score": 0.43333333333333335,
+          "support": 36.0
+        },
+        "weighted avg": {
+          "precision": 0.5185508935508936,
+          "recall": 0.4444444444444444,
+          "f1-score": 0.45462962962962966,
+          "support": 36.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          7,
+          7,
+          5
+        ],
+        [
+          2,
+          3,
+          6
+        ]
+      ],
+      "label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear"
+      ]
+    },
+    {
+      "arm": "general",
+      "seed": 123,
+      "model": "character TF-IDF (3-5) + balanced logistic regression C=1",
+      "sklearn_version": "1.10.0",
+      "train_sha256": "ac0fae220d3f86d01c7fbeb15fb1355c99e22a0d81e56c57053e29a217aab886",
+      "eval_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+      "runner_sha256": "08f892fa90bde611549fc6686fd1bfb4214e29a5591c5ec60ec8965a67564231",
+      "result_sha256": "a6c65f60615b9f498dd20a76d5df16fcd28bde029699f8190c2d5757e44fd0c7",
+      "accuracy": 0.4444444444444444,
+      "metrics": {
+        "urgent": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1-score": 0.3333333333333333,
+          "support": 6.0
+        },
+        "non_urgent": {
+          "precision": 0.6363636363636364,
+          "recall": 0.3684210526315789,
+          "f1-score": 0.4666666666666667,
+          "support": 19.0
+        },
+        "unclear": {
+          "precision": 0.46153846153846156,
+          "recall": 0.5454545454545454,
+          "f1-score": 0.5,
+          "support": 11.0
+        },
+        "accuracy": 0.4444444444444444,
+        "macro avg": {
+          "precision": 0.4493006993006993,
+          "recall": 0.47129186602870815,
+          "f1-score": 0.43333333333333335,
+          "support": 36.0
+        },
+        "weighted avg": {
+          "precision": 0.5185508935508936,
+          "recall": 0.4444444444444444,
+          "f1-score": 0.45462962962962966,
+          "support": 36.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          7,
+          7,
+          5
+        ],
+        [
+          2,
+          3,
+          6
+        ]
+      ],
+      "label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear"
+      ]
+    },
+    {
+      "arm": "general",
+      "seed": 2026,
+      "model": "character TF-IDF (3-5) + balanced logistic regression C=1",
+      "sklearn_version": "1.10.0",
+      "train_sha256": "ac0fae220d3f86d01c7fbeb15fb1355c99e22a0d81e56c57053e29a217aab886",
+      "eval_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+      "runner_sha256": "08f892fa90bde611549fc6686fd1bfb4214e29a5591c5ec60ec8965a67564231",
+      "result_sha256": "0778c9eb174e1db9ede1ff6eaf791069c18dd925c2030f6dc68c28da62e1eaeb",
+      "accuracy": 0.4444444444444444,
+      "metrics": {
+        "urgent": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1-score": 0.3333333333333333,
+          "support": 6.0
+        },
+        "non_urgent": {
+          "precision": 0.6363636363636364,
+          "recall": 0.3684210526315789,
+          "f1-score": 0.4666666666666667,
+          "support": 19.0
+        },
+        "unclear": {
+          "precision": 0.46153846153846156,
+          "recall": 0.5454545454545454,
+          "f1-score": 0.5,
+          "support": 11.0
+        },
+        "accuracy": 0.4444444444444444,
+        "macro avg": {
+          "precision": 0.4493006993006993,
+          "recall": 0.47129186602870815,
+          "f1-score": 0.43333333333333335,
+          "support": 36.0
+        },
+        "weighted avg": {
+          "precision": 0.5185508935508936,
+          "recall": 0.4444444444444444,
+          "f1-score": 0.45462962962962966,
+          "support": 36.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          2
+        ],
+        [
+          7,
+          7,
+          5
+        ],
+        [
+          2,
+          3,
+          6
+        ]
+      ],
+      "label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear"
+      ]
+    },
+    {
+      "arm": "targeted",
+      "seed": 42,
+      "model": "character TF-IDF (3-5) + balanced logistic regression C=1",
+      "sklearn_version": "1.10.0",
+      "train_sha256": "09476c1923936750840c6862ed80bcb6b01070ec35d323fd208987322fa59c82",
+      "eval_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+      "runner_sha256": "08f892fa90bde611549fc6686fd1bfb4214e29a5591c5ec60ec8965a67564231",
+      "result_sha256": "6c5fae6814f768a1fc20250f43becfe6d6f67c84bac74fc7b6caa5d73e6e5b79",
+      "accuracy": 0.4166666666666667,
+      "metrics": {
+        "urgent": {
+          "precision": 0.125,
+          "recall": 0.16666666666666666,
+          "f1-score": 0.14285714285714285,
+          "support": 6.0
+        },
+        "non_urgent": {
+          "precision": 0.6666666666666666,
+          "recall": 0.3157894736842105,
+          "f1-score": 0.42857142857142855,
+          "support": 19.0
+        },
+        "unclear": {
+          "precision": 0.42105263157894735,
+          "recall": 0.7272727272727273,
+          "f1-score": 0.5333333333333333,
+          "support": 11.0
+        },
+        "accuracy": 0.4166666666666667,
+        "macro avg": {
+          "precision": 0.4042397660818713,
+          "recall": 0.4032429558745348,
+          "f1-score": 0.3682539682539683,
+          "support": 36.0
+        },
+        "weighted avg": {
+          "precision": 0.5013401559454191,
+          "recall": 0.4166666666666667,
+          "f1-score": 0.412962962962963,
+          "support": 36.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          5,
+          6,
+          8
+        ],
+        [
+          2,
+          1,
+          8
+        ]
+      ],
+      "label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear"
+      ]
+    },
+    {
+      "arm": "targeted",
+      "seed": 123,
+      "model": "character TF-IDF (3-5) + balanced logistic regression C=1",
+      "sklearn_version": "1.10.0",
+      "train_sha256": "09476c1923936750840c6862ed80bcb6b01070ec35d323fd208987322fa59c82",
+      "eval_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+      "runner_sha256": "08f892fa90bde611549fc6686fd1bfb4214e29a5591c5ec60ec8965a67564231",
+      "result_sha256": "8dc81cbc749ac1a9f71089edd2df916f3ec278aa6b70d38aac1427fcc4f72324",
+      "accuracy": 0.4166666666666667,
+      "metrics": {
+        "urgent": {
+          "precision": 0.125,
+          "recall": 0.16666666666666666,
+          "f1-score": 0.14285714285714285,
+          "support": 6.0
+        },
+        "non_urgent": {
+          "precision": 0.6666666666666666,
+          "recall": 0.3157894736842105,
+          "f1-score": 0.42857142857142855,
+          "support": 19.0
+        },
+        "unclear": {
+          "precision": 0.42105263157894735,
+          "recall": 0.7272727272727273,
+          "f1-score": 0.5333333333333333,
+          "support": 11.0
+        },
+        "accuracy": 0.4166666666666667,
+        "macro avg": {
+          "precision": 0.4042397660818713,
+          "recall": 0.4032429558745348,
+          "f1-score": 0.3682539682539683,
+          "support": 36.0
+        },
+        "weighted avg": {
+          "precision": 0.5013401559454191,
+          "recall": 0.4166666666666667,
+          "f1-score": 0.412962962962963,
+          "support": 36.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          5,
+          6,
+          8
+        ],
+        [
+          2,
+          1,
+          8
+        ]
+      ],
+      "label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear"
+      ]
+    },
+    {
+      "arm": "targeted",
+      "seed": 2026,
+      "model": "character TF-IDF (3-5) + balanced logistic regression C=1",
+      "sklearn_version": "1.10.0",
+      "train_sha256": "09476c1923936750840c6862ed80bcb6b01070ec35d323fd208987322fa59c82",
+      "eval_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+      "runner_sha256": "08f892fa90bde611549fc6686fd1bfb4214e29a5591c5ec60ec8965a67564231",
+      "result_sha256": "5415287ae527d49626687df1e46792117f4e62bc0f6354d1f02dfdda38e490ff",
+      "accuracy": 0.4166666666666667,
+      "metrics": {
+        "urgent": {
+          "precision": 0.125,
+          "recall": 0.16666666666666666,
+          "f1-score": 0.14285714285714285,
+          "support": 6.0
+        },
+        "non_urgent": {
+          "precision": 0.6666666666666666,
+          "recall": 0.3157894736842105,
+          "f1-score": 0.42857142857142855,
+          "support": 19.0
+        },
+        "unclear": {
+          "precision": 0.42105263157894735,
+          "recall": 0.7272727272727273,
+          "f1-score": 0.5333333333333333,
+          "support": 11.0
+        },
+        "accuracy": 0.4166666666666667,
+        "macro avg": {
+          "precision": 0.4042397660818713,
+          "recall": 0.4032429558745348,
+          "f1-score": 0.3682539682539683,
+          "support": 36.0
+        },
+        "weighted avg": {
+          "precision": 0.5013401559454191,
+          "recall": 0.4166666666666667,
+          "f1-score": 0.412962962962963,
+          "support": 36.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          5,
+          6,
+          8
+        ],
+        [
+          2,
+          1,
+          8
+        ]
+      ],
+      "label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear"
+      ]
+    }
+  ],
+  "gliclass_report_sha256": "4b168cb17ca65fb1288730dd8f323aa294b9b4d36f1d24f5d76548193db35e2a",
+  "limitations": [
+    "Previously seen 36-message development set; not a final test.",
+    "AI self-reviewed synthetic labels, 30 per arm.",
+    "Default lbfgs logistic solver is effectively deterministic here; repeated seeds do not create independent data.",
+    "Seed standard deviation is not population uncertainty.",
+    "No hyperparameter search; model families have different inductive biases and training procedures."
+  ]
+}

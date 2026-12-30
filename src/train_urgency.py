@@ -23,7 +23,9 @@ def validate(train, evaluation, allow_ai_reviewed_synthetic=False):
                 if not isinstance(r.get(key), str) or not r[key].strip():
                     raise ValueError(f'{name}: missing {key}')
             ai_pilot = (name == 'train' and allow_ai_reviewed_synthetic and
-                        r.get('source_type') == 'synthetic' and r.get('annotation_status') == 'ai_reviewed')
+                        r.get('source_type') == 'synthetic' and r.get('annotation_status') == 'ai_reviewed'
+                        and r.get('reviewer_type') == 'ai' and r.get('human_approved') is False
+                        and r.get('training_eligible') is True)
             if r.get('label') not in LABELS or (r.get('annotation_status') != 'approved' and not ai_pilot):
                 raise ValueError('Every row needs an approved three-class label')
             text = ' '.join(r['text'].lower().split())
@@ -48,7 +50,7 @@ def main():
     p.add_argument('--allow-ai-reviewed-synthetic', action='store_true', help='Explicit exploratory mode; never applies to real evaluation labels')
     args = p.parse_args()
     if args.out.exists():
-        raise FileExistsError("Choose a new output path; existing results are preserved")
+        raise FileExistsError('Preserve prior results; choose a fresh output path')
     train, evaluation = load(args.train), load(args.eval)
     validate(train, evaluation, args.allow_ai_reviewed_synthetic)
     from sklearn import __version__
@@ -67,6 +69,7 @@ def main():
         'exploratory_ai_reviewed_training': args.allow_ai_reviewed_synthetic,
         'train_sha256': hashlib.sha256(args.train.read_bytes()).hexdigest(),
         'eval_sha256': hashlib.sha256(args.eval.read_bytes()).hexdigest(),
+        'runner_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         'accuracy': accuracy_score(gold,pred),
         'metrics': classification_report(gold,pred,labels=LABELS,output_dict=True,zero_division=0),
         'label_order': LABELS, 'confusion_matrix': confusion_matrix(gold,pred,labels=LABELS).tolist(),
