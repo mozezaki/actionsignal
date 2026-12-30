@@ -38,6 +38,7 @@ The requirement column condenses the professor's guides. Evidence and targets ar
 
 ## Current inventory — do not confuse counts
 
+- **312 accepted new synthetic rows, 156/arm:** all now used in six GLiClass fine-tunes and six TF-IDF fits. Expanded mean development macro-F1: GLiClass0.478/0.468 and TF-IDF0.333/0.310 (general/targeted), lower than the earlier30/arm pilot. All six neural checkpoints failed the expected49-to-48-hour transition on the synthetic diagnostic. See [expanded comparison](matched156_model_comparison.md). Final real evaluation remains pending; do not mark its gates complete.
 - **210 historical synthetic messages:**180 AI-reviewed training examples plus30 reviewed/adjudicated pilot examples. Preserve prior experiments separately.
 - **36 seen real development messages:**6urgent,19non-urgent,11unclear. These are not independent test data.
 - **9 reserved real candidates:**still need human labels and split checks. No model evaluation on them during this work.

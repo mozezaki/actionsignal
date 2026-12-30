@@ -1,0 +1,97 @@
+{
+  "stage": "frozen_existing_training_bundle_not_new_generation",
+  "rows": 312,
+  "rows_per_arm": 156,
+  "sources": [
+    {
+      "batch": "final_assistant_reviewed_v1",
+      "rows": 60,
+      "sha256": "2f38f830108772daef160c5afea548749853bc35ff73138758c1bc3125ecaedd"
+    },
+    {
+      "batch": "briefed_reviewed_v1",
+      "rows": 12,
+      "sha256": "421fd0275672e9ac08179eb7255e5636e02fad20fe38c77951c05aeeed834c80"
+    },
+    {
+      "batch": "assistant_expansion_batch2_v1",
+      "rows": 60,
+      "sha256": "7d3aa31519be5c74be407d01ef1d67a9142c733ab268e623455f9be440c212ef"
+    },
+    {
+      "batch": "assistant_deadline_batch3_v1",
+      "rows": 60,
+      "sha256": "6f30c57cc9853e000d8d611ee2204948c4edc831f4ecaaefdf41b3eb5107df48"
+    },
+    {
+      "batch": "assistant_boundary_batch4_v1",
+      "rows": 120,
+      "sha256": "d0b753b9ede497b4f15f625409ac70450dfe5dde1b3129a5214399e327745185"
+    }
+  ],
+  "arm_sha256": {
+    "general": "01356d1ef371d1ba66ee9cf0e666b3401efc9dbc5e3d37d235676873500e9aeb",
+    "targeted": "d9b2b5038285937377a2cc605be630adaf40e7cbd61fef14bddc3c619f6997af"
+  },
+  "balance": {
+    "general": {
+      "label": {
+        "urgent": 52,
+        "non_urgent": 52,
+        "unclear": 52
+      },
+      "language": {
+        "he": 78,
+        "en": 78
+      },
+      "domain": {
+        "payments": 33,
+        "appointments": 33,
+        "deliveries_services": 30,
+        "administration": 30,
+        "personal_work": 30
+      }
+    },
+    "targeted": {
+      "label": {
+        "urgent": 52,
+        "non_urgent": 52,
+        "unclear": 52
+      },
+      "language": {
+        "he": 78,
+        "en": 78
+      },
+      "domain": {
+        "payments": 33,
+        "appointments": 33,
+        "deliveries_services": 30,
+        "administration": 30,
+        "personal_work": 30
+      }
+    }
+  },
+  "human_approved": 0,
+  "runner_sha256": "ab0a96758dc33f60a23bbbdac4498b8b745d9d36277b10f1a0e797202f737918",
+  "development_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "epochs": 5,
+  "selection": "last_epoch_all_seeds",
+  "final_test": false,
+  "planned_comparisons": [
+    "Matched TF-IDF and full-weight GLiClass on historical36 development rows.",
+    "Compare means to earlier30-per-arm pilot; do not choose the best seed.",
+    "Temporal diagnostic remains synthetic development evidence; no final-test claims."
+  ],
+  "limitations": [
+    "AI self-reviewed labels and repeatedly seen real development set.",
+    "156 examples per arm remain below the1200/arm final target.",
+    "Five epochs now imply160 updates versus30 previously; this is not a fixed-update learning curve.",
+    "Source methods differ by batch but each method is matched between arms.",
+    "No new synthetic count: this bundle duplicates existing accepted rows for reproducible training."
+  ]
+}

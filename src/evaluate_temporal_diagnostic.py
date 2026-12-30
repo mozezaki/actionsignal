@@ -66,7 +66,9 @@ def contrast_metrics(rows, predictions):
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--build-only',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--build-only',action='store_true')
+    parser.add_argument('--training-count',type=int,choices=[30,156],default=30)
+    args=parser.parse_args()
     rows=build_rows()
     path=ROOT/'data/diagnostics/temporal_v1.jsonl'
     raw=''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in rows).encode('utf-8')
@@ -79,7 +81,8 @@ def main():
     path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
     if args.build_only:
         print(json.dumps(dict(rows=len(rows),groups=4,labels=dict(Counter(r['label'] for r in rows)),sha256=hashlib.sha256(raw).hexdigest())));return
-    out=ROOT/'runs/diagnostics/temporal_v1'
+    run_name='temporal_v1' if args.training_count==30 else 'temporal_v1_156'
+    out=ROOT/f'runs/diagnostics/{run_name}'
     if out.exists():raise FileExistsError('Preserve first diagnostic run')
     import torch
     from transformers import AutoTokenizer
@@ -91,7 +94,10 @@ def main():
     reports=[]
     for arm in ['general','targeted']:
         for seed in [42,123,2026]:
-            source=ROOT/f'runs/private/gliclass_reviewed30_{arm}_seed{seed}'
+            source=ROOT/f'runs/private/gliclass_reviewed{args.training_count}_{arm}_seed{seed}'
+            source_manifest=json.loads((source/'manifest.json').read_text())
+            if source_manifest['train_rows']!=args.training_count or source_manifest['seed']!=seed:
+                raise ValueError('Unexpected checkpoint metadata')
             model=GLiClassModel.from_pretrained(source/'checkpoint',use_kernels=False).to(device='cuda',dtype=torch.float32)
             tokenizer=AutoTokenizer.from_pretrained(source/'checkpoint')
             model.config.problem_type='single_label_classification';model.model.num_labels=3;model.eval()
@@ -118,7 +124,7 @@ def main():
             del model,ds,collator;gc.collect();torch.cuda.empty_cache()
     result=dict(stage='assistant_authored_synthetic_diagnostic',final_test=False,rows=24,groups=4,label_order=LABELS,
         dataset_sha256=hashlib.sha256(raw).hexdigest(),runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),runs=reports,
-        training_rows_per_model=30,training_body_overlap=0,
+        training_rows_per_model=args.training_count,training_body_overlap=0,
         limitations=['Only four assistant-authored situations; non-blind policy-derived labels, not human gold.',
             'Diagnostic authored after observing development weaknesses; not preregistered final evaluation.',
             'Required-message bodies deliberately repeat across receipt variants; rows are not independent.',
@@ -126,7 +132,7 @@ def main():
             'Exact body screening does not establish absence of related semantic templates.',
             'Known cutoff and explicit timezone simplify the task; policy agreement is not independent validation.'])
     (out/'summary.json').write_text(json.dumps(result,indent=2)+'\n')
-    (ROOT/'results/temporal_diagnostic_v1.json').write_text(json.dumps(result,indent=2)+'\n')
+    (ROOT/f'results/{run_name}.json').write_text(json.dumps(result,indent=2)+'\n')
 
 
 if __name__=='__main__':main()

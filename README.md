@@ -10,7 +10,7 @@ Input: subject, message and a genuine receipt timestamp where available. Output:
 
 - [Working final checklist](docs/ActionSignal_Final_Checklist.md)
 - [Current synthetic inventory](results/new_synthetic_inventory.json)
-- [Matched model comparison](docs/reviewed_pilot_model_comparison.md)
+- [Expanded matched model comparison](docs/matched156_model_comparison.md) and [earlier pilot](docs/reviewed_pilot_model_comparison.md)
 - [Extraction + policy comparison](docs/extraction_development_ablation.md)
 - [Receipt-time ablation](docs/receipt_masking_development_ablation.md)
 - [Real-source audit](docs/real_dataset_search.md) and [human-review preparation](docs/fresh_public_human_review.md)
@@ -31,7 +31,9 @@ The historical 210 synthetic rows are separate. The 10,800 imported NotifAI rows
 
 ## Matched training pilot
 
-These runs used **only the first 60 new synthetic messages: 30 per arm**, evaluated on the same 36 previously seen real messages. They were not retrained on the current 312-row inventory.
+**Expanded experiment:** all 312 accepted rows have now been used in matched 156-per-arm runs. Three-seed GLiClass mean macro-F1 was **0.478 general / 0.468 targeted**; TF-IDF was **0.333 / 0.310**. Both models' means declined relative to the earlier pilot below. All six GLiClass checkpoints reloaded successfully, but all missed the expected 49-to-48-hour transition in the separate synthetic diagnostic. These are negative development findings, not final-test results. See [settings, limitations and reproduction](docs/matched156_model_comparison.md).
+
+The earlier runs below used **only the first 60 new synthetic messages: 30 per arm**, evaluated on the same 36 previously seen real messages. Their results are preserved separately from the expanded experiment.
 
 | Model | General macro-F1 | Targeted macro-F1 |
 |---|---:|---:|
