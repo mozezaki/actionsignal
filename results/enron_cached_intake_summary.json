@@ -1,0 +1,44 @@
+{
+  "source_url": "https://www.cs.cmu.edu/~enron/enron_mail_20150507.tar.gz",
+  "source_release": "2015-05-07",
+  "source_sha256": "7bcfb407e3bc32628698f14beff2b2131ffaa54c3633ed306a1b9a333f79b212",
+  "source_incomplete": true,
+  "status": "partial_archive_development_screen_only",
+  "counters": {
+    "archive_files": 314027,
+    "unique_length_eligible": 132117,
+    "format_or_length_excluded": 39924,
+    "exact_body_duplicates_removed": 141269,
+    "raw_size_excluded": 716,
+    "incomplete_stream_end": 1
+  },
+  "eligible_strata": {
+    "other": 56464,
+    "action_only": 26338,
+    "action_and_time": 49315
+  },
+  "eligible_mailboxes": 89,
+  "sampled_rows": 500,
+  "sampled_strata": {
+    "action_and_time": 300,
+    "action_only": 150,
+    "other": 50
+  },
+  "sampled_mailboxes": 89,
+  "sampled_aware_sent_dates": 500,
+  "sampled_development_exposed": 0,
+  "exposure_manifest_sha256": "6d375306a5351ab04acd194bf7f5b271905b7e86870f15a747840752c1da32fb",
+  "verified_receipt_times": 0,
+  "approved_urgency_labels": 0,
+  "accepted_training_rows": 0,
+  "runner_sha256": "d33a189335fa799752b90c300138f68ec031f140e22b2665b6c8ccf80d8332e3",
+  "limitations": [
+    "Incomplete cached archive prefix; mailbox coverage is archive-order biased.",
+    "Enriched sample of short plain-text emails, not representative prevalence.",
+    "Exact duplicates removed globally; first archive occurrence determines mailbox attribution.",
+    "Near duplicates, copied threads and template families still require review.",
+    "Date header is sender-supplied sent time, never asserted to be receipt time.",
+    "Old public corporate emails may be in model pretraining; not modern notification evidence.",
+    "All message text and raw selected emails remain local and excluded from generation."
+  ]
+}

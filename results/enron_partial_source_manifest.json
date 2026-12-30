@@ -1,0 +1,14 @@
+{
+  "url": "https://www.cs.cmu.edu/~enron/enron_mail_20150507.tar.gz",
+  "release": "2015-05-07",
+  "archive_filename": "archive_prefix.tar.gz",
+  "incomplete": true,
+  "expected_complete_bytes": 443254787,
+  "cached_contiguous_bytes": 290455552,
+  "sha256": "7bcfb407e3bc32628698f14beff2b2131ffaa54c3633ed306a1b9a333f79b212",
+  "original_prefix_bytes": 68157440,
+  "reason": "Further transfer blocked by network policy; no retry through alternate transport",
+  "cached_chunks_used_count": 53,
+  "archive_complete": false,
+  "background_transfer_active": false
+}

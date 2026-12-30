@@ -8,7 +8,7 @@ import json
 import subprocess
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from audit_enron_real import parse_message,normalized_key
+from audit_enron_real import parse_message,normalized_key,partial_end
 
 class EnronIntakeTests(unittest.TestCase):
     def test_sent_time_is_never_receipt_or_urgency(self):
@@ -32,6 +32,12 @@ class EnronIntakeTests(unittest.TestCase):
     def test_dedup_normalizes_case_and_whitespace(self):
         self.assertEqual(normalized_key('Please SEND\n form'),normalized_key('please send form'))
 
+    def test_only_expected_partial_end_is_tolerated(self):
+        self.assertTrue(partial_end(EOFError()))
+        self.assertTrue(partial_end(tarfile.ReadError('unexpected end of data')))
+        self.assertFalse(partial_end(tarfile.ReadError('bad checksum')))
+        self.assertFalse(partial_end(ValueError('unexpected end of data')))
+
     def test_archive_screen_preserves_exposure_and_deduplicates(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);archive=root/'enron_mail_20150507.tar.gz'
@@ -52,5 +58,15 @@ class EnronIntakeTests(unittest.TestCase):
             rows=[json.loads(line) for line in (root/'out/screening_candidates.jsonl').read_text().splitlines()]
             self.assertTrue(all(row['label'] is None and not row['training_eligible'] and row['received_at'] is None for row in rows))
             self.assertNotEqual(subprocess.run(command,capture_output=True).returncode,0)
+
+    def test_incomplete_manifest_requires_explicit_flag(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/'source_manifest.json').write_text(json.dumps({'incomplete':True}),encoding='utf-8')
+            command=[sys.executable,str(Path(__file__).resolve().parents[1]/'src/audit_enron_real.py'),'--source',str(root),'--out',str(root/'out')]
+            result=subprocess.run(command,capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertIn('Partial source requires --allow-incomplete',result.stderr)
+            self.assertFalse((root/'out').exists())
 
 if __name__=='__main__':unittest.main()

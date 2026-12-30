@@ -65,6 +65,25 @@ An end-to-end fixture archive now verifies duplicate removal, development-exposu
 
 This is conservative automated preparation, not comprehensive anonymization. Names, addresses, unrecognized codes and source mailbox metadata still require review. No row is approved for public release, human-approved, training-eligible or available to generation. The original text and existing labels remain unchanged. The current tests check preservation of example deadlines and amounts, identifier replacement and no implicit approval;101 tests pass. Private/local copies and source emails are not included in the public commit.
 
+## Transfer interruption and local continuation
+
+The ranged transfer later stopped with an executor network-policy block for `www.cs.cmu.edu:443`. No alternate transport was used to bypass the block. The waiting full-archive job was stopped. The68,157,440-byte original prefix and53 completed adjacent chunks were preserved and assembled locally into a separate290,455,552-byte prefix (65.53% of the443,254,787-byte expected archive). This is not a completed download.
+
+`results/enron_partial_source_manifest.json` records the partial-source hash and transfer status. Broader local screening uses an explicitly incomplete manifest and `--allow-incomplete`; the runner rejects an incomplete source unless this flag is supplied. Its output must retain incomplete-source and archive-order bias warnings. It does not replace a complete scan or establish representative mailbox coverage.102 tests pass after adding the incomplete-source gate.
+
+The first cached-prefix pass reached more than300,000 files but stopped on the final truncated member before writing a sample. Handling was corrected for the specific expected `unexpected end of data` condition under the explicit partial-source flag only; checksum and unrelated read errors still fail.103 tests pass. The corrected local scan completed and saved500 candidates.
+
+## Completed cached-prefix screening
+
+- Inspected314,027 archive entries, including the final incomplete member; retained132,117 unique short plain-text bodies after141,269 exact-body duplicate removals,39,924 format/length exclusions and716 raw-size exclusions.
+- Selected500 rows from89 mailboxes:300 action-and-time keyword matches,150 action-only matches,50 other rows. The available source is incomplete, and keyword strata are not urgency classes.
+- All500 have parseable timezone-aware sender Date headers; **zero have verified receipt timestamps**. Do not silently substitute sent time into the receipt-time field.
+- Zero selected rows exactly match the30-message suitability pilot by source ID or normalized body. This does not establish thread/family independence, human review, or freedom from model pretraining exposure.
+- All500 remain unreviewed under the urgency policy, unassigned and ineligible for training/generation. See `results/enron_cached_intake_summary.json` for source/runner hashes and counts.
+- A separate local review copy redacted994 matched items across237 rows (271 phone numbers,139 URLs,579 email addresses,2 booking references,2 ticket numbers,1 loyalty identifier). See `results/enron_cached_privacy_summary.json`. Residual names, addresses, IDs and semantic preservation still require review; zero public-release approvals.
+
+The current message-level public review pool is988 candidates:488 NUS SMS plus500 Enron emails. The3,655 Enron intent sentences are tracked separately and must not be added as3,655 full notifications. No accepted-real-label count has increased from these imports. Next steps are scope review, source/thread grouping and privacy verification, followed by clearly attributed annotations under the frozen policy.
+
 1. Sample full Enron messages for domain relevance before a large annotation investment; retain source dates without fabricating receipt-time semantics.
 2. Review candidate scope, redact remaining identifiers and group threads/templates/contributors before assigning splits. Do not force rare urgent labels.
 3. Keep AI annotations explicitly provisional. Final human-reviewed evaluation remains an outstanding requirement.

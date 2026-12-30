@@ -15,6 +15,16 @@ from audit_nus_real import ACTION, TIME
 def normalized_key(text):
     return hashlib.sha256(' '.join(unicodedata.normalize('NFKC',text).casefold().split()).encode()).hexdigest()
 
+def partial_end(error):
+    return isinstance(error,EOFError) or (isinstance(error,tarfile.ReadError) and str(error)=='unexpected end of data')
+
+def archive_members(tar, allow_incomplete, counters):
+    try:
+        yield from tar
+    except (EOFError,tarfile.ReadError) as error:
+        if not allow_incomplete or not partial_end(error):raise
+        counters['incomplete_stream_end']=1
+
 def parse_message(raw, member_name):
     msg=BytesParser(policy=email.policy.default).parsebytes(raw)
     if msg.is_multipart() or msg.get_content_type()!='text/plain':
@@ -46,10 +56,14 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--source',type=Path,default=Path('data/external/enron_real_audit_v1'))
     p.add_argument('--out',type=Path,default=Path('data/external/enron_real_audit_v1/screen_v1'))
+    p.add_argument('--allow-incomplete',action='store_true',help='Explicitly permit a declared partial archive for development screening only')
     a=p.parse_args()
     if a.out.exists():raise FileExistsError('Use a fresh directory to preserve prior outputs')
     manifest=json.loads((a.source/'source_manifest.json').read_text(encoding='utf-8'))
-    archive=a.source/'enron_mail_20150507.tar.gz'
+    incomplete=manifest.get('incomplete',False)
+    if incomplete and not a.allow_incomplete:raise ValueError('Partial source requires --allow-incomplete')
+    if a.allow_incomplete and not incomplete:raise ValueError('Partial flag requires declared incomplete manifest')
+    archive=a.source/manifest.get('archive_filename','enron_mail_20150507.tar.gz')
     with archive.open('rb') as f:
         digest=hashlib.file_digest(f,'sha256').hexdigest()
     if digest!=manifest['sha256']:raise ValueError('Archive hash mismatch')
@@ -60,14 +74,17 @@ def main():
     counters=collections.Counter();seen=set();pools=collections.defaultdict(list)
     strata=collections.Counter();owners=set()
     with tarfile.open(archive,mode='r|gz') as tar:
-        for member in tar:
+        for member in archive_members(tar,incomplete,counters):
             if not member.isfile():continue
             counters['archive_files']+=1
             if counters['archive_files']%50000==0:
                 print(json.dumps({'files_scanned':counters['archive_files']}),flush=True)
             if not 0<member.size<=64000:
                 counters['raw_size_excluded']+=1;continue
-            raw=tar.extractfile(member).read()
+            try:raw=tar.extractfile(member).read()
+            except (EOFError,tarfile.ReadError) as error:
+                if not incomplete or not partial_end(error):raise
+                counters['incomplete_stream_end']=1;break
             try:row=parse_message(raw,member.name)
             except (ValueError,LookupError,UnicodeError,TypeError):
                 counters['parse_failures']+=1;continue
@@ -102,6 +119,7 @@ def main():
     rows=[row for rank,row,raw in selected]
     (a.out/'screening_candidates.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in rows),encoding='utf-8')
     summary=dict(source_url=manifest['url'],source_release=manifest['release'],source_sha256=digest,
+        source_incomplete=incomplete,status='partial_archive_development_screen_only' if incomplete else 'complete_archive_screen',
         counters=dict(counters),eligible_strata=dict(strata),eligible_mailboxes=len(owners),
         sampled_rows=len(rows),sampled_strata=dict(collections.Counter(r['sampling_stratum'] for r in rows)),
         sampled_mailboxes=len({r['source_mailbox'] for r in rows}),
@@ -110,7 +128,7 @@ def main():
         exposure_manifest_sha256=hashlib.sha256(exposure_path.read_bytes()).hexdigest() if exposure_path.exists() else None,
         verified_receipt_times=0,approved_urgency_labels=0,accepted_training_rows=0,
         runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        limitations=['Enriched sample of short plain-text emails, not representative prevalence.',
+        limitations=(['Incomplete cached archive prefix; mailbox coverage is archive-order biased.'] if incomplete else [])+['Enriched sample of short plain-text emails, not representative prevalence.',
             'Exact duplicates removed globally; first archive occurrence determines mailbox attribution.',
             'Near duplicates, copied threads and template families still require review.',
             'Date header is sender-supplied sent time, never asserted to be receipt time.',

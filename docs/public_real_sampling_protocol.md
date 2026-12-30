@@ -10,6 +10,8 @@ Use the official CMU 2015-05-07 archive, retain its URL and SHA-256, and verify 
 
 The archive can be fetched with `python src/download_enron_archive.py`. This downloader preserves an existing interrupted prefix, validates ranged responses and caches completed chunks. Do not run two downloaders against the same destination. Inspect any prior assembly or completed archive before retrying. The final whole-archive hash is checked by the screening command.
 
+If an external restriction interrupts transfer, preserve the partial bytes and stop waiting jobs. A local contiguous prefix can be screened separately only with `incomplete:true` in its manifest and `--allow-incomplete`. This is a development-only convenience sample with archive-order bias; it must not be reported as the complete corpus. Do not retry through alternate transports to bypass network policy. The full-transfer job is currently stopped after such a block.
+
 1. Scan the complete archive, rejecting files over64KB and non-plain-text or multipart messages. Restrict decoded body length to40–4,000 characters without silently truncating text.
 2. Deduplicate normalized full bodies globally. Archive order determines which duplicate occurrence supplies mailbox metadata; this is a documented bias, not proof of authorship or independence.
 3. Use action/time keyword matches only to create retrieval strata. Keep up to5 hash-ranked examples per mailbox per stratum; selection uses a fixed42 salt.

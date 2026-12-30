@@ -123,7 +123,7 @@ Fallback by2January: if GLiClass training integration fails, fine-tune a Qwen3 s
 - [ ] Full training on approved final data and final locked zero/few-shot comparisons remain pending; historical development comparisons are recorded below.
 - [ ] Freeze policy including expired/contradictory deadline edge cases after review. Existing labels/results remain unchanged.
 
-Next action:expand and audit REAL message sources first, as Daniel requested. Large synthetic generation is paused at60 new AI-reviewed rows. The38 human real decisions are imported (36 non-urgent,1 urgent,1 unclear);7 additional AI labels are provisional (3 non-urgent,4 unclear). Real urgent coverage remains inadequate for strong claims. See docs/real_dataset_search.md for the source shortlist and NUS screening;488 public SMS candidates and3,655 downloaded Enron intent sentences are not accepted urgency labels. Full Enron archive download is in progress; its prospective sampling protocol and tested runner are ready.
+Next action:review and audit the expanded REAL message pool, as Daniel requested. Large synthetic generation is paused at60 new AI-reviewed rows. The38 human real decisions are imported (36 non-urgent,1 urgent,1 unclear);7 additional AI labels are provisional (3 non-urgent,4 unclear). Real urgent coverage remains inadequate for strong claims. The public message review pool now has488 NUS SMS and500 Enron emails;3,655 intent sentences are tracked separately. None is an accepted urgency label. Full Enron transfer was blocked by network policy;290,455,552 cached contiguous bytes were screened explicitly as an incomplete archive prefix, yielding500 candidates from89 mailboxes. No complete-download claim is made.
 
 
 ### Latest continuation update,30Dec2026
@@ -179,4 +179,16 @@ Next action:expand and audit REAL message sources first, as Daniel requested. La
 - [x] Accepted60 AI-reviewed new synthetic training messages,30 per arm, with2 separately logged wording corrections. Total new accepted target progress:60/2,400; historical210 remain separate.
 - [x] Recorded7 provisional real labels and removed identified security/tracking markers in a separate private copy. No real data used for generation or training.
 - [x] Added explicit training-only AI-synthetic opt-in and provenance guards.91 tests pass; AI real/evaluation labels remain rejected by the training loader.
-- [ ] Expand the remaining2,340 synthetic messages with greater scenario, timing and wording variety. The two review CSVs are no longer a blocker.
+- [ ] Expand the remaining2,340 synthetic messages after the real-first source review. Large generation is paused at Daniel's request; the two earlier review CSVs are no longer a blocker.
+
+### Real-first source expansion,30Dec2026
+
+- [x] Downloaded and screened NUS;488 sampled candidates from80 contributors after excluding India/unknown metadata and exact duplicates. Assistant read30 for suitability; no urgency labels accepted.
+- [x] Downloaded3,655 Enron intent sentences with source hashes. They are auxiliary sentence data, not3,655 independent notification examples or urgency gold.
+- [x] Reviewed30 complete emails from an initial Enron prefix:12 candidate notices,16 needing thread/context review,2 scope exclusions. Source is development-exposed, not final-test independent.
+- [x] Prepared a local redacted copy;59 matched items replaced in14 rows. This does not grant privacy approval or permission to publish email text.
+- [x]103 tests pass, including archive deduplication/exposure, incomplete-source gating, specific truncated-tail handling and privacy-copy safeguards.
+- [x] Completed broader cached-prefix screening:314,027 entries inspected;500 candidates from89 mailboxes; zero exact pilot overlaps and zero approved urgency labels. Separate privacy review copy prepared; no source text published.
+- [ ] Finish scope/family/privacy review and determine a usable public diagnostic subset. All500 sender dates remain distinct from unverified receipt times.
+- [ ] Resolve whether same-day cancellations count as urgent through immediate plan changes. Question is pending with Daniel; no historical policy or labels changed.
+- [ ] Obtain human review for any final gold evaluation labels. Assistant source/scope reviews remain explicitly AI reviews.
