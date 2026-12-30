@@ -1,0 +1,364 @@
+[
+  {
+    "id": "final_general_0000_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Subscription payment due today at20:00,10h after receipt."
+  },
+  {
+    "id": "final_general_0000_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Payment completed; no further action."
+  },
+  {
+    "id": "final_general_0000_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Payment discrepancy requires contact; no deadline."
+  },
+  {
+    "id": "final_general_0011_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Permit payment due today at16:00,6h after receipt."
+  },
+  {
+    "id": "final_general_0011_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Payment due20January,15days after receipt."
+  },
+  {
+    "id": "final_general_0011_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Refund details need updating; timing absent."
+  },
+  {
+    "id": "final_general_0022_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Replacement appointment needs confirmation by17:00 today."
+  },
+  {
+    "id": "final_general_0022_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Confirmed future appointment; no reply requested."
+  },
+  {
+    "id": "final_general_0022_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required pre-visit document is missing; visit date/deadline absent."
+  },
+  {
+    "id": "final_general_0033_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Confirmation required by18:00 today to retain appointment."
+  },
+  {
+    "id": "final_general_0033_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Earlier slot is explicitly optional; existing booking remains safe. Intentional urgency-word decoy."
+  },
+  {
+    "id": "final_general_0033_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Conflicting booking dates require clarification; neither date is supplied."
+  },
+  {
+    "id": "final_general_0044_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Collection required by18:00 tomorrow,32h after receipt."
+  },
+  {
+    "id": "final_general_0044_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Future technician booking is confirmed; no reply required."
+  },
+  {
+    "id": "final_general_0044_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Delivery entrance details need clarification; no action deadline."
+  },
+  {
+    "id": "final_general_0055_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Delivery confirmation due15:00 today or booking cancelled."
+  },
+  {
+    "id": "final_general_0055_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Evening upgrade is optional; original delivery unchanged."
+  },
+  {
+    "id": "final_general_0055_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Repair request needs more details; no deadline."
+  },
+  {
+    "id": "final_general_0066_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Missing signature due16:00 today."
+  },
+  {
+    "id": "final_general_0066_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Application received; explicitly no documents or contact needed."
+  },
+  {
+    "id": "final_general_0066_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Document discrepancy requires contact; no timing."
+  },
+  {
+    "id": "final_general_0077_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Missing declaration due17:00 tomorrow,31h after receipt."
+  },
+  {
+    "id": "final_general_0077_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Accepted application receipt only; no response required. Intentional urgency-word decoy."
+  },
+  {
+    "id": "final_general_0077_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Supporting-document mismatch requires clarification; deadline absent."
+  },
+  {
+    "id": "final_general_0088_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Shift confirmation due15:00 today."
+  },
+  {
+    "id": "final_general_0088_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Meeting summary explicitly requests no current response."
+  },
+  {
+    "id": "final_general_0088_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Data correction is requested, but timing is unspecified."
+  },
+  {
+    "id": "final_general_0099_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Key return required by19:00 today."
+  },
+  {
+    "id": "final_general_0099_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Lunch is optional despite a same-day response cutoff."
+  },
+  {
+    "id": "final_general_0099_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Shift/date and necessity are unresolved; discussion requested without a deadline."
+  },
+  {
+    "id": "final_targeted_0000_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Course balance due24h after receipt."
+  },
+  {
+    "id": "final_targeted_0000_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same balance due168h after receipt."
+  },
+  {
+    "id": "final_targeted_0000_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Same balance required, but payment deadline omitted."
+  },
+  {
+    "id": "final_targeted_0011_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Storage renewal required by20:00 today to retain access."
+  },
+  {
+    "id": "final_targeted_0011_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Renewal completed; upgrade optional."
+  },
+  {
+    "id": "final_targeted_0011_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Renewal issue exists but payment necessity and timing are unresolved."
+  },
+  {
+    "id": "final_targeted_0022_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required appointment form due16:00 today."
+  },
+  {
+    "id": "final_targeted_0022_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required form already accepted; no additional action."
+  },
+  {
+    "id": "final_targeted_0022_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Missing form requires contact; visit date and deadline omitted."
+  },
+  {
+    "id": "final_targeted_0033_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Appointment confirmation due14:00 today."
+  },
+  {
+    "id": "final_targeted_0033_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Booking confirmed and no action required; intentional urgency-word decoy."
+  },
+  {
+    "id": "final_targeted_0033_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Booking status requires clarification; timing absent despite urgency wording."
+  },
+  {
+    "id": "final_targeted_0044_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Collection deadline24h after receipt."
+  },
+  {
+    "id": "final_targeted_0044_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same collection deadline168h after receipt."
+  },
+  {
+    "id": "final_targeted_0044_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Collection required but return deadline omitted."
+  },
+  {
+    "id": "final_targeted_0055_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Visit confirmation required by noon today."
+  },
+  {
+    "id": "final_targeted_0055_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Original booking safe; earlier slot optional."
+  },
+  {
+    "id": "final_targeted_0055_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Need for confirmation unresolved and no deadline supplied."
+  },
+  {
+    "id": "final_targeted_0066_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Missing permit document due17:00 today."
+  },
+  {
+    "id": "final_targeted_0066_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Document received and application submitted; no further documents needed."
+  },
+  {
+    "id": "final_targeted_0066_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required document needs clarification; due date omitted."
+  },
+  {
+    "id": "final_targeted_0077_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Signature needed by15:00 today."
+  },
+  {
+    "id": "final_targeted_0077_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Signed application submitted; no action required. Intentional urgency-word decoy."
+  },
+  {
+    "id": "final_targeted_0077_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Signature validity needs clarification; action/timing unresolved despite urgency wording."
+  },
+  {
+    "id": "final_targeted_0088_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Roster approval due24h after receipt."
+  },
+  {
+    "id": "final_targeted_0088_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same roster approval due168h after receipt."
+  },
+  {
+    "id": "final_targeted_0088_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Approval needed but completion time remains to be arranged."
+  },
+  {
+    "id": "final_targeted_0099_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required safety-session confirmation due17:00 today."
+  },
+  {
+    "id": "final_targeted_0099_non_urgent",
+    "label": "non_urgent",
+    "decision": "revise",
+    "note": "Optional attendance despite today response cutoff; revise event wording to match the safety-session family.",
+    "text": "Tomorrow's safety session is optional. Reply by 5 pm today only if you want to join; there is no requirement to attend."
+  },
+  {
+    "id": "final_targeted_0099_unclear",
+    "label": "unclear",
+    "decision": "revise",
+    "note": "Attendance requirement unknown; revise event wording to match the safety-session family.",
+    "text": "We are arranging a safety session and need to check who should attend. Please contact the organiser to find out whether you are required."
+  }
+]

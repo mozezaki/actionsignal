@@ -1,0 +1,23 @@
+{
+  "source_rows": 7,
+  "reviewed_rows": 7,
+  "reviewer_type": "ai",
+  "human_approved": 0,
+  "first_pass_accepted": 5,
+  "revised": 2,
+  "excluded": 0,
+  "labels": {
+    "non_urgent": 3,
+    "unclear": 4
+  },
+  "training_eligible": 0,
+  "independent_human_gold": 0,
+  "source_sha256": "605b603dd273999735bd7787be6ecc9944cafe8aa9a662f15577a89b4d14b7ed",
+  "decisions_sha256": "482aa3a0f10ee8ef88a7ef0d12e975db77bf5029078c2c174d37cfd9f9123790",
+  "authorization": "Daniel explicitly delegated both pending reviews to the assistant on30December2026.",
+  "limitations": [
+    "Assistant review is not human approval or independent inter-annotator agreement.",
+    "Synthetic review is non-blind self-review; proposed labels and original authorship were known.",
+    "Real AI labels remain provisional and cannot be reported as human gold."
+  ]
+}

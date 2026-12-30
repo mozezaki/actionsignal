@@ -19,15 +19,19 @@ DESCRIPTIONS = ['urgent: required action within 48 hours or immediately',
                 'unclear: required action or timing cannot be determined']
 
 
-def load_checked(train_path, dev_path):
+def load_checked(train_path, dev_path, allow_ai_reviewed_synthetic=False):
     sets = []
     for name, path in [('train', train_path), ('development', dev_path)]:
         rows = [json.loads(s) for s in path.read_text(encoding='utf-8-sig').splitlines() if s.strip()]
         if not rows or set(r.get('label') for r in rows) != set(LABELS):
             raise ValueError(f'{name} must contain all three approved classes')
         for row in rows:
-            if row.get('annotation_status') != 'approved' or not row.get('reviewer'):
-                raise ValueError('Human-reviewed approved rows required')
+            ai_training = (name == 'train' and allow_ai_reviewed_synthetic and
+                           row.get('annotation_status') == 'ai_reviewed' and
+                           row.get('source_type') == 'synthetic' and row.get('reviewer_type') == 'ai' and
+                           row.get('human_approved') is False and row.get('training_eligible') is True)
+            if (row.get('annotation_status') != 'approved' and not ai_training) or not row.get('reviewer'):
+                raise ValueError('Approved data required; AI-reviewed synthetic training needs explicit opt-in')
             if not all(isinstance(row.get(k), str) and row[k].strip() for k in ['id', 'text', 'template_group']):
                 raise ValueError('Missing ID, text or family')
             if 'test' in str(row.get('split', '')).lower() or 'holdout' in str(row.get('split', '')).lower():
@@ -53,10 +57,11 @@ def main():
     p.add_argument('--run', type=Path, required=True)
     p.add_argument('--epochs', type=int, default=5)
     p.add_argument('--seed', type=int, default=42)
+    p.add_argument('--allow-ai-reviewed-synthetic', action='store_true', help='Explicit training-only allowance; never accepts AI evaluation gold')
     a = p.parse_args()
     if a.epochs < 1 or a.run.exists():
         raise ValueError('Positive epoch count and fresh run directory required')
-    train, dev = load_checked(a.train, a.dev)
+    train, dev = load_checked(a.train, a.dev, a.allow_ai_reviewed_synthetic)
     import torch
     from transformers import AutoTokenizer, set_seed
     from gliclass import GLiClassModel
@@ -100,6 +105,7 @@ def main():
         return result
     a.run.mkdir(parents=True)
     manifest = dict(stage='legacy_development_exploratory_not_final_test', model=model_id, revision=revision,
+                    allow_ai_reviewed_synthetic=a.allow_ai_reviewed_synthetic,
                     seed=a.seed, epochs=a.epochs, learning_rate=1e-5, weight_decay=0.01, micro_batch=1,
                     accumulation_steps=5, max_length=384, checkpoint_selection='last_epoch_fixed_in_advance',
                     label_order=LABELS, label_descriptions=DESCRIPTIONS, train_rows=len(train), dev_rows=len(dev),

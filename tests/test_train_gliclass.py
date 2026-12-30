@@ -23,11 +23,24 @@ class TrainingDataGuardTests(unittest.TestCase):
                      annotation_status='approved', reviewer='fixture reviewer', split=prefix)
                 for i, label in enumerate(LABELS)]
 
-    def load(self):
+    def load(self, allow_ai=False):
         paths = [self.root / name for name in ['train.jsonl', 'dev.jsonl']]
         for path, rows in zip(paths, [self.train, self.dev]):
             path.write_text('\n'.join(json.dumps(r) for r in rows), encoding='utf-8')
-        return load_checked(*paths)
+        return load_checked(*paths, allow_ai_reviewed_synthetic=allow_ai)
+
+    def test_ai_training_requires_explicit_opt_in(self):
+        for r in self.train:r.update(annotation_status='ai_reviewed',source_type='synthetic',reviewer_type='ai',human_approved=False,training_eligible=True)
+        with self.assertRaises(ValueError):self.load()
+        self.assertEqual(len(self.load(allow_ai=True)[0]),3)
+
+    def test_ai_opt_in_does_not_accept_ai_evaluation(self):
+        for r in self.dev:r.update(annotation_status='ai_reviewed',source_type='synthetic',reviewer_type='ai',human_approved=False,training_eligible=True)
+        with self.assertRaises(ValueError):self.load(allow_ai=True)
+
+    def test_ai_real_training_still_rejected(self):
+        for r in self.train:r.update(annotation_status='ai_reviewed',source_type='real',reviewer_type='ai',human_approved=False,training_eligible=True)
+        with self.assertRaises(ValueError):self.load(allow_ai=True)
 
     def test_approved_disjoint_rows_load(self):
         self.assertEqual(self.load(), (self.train, self.dev))

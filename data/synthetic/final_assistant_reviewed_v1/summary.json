@@ -1,0 +1,45 @@
+{
+  "source_rows": 60,
+  "reviewed_rows": 60,
+  "reviewer_type": "ai",
+  "human_approved": 0,
+  "first_pass_accepted": 58,
+  "revised": 2,
+  "excluded": 0,
+  "labels": {
+    "urgent": 20,
+    "non_urgent": 20,
+    "unclear": 20
+  },
+  "training_eligible": 60,
+  "independent_human_gold": 0,
+  "source_sha256": "5aebddeeeb8c761b805ac43a0cd9d821dc689d4d501ec4392087e8c669c45a23",
+  "decisions_sha256": "e4d123cfc3c077080983fd7437ed9b22f122870f13dd01c3c800f78514a56ae0",
+  "authorization": "Daniel explicitly delegated both pending reviews to the assistant on30December2026.",
+  "limitations": [
+    "Assistant review is not human approval or independent inter-annotator agreement.",
+    "Synthetic review is non-blind self-review; proposed labels and original authorship were known.",
+    "Real AI labels remain provisional and cannot be reported as human gold."
+  ],
+  "by_arm": {
+    "general": {
+      "rows": 30,
+      "first_pass_accepted": 30,
+      "labels": {
+        "urgent": 10,
+        "non_urgent": 10,
+        "unclear": 10
+      }
+    },
+    "targeted": {
+      "rows": 30,
+      "first_pass_accepted": 28,
+      "labels": {
+        "urgent": 10,
+        "non_urgent": 10,
+        "unclear": 10
+      }
+    }
+  },
+  "exact_duplicate_bodies": 0
+}

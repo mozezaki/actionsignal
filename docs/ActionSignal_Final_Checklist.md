@@ -6,6 +6,8 @@ Sources: [final presentation guide](https://www.apartsin.com/teaching/guides/fin
 
 ## Recommended final scope
 
+**Current review policy,30December2026:** Daniel delegated the two pending reviews to the assistant. The synthetic60 are now AI-reviewed (58 unchanged,2 revised) and eligible for training; the additional7 real labels are provisional AI annotations. No need to wait for those CSVs. Human approvals are not fabricated. See docs/assistant_review_round1.md; this update supersedes earlier instructions below to wait for Daniel's pilot review.
+
 **Question:** Do matched synthetic action/deadline contrasts improve Hebrew/English notification urgency classification on new real messages, compared with equally sized ordinary synthetic training?
 
 Input: subject, notification text, receipt timestamp where genuinely available. Output: urgent / non_urgent / unclear. Target users: people triaging incoming service and administrative notices. Keep payments, appointments, deliveries/services, administration and personal/work notices. Exclude known scams, verification codes and clinical interpretation.
@@ -115,13 +117,13 @@ Fallback by2January: if GLiClass training integration fails, fine-tune a Qwen3 s
 - [x] Local generation works through Transformers without Ollama. Qwen3-4B quality screening failed; English trial saved18 proposed drafts before a structural failure. Zero new accepted training rows. See results/generation_pilot_quality.json.
 - [x] Qwen3.5-4B local inference works, but the native Hebrew generator trial also failed format/language screening.
 - [x] Created a separate60-row interactive assistant-authored pilot:30 messages/arm,30 Hebrew and30 English,10 proposed labels/class/arm. All remain unapproved. Fixed-wording review page prepared.
-- [ ] Daniel reviews all60 pilot rows. Do not scale until the first-pass semantic acceptance gate is checked. Exact interactive generation has no exposed seed/model revision; preserve artifacts and disclose this limitation.
+- [x] Assistant reviewed all60 pilot rows under Daniel's delegated authorization:58 unchanged,2 revisions. The resulting60 are AI-reviewed training data, not human-approved. Preserve exact artifacts and disclose self-review and interactive-generation limitations.
 - [x] GLiClass snapshot downloaded and actual optimizer smoke test passed in the isolated environment.
 - [x] Qwen3-4B and Qwen3.5-4B downloaded and local generation executed; this does not establish classifier accuracy.
 - [ ] Full training on approved final data and final locked zero/few-shot comparisons remain pending; historical development comparisons are recorded below.
 - [ ] Freeze policy including expired/contradictory deadline edge cases after review. Existing labels/results remain unchanged.
 
-Next action for Daniel:review ActionSignal_Synthetic_Pilot_Review.html and return its CSV. The38 real decisions are imported (36 non-urgent,1 urgent,1 unclear); next collection must improve urgent/unclear coverage before any final test freeze.
+Next action:expand the AI-reviewed synthetic corpus with matched quality budgets. The38 human real decisions are imported (36 non-urgent,1 urgent,1 unclear);7 additional AI labels are provisional (3 non-urgent,4 unclear). Real urgent coverage remains inadequate for strong claims.
 
 
 ### Latest continuation update,30Dec2026
@@ -138,7 +140,7 @@ Next action for Daniel:review ActionSignal_Synthetic_Pilot_Review.html and retur
 - [x] Targeted recent-window search found no new action-related candidates beyond the first intake.
 - [x] Searched six older2026 windows excluding all reserved evaluation dates using date metadata only;17 hits reduced to7 review candidates across5 provisional subject families. No reserved message bodies inspected.
 - [x] Saved ActionSignal_Additional_Real_Review.html (6 English,1 Hebrew) with blank labels and privacy checks. Labels and family independence remain unverified.
-- [ ] Daniel returns this seven-message review CSV; then audit family overlap with historical development/reserved groups before split assignment.
+- [x] Assistant reviewed the seven-message batch under delegated authorization. Labels remain provisional AI annotations; family audit and independent human confirmation are still required before treating them as final human gold.
 
 ### Actual fine-tuning pilot,30Dec2026
 
@@ -171,3 +173,10 @@ Next action for Daniel:review ActionSignal_Synthetic_Pilot_Review.html and retur
 - [x] Partially exercised the synthetic review UI using isolated fixtures: loading, read-only fields and export guards work. User stopped Computer Use; no browser testing resumed.
 - [ ] CSV download/reload/import round trip and real-review UI remain unverified. See docs/review_ui_verification.md.
 - [ ] Resolve private flags and family links, finish human reviews, and compare reserved families before final split freeze. All45 pending messages remain unassigned.
+
+### Delegated review completed,30Dec2026
+
+- [x] Accepted60 AI-reviewed new synthetic training messages,30 per arm, with2 separately logged wording corrections. Total new accepted target progress:60/2,400; historical210 remain separate.
+- [x] Recorded7 provisional real labels and removed identified security/tracking markers in a separate private copy. No real data used for generation or training.
+- [x] Added explicit training-only AI-synthetic opt-in and provenance guards.91 tests pass; AI real/evaluation labels remain rejected by the training loader.
+- [ ] Expand the remaining2,340 synthetic messages with greater scenario, timing and wording variety. The two review CSVs are no longer a blocker.
