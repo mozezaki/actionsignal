@@ -1,0 +1,368 @@
+{
+  "stage": "historical_development_receipt_masking",
+  "final_test": false,
+  "arm": "targeted",
+  "rows": 36,
+  "rows_with_receipt": 36,
+  "label_order": [
+    "urgent",
+    "non_urgent",
+    "unclear"
+  ],
+  "manipulation": "Replace received_at with None, rendered as Received: unknown; all other fields and labels fixed.",
+  "dev_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+  "runner_sha256": "367dc57b99e8068d094de32edfb5d0088dcca906f9255f7256f09747df8cd43c",
+  "runs": [
+    {
+      "seed": 42,
+      "source_manifest_sha256": "022482e75b553c6b4604bf1dc30c343011415c4fcca8cbdb5410eecaa390b082",
+      "control_reproduced": true,
+      "changed_predictions": 11,
+      "conditions": {
+        "receipt_present": {
+          "macro_f1": 0.48801742919389984,
+          "per_class": {
+            "urgent": {
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.4,
+              "support": 6.0
+            },
+            "non_urgent": {
+              "precision": 0.6153846153846154,
+              "recall": 0.8421052631578947,
+              "f1-score": 0.7111111111111111,
+              "support": 19.0
+            },
+            "unclear": {
+              "precision": 0.5,
+              "recall": 0.2727272727272727,
+              "f1-score": 0.35294117647058826,
+              "support": 11.0
+            },
+            "accuracy": 0.5833333333333334,
+            "macro avg": {
+              "precision": 0.5384615384615384,
+              "recall": 0.4827219564061669,
+              "f1-score": 0.48801742919389984,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "precision": 0.5608974358974359,
+              "recall": 0.5833333333333334,
+              "f1-score": 0.5498184458968773,
+              "support": 36.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              1,
+              16,
+              2
+            ],
+            [
+              1,
+              7,
+              3
+            ]
+          ]
+        },
+        "receipt_hidden": {
+          "macro_f1": 0.49607843137254903,
+          "per_class": {
+            "urgent": {
+              "precision": 0.5,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.4,
+              "support": 6.0
+            },
+            "non_urgent": {
+              "precision": 0.6666666666666666,
+              "recall": 0.5263157894736842,
+              "f1-score": 0.5882352941176471,
+              "support": 19.0
+            },
+            "unclear": {
+              "precision": 0.4117647058823529,
+              "recall": 0.6363636363636364,
+              "f1-score": 0.5,
+              "support": 11.0
+            },
+            "accuracy": 0.5277777777777778,
+            "macro avg": {
+              "precision": 0.5261437908496731,
+              "recall": 0.49867091972355126,
+              "f1-score": 0.49607843137254903,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "precision": 0.5610021786492374,
+              "recall": 0.5277777777777778,
+              "f1-score": 0.5299019607843137,
+              "support": 36.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              10,
+              8
+            ],
+            [
+              1,
+              3,
+              7
+            ]
+          ]
+        }
+      },
+      "hidden_minus_present_macro_f1": 0.00806100217864919
+    },
+    {
+      "seed": 123,
+      "source_manifest_sha256": "2720b98e20a198f60bd745b76064254e651c994ce2cde2220eb4cab69e1383b5",
+      "control_reproduced": true,
+      "changed_predictions": 6,
+      "conditions": {
+        "receipt_present": {
+          "macro_f1": 0.580105473722495,
+          "per_class": {
+            "urgent": {
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.6666666666666666,
+              "support": 6.0
+            },
+            "non_urgent": {
+              "precision": 0.6428571428571429,
+              "recall": 0.9473684210526315,
+              "f1-score": 0.7659574468085106,
+              "support": 19.0
+            },
+            "unclear": {
+              "precision": 1.0,
+              "recall": 0.18181818181818182,
+              "f1-score": 0.3076923076923077,
+              "support": 11.0
+            },
+            "accuracy": 0.6666666666666666,
+            "macro avg": {
+              "precision": 0.7698412698412698,
+              "recall": 0.5986177565124934,
+              "f1-score": 0.580105473722495,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "precision": 0.7559523809523809,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.6093835242771414,
+              "support": 36.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              4,
+              2,
+              0
+            ],
+            [
+              1,
+              18,
+              0
+            ],
+            [
+              1,
+              8,
+              2
+            ]
+          ]
+        },
+        "receipt_hidden": {
+          "macro_f1": 0.5551276565397233,
+          "per_class": {
+            "urgent": {
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1-score": 0.6666666666666666,
+              "support": 6.0
+            },
+            "non_urgent": {
+              "precision": 0.6363636363636364,
+              "recall": 0.7368421052631579,
+              "f1-score": 0.6829268292682927,
+              "support": 19.0
+            },
+            "unclear": {
+              "precision": 0.375,
+              "recall": 0.2727272727272727,
+              "f1-score": 0.3157894736842105,
+              "support": 11.0
+            },
+            "accuracy": 0.5833333333333334,
+            "macro avg": {
+              "precision": 0.5593434343434344,
+              "recall": 0.5587453482190324,
+              "f1-score": 0.5551276565397233,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "precision": 0.5615530303030303,
+              "recall": 0.5833333333333334,
+              "f1-score": 0.5680359435173299,
+              "support": 36.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              4,
+              1,
+              1
+            ],
+            [
+              1,
+              14,
+              4
+            ],
+            [
+              1,
+              7,
+              3
+            ]
+          ]
+        }
+      },
+      "hidden_minus_present_macro_f1": -0.0249778171827717
+    },
+    {
+      "seed": 2026,
+      "source_manifest_sha256": "86cfc5fcc77a25afa601b32e3d33a6a20e63f19a2cd169f4be1ab85feeee37d3",
+      "control_reproduced": true,
+      "changed_predictions": 6,
+      "conditions": {
+        "receipt_present": {
+          "macro_f1": 0.5361904761904762,
+          "per_class": {
+            "urgent": {
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1-score": 0.5,
+              "support": 6.0
+            },
+            "non_urgent": {
+              "precision": 0.6875,
+              "recall": 0.5789473684210527,
+              "f1-score": 0.6285714285714286,
+              "support": 19.0
+            },
+            "unclear": {
+              "precision": 0.42857142857142855,
+              "recall": 0.5454545454545454,
+              "f1-score": 0.48,
+              "support": 11.0
+            },
+            "accuracy": 0.5555555555555556,
+            "macro avg": {
+              "precision": 0.5386904761904762,
+              "recall": 0.5414673046251993,
+              "f1-score": 0.5361904761904762,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "precision": 0.5771329365079365,
+              "recall": 0.5555555555555556,
+              "f1-score": 0.5617460317460318,
+              "support": 36.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              3,
+              1,
+              2
+            ],
+            [
+              2,
+              11,
+              6
+            ],
+            [
+              1,
+              4,
+              6
+            ]
+          ]
+        },
+        "receipt_hidden": {
+          "macro_f1": 0.47103290974258716,
+          "per_class": {
+            "urgent": {
+              "precision": 0.4,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.36363636363636365,
+              "support": 6.0
+            },
+            "non_urgent": {
+              "precision": 0.7272727272727273,
+              "recall": 0.42105263157894735,
+              "f1-score": 0.5333333333333333,
+              "support": 19.0
+            },
+            "unclear": {
+              "precision": 0.4,
+              "recall": 0.7272727272727273,
+              "f1-score": 0.5161290322580645,
+              "support": 11.0
+            },
+            "accuracy": 0.5,
+            "macro avg": {
+              "precision": 0.5090909090909091,
+              "recall": 0.493886230728336,
+              "f1-score": 0.47103290974258716,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "precision": 0.5727272727272728,
+              "recall": 0.5,
+              "f1-score": 0.49979363527750625,
+              "support": 36.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              2,
+              8,
+              9
+            ],
+            [
+              1,
+              2,
+              8
+            ]
+          ]
+        }
+      },
+      "hidden_minus_present_macro_f1": -0.06515756644788906
+    }
+  ],
+  "limitations": [
+    "Small repeatedly seen development set, not a deadline-dependent diagnostic benchmark.",
+    "Masking changes available information; labels deliberately remain the original gold.",
+    "Unchanged classification does not prove the model ignores time or cannot perform date reasoning.",
+    "No retraining, prompt selection or final-test evaluation."
+  ]
+}
