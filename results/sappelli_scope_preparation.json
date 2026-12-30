@@ -1,0 +1,29 @@
+{
+  "source_rows": 112,
+  "sample_rows": 13,
+  "owner_hint_groups": 7,
+  "exclusions": {
+    "seen_or_reserved_owner_hint": 38,
+    "unresolved_owner_hint": 21,
+    "two_per_owner_hint_cap": 35,
+    "outside_length_gate": 5
+  },
+  "redactions": {
+    "email": 15,
+    "phone": 1
+  },
+  "source_sha256": "f20847683d38ab46f66373ec4fe4151911260d7b825bf9b960875dd250d318af",
+  "sample_sha256": "f009cc55f020839c99621a37011690d701e28db42bdfc2c78c99e11c1de402f8",
+  "runner_sha256": "25dcfb7e2977435f1f084b2ee8406bedbdabc4d57151e292ceec850f53eab168",
+  "human_approved": 0,
+  "accepted_urgency_labels": 0,
+  "semantic_review_completed": false,
+  "limitations": [
+    "Name-derived owner hints are conservative screening aids, not verified identity mapping.",
+    "Automated matching can miss semantic overlap; this pool is for development review, never an independent test claim.",
+    "Existing fresh60 bodies were compared only automatically; original nine private holdout bodies were not read.",
+    "Full old-release message bodies remain unchanged except a separate automatic privacy copy.",
+    "Immediate-reply source labels are known to the reviewer, so review is not blind.",
+    "No receipt timestamps are verified; no training or generation use is allowed."
+  ]
+}

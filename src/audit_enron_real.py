@@ -46,11 +46,16 @@ def parse_message(raw, member_name):
     return dict(id='enron_'+hashlib.sha256(member_name.encode()).hexdigest()[:20],
         source_type='public_real_candidate',source='CMU Enron 2015-05-07',
         archive_member=member_name,source_mailbox=owner,source_raw_sha256=hashlib.sha256(raw).hexdigest(),
+        source_message_id=str(msg.get('Message-ID','')).strip() or None,
         subject=subject,text=text,source_date_header=date,source_sent_at=sent,received_at=None,
         language='en_candidate',label=None,annotation_status='unreviewed',split='unassigned',
         training_eligible=False,generation_input_allowed=False,sampling_stratum=bucket,
         qa_flags=['privacy_review_required','thread_and_scope_review_required','receipt_time_unverified']+
             (['replacement_character'] if '\ufffd' in text else []))
+
+def was_exposed(row, ids, bodies, raw_hashes, message_ids):
+    return (row['id'] in ids or normalized_key(row['text']) in bodies or row['source_raw_sha256'] in raw_hashes
+            or bool(row.get('source_message_id') and row['source_message_id'] in message_ids))
 
 def main():
     p=argparse.ArgumentParser()
@@ -58,6 +63,7 @@ def main():
     p.add_argument('--out',type=Path,default=Path('data/external/enron_real_audit_v1/screen_v1'))
     p.add_argument('--allow-incomplete',action='store_true',help='Explicitly permit a declared partial archive for development screening only')
     p.add_argument('--exposure-manifest',type=Path,help='Additional reviewed-message ledger; an explicit missing path is an error')
+    p.add_argument('--cross-release-exposure-manifest',type=Path,help='Message-ID exposure from another release; defaults to the local Sappelli review ledger when present')
     a=p.parse_args()
     if a.out.exists():raise FileExistsError('Use a fresh directory to preserve prior outputs')
     manifest=json.loads((a.source/'source_manifest.json').read_text(encoding='utf-8'))
@@ -75,9 +81,14 @@ def main():
     ledger_path=a.exposure_manifest or a.source/'development_exposure.jsonl'
     if a.exposure_manifest and not ledger_path.exists():raise FileNotFoundError(ledger_path)
     ledger=[json.loads(line) for line in ledger_path.read_text(encoding='utf-8').splitlines() if line.strip()] if ledger_path.exists() else []
+    cross_path=a.cross_release_exposure_manifest or Path(__file__).resolve().parents[1]/'data/external/sappelli_enron_audit_v1/development_exposure.jsonl'
+    if a.cross_release_exposure_manifest and not cross_path.exists():raise FileNotFoundError(cross_path)
+    cross_ledger=[json.loads(line) for line in cross_path.read_text(encoding='utf-8').splitlines() if line.strip()] if cross_path.exists() else []
+    ledger+=cross_ledger
     exposed_ids.update(row['id'] for row in ledger)
     exposed_bodies.update(row['body_sha256'] for row in ledger if row.get('body_sha256'))
     exposed_raw={row['raw_sha256'] for row in ledger if row.get('raw_sha256')}
+    exposed_message_ids={row['source_message_id'] for row in ledger if row.get('source_message_id')}
     counters=collections.Counter();seen=set();pools=collections.defaultdict(list)
     strata=collections.Counter();owners=set()
     with tarfile.open(archive,mode='r|gz') as tar:
@@ -98,7 +109,7 @@ def main():
             if row is None:
                 counters['format_or_length_excluded']+=1;continue
             key=normalized_key(row['text'])
-            row['development_exposed']=row['id'] in exposed_ids or key in exposed_bodies or row['source_raw_sha256'] in exposed_raw
+            row['development_exposed']=was_exposed(row,exposed_ids,exposed_bodies,exposed_raw,exposed_message_ids)
             if row['development_exposed']:
                 row['qa_flags'].append('suitability_pilot_exposed_not_independent_test')
             if key in seen:
@@ -134,6 +145,8 @@ def main():
         sampled_development_exposed=sum(r['development_exposed'] for r in rows),
         exposure_manifest_sha256=hashlib.sha256(exposure_path.read_bytes()).hexdigest() if exposure_path.exists() else None,
         additional_exposure_manifest_sha256=hashlib.sha256(ledger_path.read_bytes()).hexdigest() if ledger_path.exists() else None,
+        cross_release_exposure_sha256=hashlib.sha256(cross_path.read_bytes()).hexdigest() if cross_path.exists() else None,
+        cross_release_exposure_rows=len(cross_ledger),
         verified_receipt_times=0,approved_urgency_labels=0,accepted_training_rows=0,
         runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         limitations=(['Incomplete cached archive prefix; mailbox coverage is archive-order biased.'] if incomplete else [])+['Enriched sample of short plain-text emails, not representative prevalence.',

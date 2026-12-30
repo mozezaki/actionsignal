@@ -1,0 +1,54 @@
+{
+  "reviewed_rows": 13,
+  "provisional_labels": 10,
+  "labels": {
+    "unclear": 6,
+    "non_urgent": 4
+  },
+  "decisions": {
+    "hold": 3,
+    "provisional_label": 10
+  },
+  "by_source": {
+    "Maintainer Enron MySQL v5 with Sappelli2016 annotations": {
+      "reviewed_rows": 13,
+      "labels": {
+        "unclear": 6,
+        "non_urgent": 4
+      },
+      "decisions": {
+        "hold": 3,
+        "provisional_label": 10
+      }
+    }
+  },
+  "human_approved": 0,
+  "independent_human_gold": 0,
+  "public_release_approved": 0,
+  "training_eligible": 0,
+  "input_files": [
+    {
+      "sha256": "c063ac548084a00b625c77e37bf2760e97e285dd3ee9bec8daa1b663f2286fac",
+      "rows": 13
+    }
+  ],
+  "runner_sha256": "0f33764bb269fc87b6cfc089ea254569b3e3ec92acc29f3750935e128554546e",
+  "limitations": [
+    "Provisional AI judgments are not human gold or independent inter-annotator agreement.",
+    "Enriched/adaptive samples do not estimate natural urgency prevalence.",
+    "Source/template grouping and privacy review remain incomplete.",
+    "All reviewed examples are development-exposed and excluded from generation.",
+    "Public corpora may be in model pretraining; receipt times are unverified.",
+    "Keep sentence-level intent resources separate from message-level review counts.",
+    "Seven unverified owner-name groups; sample selected for source-label concordance and overlap avoidance.",
+    "All thirteen source immediate-reply annotations were known, so review was not blind.",
+    "Residual names, internal addresses and fused telephone numbers remain; text is not cleared for publication.",
+    "Counts are a separate old-release development review; do not imply independent new Enron examples."
+  ],
+  "review_source_sha256": "f009cc55f020839c99621a37011690d701e28db42bdfc2c78c99e11c1de402f8",
+  "review_runner_sha256": "7e07d72ac2c079b9fc34109be74008ad4580545680aeb1c77f112bf12c99b3d9",
+  "source_immediate_reply_count": 13,
+  "source_labels_transferred": false,
+  "exposure_ledger_sha256": "7c1ac81d30def4aecff3e2c36eaeda2754d4c0e4aa45499d5e8350bc3deea033",
+  "separate_from_existing_public180": true
+}

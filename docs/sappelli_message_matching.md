@@ -33,3 +33,7 @@ All112 SQL-source rows remain a separate local unreviewed pool. None entered tra
 The codebook's numeric time-sensitivity categories remain unverified. The open-paper repository returned an interactive access challenge; no browser automation or challenge bypass was attempted. The original maintainer URL redirected to HTTP; the independently verified current maintainer page and SQL file were retrieved directly over HTTPS instead.
 
 Next options are a separate scope/privacy review of the SQL-source pool, or comparison against a complete current CMU archive if access becomes available. Either path still needs current-policy human labels and family checks. Do not add112 to the accepted real-evaluation count.
+
+## Subsequent development-only scope review
+
+A separate overlap-screened13-message SQL-source sample was reviewed by the assistant:4 provisional non-urgent,6 unclear,3 holds and0 urgent. This does not promote any candidate to evaluation or transfer source labels. See [the scope review](sappelli_scope_review.md); the rest of the112-message pool remains semantically unreviewed.
