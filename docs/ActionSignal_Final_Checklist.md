@@ -123,7 +123,7 @@ Fallback by2January: if GLiClass training integration fails, fine-tune a Qwen3 s
 - [ ] Full training on approved final data and final locked zero/few-shot comparisons remain pending; historical development comparisons are recorded below.
 - [ ] Freeze policy including expired/contradictory deadline edge cases after review. Existing labels/results remain unchanged.
 
-Next action:expand and audit REAL message sources first, as Daniel requested. Large synthetic generation is paused at60 new AI-reviewed rows. The38 human real decisions are imported (36 non-urgent,1 urgent,1 unclear);7 additional AI labels are provisional (3 non-urgent,4 unclear). Real urgent coverage remains inadequate for strong claims. See docs/real_dataset_search.md for the source shortlist and NUS screening;488 public SMS candidates are not accepted labels.
+Next action:expand and audit REAL message sources first, as Daniel requested. Large synthetic generation is paused at60 new AI-reviewed rows. The38 human real decisions are imported (36 non-urgent,1 urgent,1 unclear);7 additional AI labels are provisional (3 non-urgent,4 unclear). Real urgent coverage remains inadequate for strong claims. See docs/real_dataset_search.md for the source shortlist and NUS screening;488 public SMS candidates and3,655 downloaded Enron intent sentences are not accepted urgency labels. Full Enron archive download is in progress; its prospective sampling protocol and tested runner are ready.
 
 
 ### Latest continuation update,30Dec2026

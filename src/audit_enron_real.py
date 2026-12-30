@@ -1,0 +1,113 @@
+"""Screen a complete official Enron archive without extracting archive paths."""
+import argparse
+import collections
+import email.policy
+from email.parser import BytesParser
+from email.utils import parsedate_to_datetime
+import hashlib
+import json
+import re
+import tarfile
+import unicodedata
+from pathlib import Path
+from audit_nus_real import ACTION, TIME
+
+def normalized_key(text):
+    return hashlib.sha256(' '.join(unicodedata.normalize('NFKC',text).casefold().split()).encode()).hexdigest()
+
+def parse_message(raw, member_name):
+    msg=BytesParser(policy=email.policy.default).parsebytes(raw)
+    if msg.is_multipart() or msg.get_content_type()!='text/plain':
+        return None
+    text=msg.get_content()
+    if not isinstance(text,str) or not 40<=len(text.strip())<=4000:
+        return None
+    text=text.strip(); subject=str(msg.get('Subject',''))
+    date=str(msg.get('Date','')); sent=None
+    try:
+        parsed=parsedate_to_datetime(date)
+        sent=parsed.isoformat() if parsed.tzinfo is not None else None
+    except (TypeError,ValueError,OverflowError):
+        pass
+    parts=member_name.split('/')
+    owner=parts[1] if len(parts)>2 and parts[0]=='maildir' else 'unknown'
+    joined=subject+' '+text
+    bucket=('action_and_time' if TIME.search(joined) else 'action_only') if ACTION.search(joined) else 'other'
+    return dict(id='enron_'+hashlib.sha256(member_name.encode()).hexdigest()[:20],
+        source_type='public_real_candidate',source='CMU Enron 2015-05-07',
+        archive_member=member_name,source_mailbox=owner,source_raw_sha256=hashlib.sha256(raw).hexdigest(),
+        subject=subject,text=text,source_date_header=date,source_sent_at=sent,received_at=None,
+        language='en_candidate',label=None,annotation_status='unreviewed',split='unassigned',
+        training_eligible=False,generation_input_allowed=False,sampling_stratum=bucket,
+        qa_flags=['privacy_review_required','thread_and_scope_review_required','receipt_time_unverified']+
+            (['replacement_character'] if '\ufffd' in text else []))
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('--source',type=Path,default=Path('data/external/enron_real_audit_v1'))
+    p.add_argument('--out',type=Path,default=Path('data/external/enron_real_audit_v1/screen_v1'))
+    a=p.parse_args()
+    if a.out.exists():raise FileExistsError('Use a fresh directory to preserve prior outputs')
+    manifest=json.loads((a.source/'source_manifest.json').read_text(encoding='utf-8'))
+    archive=a.source/'enron_mail_20150507.tar.gz'
+    with archive.open('rb') as f:
+        digest=hashlib.file_digest(f,'sha256').hexdigest()
+    if digest!=manifest['sha256']:raise ValueError('Archive hash mismatch')
+    counters=collections.Counter();seen=set();pools=collections.defaultdict(list)
+    strata=collections.Counter();owners=set()
+    with tarfile.open(archive,mode='r|gz') as tar:
+        for member in tar:
+            if not member.isfile():continue
+            counters['archive_files']+=1
+            if counters['archive_files']%50000==0:
+                print(json.dumps({'files_scanned':counters['archive_files']}),flush=True)
+            if not 0<member.size<=64000:
+                counters['raw_size_excluded']+=1;continue
+            raw=tar.extractfile(member).read()
+            try:row=parse_message(raw,member.name)
+            except (ValueError,LookupError,UnicodeError,TypeError):
+                counters['parse_failures']+=1;continue
+            if row is None:
+                counters['format_or_length_excluded']+=1;continue
+            key=normalized_key(row['text'])
+            if key in seen:
+                counters['exact_body_duplicates_removed']+=1;continue
+            seen.add(key);counters['unique_length_eligible']+=1
+            bucket=row['sampling_stratum'];owner=row['source_mailbox']
+            strata[bucket]+=1;owners.add(owner)
+            rank=hashlib.sha256(('42:'+row['id']).encode()).hexdigest()
+            pool=pools[(bucket,owner)];pool.append((rank,row,raw));pool.sort(key=lambda x:x[0])
+            del pool[5:]
+    selected=[]
+    for bucket,target in [('action_and_time',300),('action_only',150),('other',50)]:
+        pool=[item for (b,owner),items in pools.items() if b==bucket for item in items]
+        # Round-robin randomized mailboxes before taking second samples, preventing a few owners dominating.
+        owner_order=sorted({item[1]['source_mailbox'] for item in pool},key=lambda v:hashlib.sha256(('42:'+v).encode()).hexdigest())
+        choices=[]
+        for i in range(5):
+            for owner in owner_order:
+                group=pools[(bucket,owner)]
+                if len(group)>i:choices.append(group[i])
+        selected+=choices[:target]
+    a.out.mkdir(parents=True);(a.out/'raw_selected').mkdir()
+    for rank,row,raw in selected:
+        (a.out/'raw_selected'/(row['id']+'.eml')).write_bytes(raw)
+    rows=[row for rank,row,raw in selected]
+    (a.out/'screening_candidates.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in rows),encoding='utf-8')
+    summary=dict(source_url=manifest['url'],source_release=manifest['release'],source_sha256=digest,
+        counters=dict(counters),eligible_strata=dict(strata),eligible_mailboxes=len(owners),
+        sampled_rows=len(rows),sampled_strata=dict(collections.Counter(r['sampling_stratum'] for r in rows)),
+        sampled_mailboxes=len({r['source_mailbox'] for r in rows}),
+        sampled_aware_sent_dates=sum(r['source_sent_at'] is not None for r in rows),
+        verified_receipt_times=0,approved_urgency_labels=0,accepted_training_rows=0,
+        runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        limitations=['Enriched sample of short plain-text emails, not representative prevalence.',
+            'Exact duplicates removed globally; first archive occurrence determines mailbox attribution.',
+            'Near duplicates, copied threads and template families still require review.',
+            'Date header is sender-supplied sent time, never asserted to be receipt time.',
+            'Old public corporate emails may be in model pretraining; not modern notification evidence.',
+            'All message text and raw selected emails remain local and excluded from generation.'])
+    (a.out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(summary,indent=2),flush=True)
+
+if __name__=='__main__':main()

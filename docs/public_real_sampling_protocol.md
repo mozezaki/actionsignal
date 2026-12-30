@@ -1,0 +1,34 @@
+# Public real-message screening protocol
+
+Status: prospective intake protocol, 30 December 2026. No final test split or gold labels are created by these scripts. Keep large synthetic expansion paused during source evaluation.
+
+## Full Enron screening
+
+Use the official CMU 2015-05-07 archive, retain its URL and SHA-256, and verify the cached bytes before scanning. Do not extract archive member paths onto disk. Save selected raw emails only under generated safe IDs inside ignored `data/external/`.
+
+`python src/audit_enron_real.py` performs these steps:
+
+1. Scan the complete archive, rejecting files over64KB and non-plain-text or multipart messages. Restrict decoded body length to40–4,000 characters without silently truncating text.
+2. Deduplicate normalized full bodies globally. Archive order determines which duplicate occurrence supplies mailbox metadata; this is a documented bias, not proof of authorship or independence.
+3. Use action/time keyword matches only to create retrieval strata. Keep up to5 hash-ranked examples per mailbox per stratum; selection uses a fixed42 salt.
+4. Select up to300 action-and-time,150 action-only and50 other messages. Round-robin across deterministically shuffled mailboxes before taking another example from each mailbox. Report shortfalls rather than filling from a single owner.
+5. Keep original Date headers and parsed timezone-aware sent timestamps separate from `received_at`, which stays null. Dates in quoted messages are not receipt metadata. Preserve full selected raw messages locally for later thread review.
+6. Record counts, source/runner hashes, parse failures, duplicate removals, sampled mailbox coverage and limitations. Every row starts unreviewed, unassigned and ineligible for training or generation.
+
+The archive is old corporate correspondence and may have been in model pretraining. A newly chosen split does not make it an unseen-model test. Any final results must distinguish public-corpus diagnostics from fresh private notification evaluation.
+
+## Semantic review and acceptance
+
+First review a reproducible sample across retrieval strata for source suitability. Record scope separately from urgency. A match for 'please', 'meeting' or 'by' is not evidence of an urgent notice.
+
+Acceptable scope includes understandable personal/work coordination, administrative requests, payment or service notices, and appointments. Exclude newsletters without relevant notices, jokes, context-free fragments, clinical interpretation, authentication codes and known scams. Avoid filling the dataset with easy greetings merely to reach a numeric target.
+
+Retain ambiguity when the message falls within scope but required action or timing is genuinely missing. Do not label every out-of-scope fragment 'unclear'; scope rejection and uncertainty are different decisions. Do not invent missing times, recipients, or consequences. Relative timing must be interpreted according to the frozen task policy and any explicitly documented timestamp assumptions.
+
+Assistant review produces provisional AI annotations. Human-reviewed evaluation remains an unmet gate unless an actual human decision is recorded. No source's intent, spam or priority label maps automatically to urgent/non_urgent/unclear.
+
+Before final partitioning, check near-duplicate text, quoted threads, normalized subject families, contributor concentration and overlap across Enron variants. Do not mix an Enron sentence annotation with its source email across train/test. Real evaluation text, translations and paraphrases remain forbidden generation inputs.
+
+## Source decision
+
+Volume alone is not acceptance. Report the actual reviewed denominator and exclusions by reason, then select a modest domain-relevant supplement. Keep original source snapshots and historical experiment results unchanged. If public corpora mainly provide workplace messages, say so rather than presenting them as a representative medical/billing/consumer-notification dataset.

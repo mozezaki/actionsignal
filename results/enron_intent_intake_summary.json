@@ -1,0 +1,46 @@
+{
+  "source_manifest": {
+    "revision": "766ea1bdd9d54875eff4b3ed229fc39ae4dc3c39",
+    "files": {
+      "README.md": {
+        "sha256": "224fc7ac65fa9f542f32ec74e757b188ec2a7e09ff57efdd23b69a48f623358a",
+        "bytes": 3150,
+        "nonempty_lines": 37,
+        "url": "https://raw.githubusercontent.com/Charlie9/enron_intent_dataset_verified/766ea1bdd9d54875eff4b3ed229fc39ae4dc3c39/README.md"
+      },
+      "LICENSE": {
+        "sha256": "afb11426e09da40a1ae4f8fa17ddcc6b6a52d14df04c29bc5bcd06eb8730624d",
+        "bytes": 1057,
+        "nonempty_lines": 17,
+        "url": "https://raw.githubusercontent.com/Charlie9/enron_intent_dataset_verified/766ea1bdd9d54875eff4b3ed229fc39ae4dc3c39/LICENSE"
+      },
+      "intent_pos": {
+        "sha256": "89aa7e540e3c0dd858ffc1697dd656b0ab0fb11d0fee0d808ecf6730096daf45",
+        "bytes": 99563,
+        "nonempty_lines": 1252,
+        "url": "https://raw.githubusercontent.com/Charlie9/enron_intent_dataset_verified/766ea1bdd9d54875eff4b3ed229fc39ae4dc3c39/intent_pos"
+      },
+      "intent_neg": {
+        "sha256": "12918292940900c6b8b802dcb32062ee5d83242750c0dad6f8231de6bf87aacb",
+        "bytes": 239112,
+        "nonempty_lines": 2403,
+        "url": "https://raw.githubusercontent.com/Charlie9/enron_intent_dataset_verified/766ea1bdd9d54875eff4b3ed229fc39ae4dc3c39/intent_neg"
+      }
+    },
+    "urgency_approved": 0
+  },
+  "sentence_count": 3655,
+  "positive_intent": 1252,
+  "negative_intent": 2403,
+  "approved_urgency_labels": 0,
+  "accepted_training_rows": 0,
+  "verified_receipt_times": 0,
+  "role": "Auxiliary action-intent source only; not primary urgency evaluation",
+  "limitations": [
+    "Sentence fragments omit surrounding email and receipt timestamps.",
+    "Source intent labels are not ActionSignal urgency labels.",
+    "Source manually verified by one person; no new human urgency review occurred.",
+    "Overlaps full Enron corpus; cross-source grouping required.",
+    "Public messages may appear in model pretraining."
+  ]
+}
