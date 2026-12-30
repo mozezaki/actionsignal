@@ -1,0 +1,84 @@
+{
+  "rows": 120,
+  "accepted_training_rows": 120,
+  "human_approved": 0,
+  "reviewer_type": "ai",
+  "balance": {
+    "general": {
+      "label": {
+        "urgent": 20,
+        "non_urgent": 20,
+        "unclear": 20
+      },
+      "language": {
+        "he": 30,
+        "en": 30
+      },
+      "domain": {
+        "payments": 12,
+        "appointments": 12,
+        "deliveries_services": 12,
+        "administration": 12,
+        "personal_work": 12
+      }
+    },
+    "targeted": {
+      "label": {
+        "urgent": 20,
+        "non_urgent": 20,
+        "unclear": 20
+      },
+      "language": {
+        "he": 30,
+        "en": 30
+      },
+      "domain": {
+        "payments": 12,
+        "appointments": 12,
+        "deliveries_services": 12,
+        "administration": 12,
+        "personal_work": 12
+      }
+    }
+  },
+  "cumulative_new_accepted_training_rows": 312,
+  "exact_duplicate_bodies": 0,
+  "cross_family_dice085_flags": 0,
+  "urgent_hour_offsets": [
+    0.5,
+    2,
+    6,
+    12,
+    24,
+    36,
+    47,
+    47.75,
+    48
+  ],
+  "nonurgent_hour_offsets": [
+    48.25,
+    49,
+    50,
+    60,
+    72,
+    96,
+    120,
+    144,
+    168,
+    192
+  ],
+  "policy_fact_agreements": 120,
+  "exact48h_urgent_rows": 8,
+  "specification_sha256": "a7721960016d44acb954d26b59e35b956d6846b23a2af835fcaed126f3dab93f",
+  "candidate_sha256": "379ef65663b70b96bf8732ffc1260d300d14ed69444caf1fafe1875b1944a77f",
+  "reviewed_sha256": "d0b753b9ede497b4f15f625409ac70450dfe5dde1b3129a5214399e327745185",
+  "decisions_sha256": "abb095c72861e4c301261dba2df41b931b0befff30f02df39224688a9e6b0372",
+  "limitations": [
+    "Non-blind assistant authoring/self-review; no independent human gold.",
+    "Policy agreement uses authored facts and does not validate a text extractor.",
+    "All receipts still occur at10:00 in the frozen plan; clock/timezone diversity remains limited.",
+    "Boundary labels follow the project48h policy, not a claim about natural human urgency judgments.",
+    "Related action templates recur; automated similarity checks do not prove semantic independence.",
+    "Training material only; no real or reserved evaluation rows read."
+  ]
+}

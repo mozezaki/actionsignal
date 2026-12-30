@@ -20,7 +20,7 @@ Input: subject, message and a genuine receipt timestamp where available. Output:
 
 | Material | Count | Status |
 |---|---:|---|
-| New synthetic training messages | 192 | AI self-reviewed; 96/arm; target 2,400 |
+| New synthetic training messages | 312 | AI self-reviewed; 156/arm; target 2,400 |
 | Seen real development messages | 36 | 6 urgent, 19 non-urgent, 11 unclear; reused development data |
 | Additional human decisions | 38 | 36 non-urgent, 1 urgent, 1 unclear; pending group audit |
 | Public real provisional AI labels | 157 | Development only; no human gold claim |
@@ -31,7 +31,7 @@ The historical 210 synthetic rows are separate. The 10,800 imported NotifAI rows
 
 ## Matched training pilot
 
-These runs used **only the first 60 new synthetic messages: 30 per arm**, evaluated on the same 36 previously seen real messages. They were not retrained on the current 192-row inventory.
+These runs used **only the first 60 new synthetic messages: 30 per arm**, evaluated on the same 36 previously seen real messages. They were not retrained on the current 312-row inventory.
 
 | Model | General macro-F1 | Targeted macro-F1 |
 |---|---:|---:|

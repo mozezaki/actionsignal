@@ -1,0 +1,722 @@
+[
+  {
+    "id": "final_general_0200_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 0.5h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0200_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 48.25h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0200_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0201_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 2h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0201_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 49h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0201_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0202_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 6h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0202_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 50h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0202_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0203_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 12h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0203_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 60h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0203_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0204_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 24h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0204_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 72h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0204_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0205_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 36h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0205_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 96h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0205_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0206_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 47h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0206_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 120h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0206_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0207_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 47.75h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0207_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 144h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0207_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0208_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 48h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0208_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 168h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0208_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0209_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 48h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0209_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 192h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0209_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0240_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 0.5h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0240_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 48.25h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0240_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0241_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 2h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0241_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 49h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0241_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0242_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 6h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0242_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 50h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0242_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0243_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 12h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0243_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 60h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0243_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0244_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 24h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0244_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 72h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0244_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0245_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 36h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0245_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 96h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0245_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0246_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 47h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0246_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 120h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0246_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0247_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 47.75h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0247_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 144h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0247_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0248_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 48h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0248_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 168h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0248_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0249_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 48h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0249_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 192h after receipt; policy threshold is inclusive at48h."
+  },
+  {
+    "id": "final_general_0249_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_targeted_0200_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 0.5h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0200_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 48.25h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0200_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0201_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 2h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0201_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 49h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0201_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0202_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 6h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0202_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 50h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0202_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0203_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 12h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0203_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 60h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0203_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0204_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 24h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0204_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 72h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0204_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0205_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 36h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0205_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 96h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0205_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0206_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 47h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0206_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 120h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0206_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0207_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 47.75h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0207_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 144h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0207_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0208_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 48h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0208_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 168h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0208_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0209_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 48h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0209_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 192h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0209_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0240_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 0.5h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0240_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 48.25h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0240_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0241_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 2h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0241_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 49h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0241_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0242_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 6h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0242_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 50h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0242_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0243_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 12h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0243_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 60h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0243_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0244_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 24h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0244_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 72h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0244_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0245_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 36h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0245_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 96h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0245_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0246_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 47h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0246_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 120h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0246_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0247_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 47.75h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0247_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 144h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0247_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0248_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 48h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0248_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 168h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0248_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0249_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 48h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0249_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action with absolute deadline 192h after receipt; policy threshold is inclusive at48h. Same situation across the three cutoff variants."
+  },
+  {
+    "id": "final_targeted_0249_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact with no deadline or explicit immediate cue. Same situation across the three cutoff variants."
+  }
+]

@@ -1,7 +1,7 @@
 {
-  "new_accepted_training_rows": 192,
+  "new_accepted_training_rows": 312,
   "target": 2400,
-  "remaining": 2208,
+  "remaining": 2088,
   "human_approved": 0,
   "batches": [
     {
@@ -23,43 +23,48 @@
       "name": "assistant_deadline_batch3_v1",
       "rows": 60,
       "sha256": "6f30c57cc9853e000d8d611ee2204948c4edc831f4ecaaefdf41b3eb5107df48"
+    },
+    {
+      "name": "assistant_boundary_batch4_v1",
+      "rows": 120,
+      "sha256": "d0b753b9ede497b4f15f625409ac70450dfe5dde1b3129a5214399e327745185"
     }
   ],
   "arms": {
     "general": {
       "label": {
-        "urgent": 32,
-        "non_urgent": 32,
-        "unclear": 32
+        "urgent": 52,
+        "non_urgent": 52,
+        "unclear": 52
       },
       "language": {
-        "he": 48,
-        "en": 48
+        "he": 78,
+        "en": 78
       },
       "domain": {
-        "payments": 21,
-        "appointments": 21,
-        "deliveries_services": 18,
-        "administration": 18,
-        "personal_work": 18
+        "payments": 33,
+        "appointments": 33,
+        "deliveries_services": 30,
+        "administration": 30,
+        "personal_work": 30
       }
     },
     "targeted": {
       "label": {
-        "urgent": 32,
-        "non_urgent": 32,
-        "unclear": 32
+        "urgent": 52,
+        "non_urgent": 52,
+        "unclear": 52
       },
       "language": {
-        "he": 48,
-        "en": 48
+        "he": 78,
+        "en": 78
       },
       "domain": {
-        "payments": 21,
-        "appointments": 21,
-        "deliveries_services": 18,
-        "administration": 18,
-        "personal_work": 18
+        "payments": 33,
+        "appointments": 33,
+        "deliveries_services": 30,
+        "administration": 30,
+        "personal_work": 30
       }
     }
   },
