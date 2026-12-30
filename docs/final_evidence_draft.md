@@ -1,5 +1,7 @@
 # Final-presentation evidence draft
 
+**30 December follow-up:** the72-row deck is a historical snapshot, not current evidence. The builder's table loop reused the cell-text variable for a shape object; this has been corrected in source. Syntax compilation passed, but the saved artifacts have not yet been regenerated or revalidated after this fix. Treat the earlier visual-verification statement below as historical, not validation of the corrected builder. Refresh the deck with the expanded and fixed-update experiments before final use.
+
 Created a16-slide English PPTX, a16-page PDF backup and Hebrew speaking notes with a15-minute timing plan. Every slide is marked as a development-evidence draft. The presentation separates completed pilot evidence from outstanding data, human review and final-test requirements. It does not claim the project is ready for final submission.
 
 The narrative covers task/policy, an actual reviewed synthetic contrast, dataset provenance, generation failures, three model families, matched training conditions, mean/seed variation, Qwen prompt/extraction comparisons, receipt masking, a confusion matrix, uncertainty and completion gates. The existing72 new synthetic rows are distinguished from the60 used in the latest experiments. Public AI labels and human decisions are never combined as gold. No private message bodies are read by the builder or included in the artifacts.

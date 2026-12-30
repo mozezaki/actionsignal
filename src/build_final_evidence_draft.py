@@ -184,8 +184,8 @@ def main():
                     x=.65
                     for ci,cell in enumerate(row):
                         ax.add_patch(Rectangle((x,y),widths[ci]-.03,rowh-.03,facecolor='#24415b' if ri==0 else '#193149'))
-                        cell=slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,Inches(x),Inches(y),Inches(widths[ci]-.03),Inches(rowh-.03))
-                        cell.fill.solid();cell.fill.fore_color.rgb=rgb('#24415b' if ri==0 else '#193149');cell.line.fill.background()
+                        cell_shape=slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,Inches(x),Inches(y),Inches(widths[ci]-.03),Inches(rowh-.03))
+                        cell_shape.fill.solid();cell_shape.fill.fore_color.rgb=rgb('#24415b' if ri==0 else '#193149');cell_shape.line.fill.background()
                         text(str(cell),x+.10,y+.12,widths[ci]-.23,16 if len(rows)>5 else 18,ACCENT if ri==0 else FG);x+=widths[ci]
                     y+=rowh
             else:

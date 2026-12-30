@@ -38,6 +38,7 @@ The requirement column condenses the professor's guides. Evidence and targets ar
 
 ## Current inventory — do not confuse counts
 
+- **Fixed-update ablation complete:** six expanded-pool GLiClass runs capped at30 updates achieved mean macro-F1 0.456 general / 0.402 targeted. All checkpoints reloaded and actual exposure counts were verified. The cap did not recover pilot performance; see [fixed-update evidence](fixed_update_ablation.md). This is development evidence, not completion of final evaluation.
 - **312 accepted new synthetic rows, 156/arm:** all now used in six GLiClass fine-tunes and six TF-IDF fits. Expanded mean development macro-F1: GLiClass0.478/0.468 and TF-IDF0.333/0.310 (general/targeted), lower than the earlier30/arm pilot. All six neural checkpoints failed the expected49-to-48-hour transition on the synthetic diagnostic. See [expanded comparison](matched156_model_comparison.md). Final real evaluation remains pending; do not mark its gates complete.
 - **210 historical synthetic messages:**180 AI-reviewed training examples plus30 reviewed/adjudicated pilot examples. Preserve prior experiments separately.
 - **36 seen real development messages:**6urgent,19non-urgent,11unclear. These are not independent test data.
