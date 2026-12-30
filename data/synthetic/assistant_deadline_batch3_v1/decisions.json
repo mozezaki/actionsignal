@@ -1,0 +1,362 @@
+[
+  {
+    "id": "final_general_0160_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0160_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0160_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0161_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0161_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0161_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0162_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0162_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0162_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0163_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0163_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0163_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0164_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0164_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0164_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0165_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0165_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0165_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0166_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0166_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0166_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0167_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0167_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0167_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0168_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0168_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0168_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_general_0169_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0169_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt."
+  },
+  {
+    "id": "final_general_0169_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_targeted_0160_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0160_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0160_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_targeted_0161_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0161_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0161_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_targeted_0162_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0162_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0162_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_targeted_0163_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0163_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0163_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_targeted_0164_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0164_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0164_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_targeted_0165_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0165_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0165_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_targeted_0166_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0166_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0166_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_targeted_0167_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0167_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0167_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_targeted_0168_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0168_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0168_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_targeted_0169_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 24h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0169_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required action; explicit absolute deadline 144h after verified synthetic receipt. Urgent/non-urgent pair changes only the deadline date."
+  },
+  {
+    "id": "final_targeted_0169_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required action/contact, but no action deadline or explicit immediate cue."
+  }
+]

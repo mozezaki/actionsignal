@@ -1,0 +1,64 @@
+{
+  "rows": 60,
+  "accepted_training_rows": 60,
+  "human_approved": 0,
+  "reviewer_type": "ai",
+  "balance": {
+    "general": {
+      "label": {
+        "urgent": 10,
+        "non_urgent": 10,
+        "unclear": 10
+      },
+      "language": {
+        "he": 15,
+        "en": 15
+      },
+      "domain": {
+        "payments": 6,
+        "appointments": 6,
+        "deliveries_services": 6,
+        "administration": 6,
+        "personal_work": 6
+      }
+    },
+    "targeted": {
+      "label": {
+        "urgent": 10,
+        "non_urgent": 10,
+        "unclear": 10
+      },
+      "language": {
+        "he": 15,
+        "en": 15
+      },
+      "domain": {
+        "payments": 6,
+        "appointments": 6,
+        "deliveries_services": 6,
+        "administration": 6,
+        "personal_work": 6
+      }
+    }
+  },
+  "cumulative_new_accepted_training_rows": 192,
+  "exact_duplicate_bodies": 0,
+  "cross_family_dice085_flags": 0,
+  "explicit_required_action_rows": 60,
+  "deadline_hours": {
+    "urgent": 24,
+    "non_urgent": 144,
+    "unclear": null
+  },
+  "specification_sha256": "a7721960016d44acb954d26b59e35b956d6846b23a2af835fcaed126f3dab93f",
+  "candidate_sha256": "f73da52d8b8db0d47372619a5aaab29f95433c0f6bb3767ffc0aeb15694f11eb",
+  "reviewed_sha256": "6f30c57cc9853e000d8d611ee2204948c4edc831f4ecaaefdf41b3eb5107df48",
+  "decisions_sha256": "9c5ceb1785f65b2eb4f0224f2c52ba3c122cd4869d74d386f44704d335b1e698",
+  "limitations": [
+    "Authored and non-blind self-reviewed by the assistant; not independent human gold.",
+    "Dates are deterministic instantiations; no model API log or reproducible assistant revision is claimed.",
+    "All explicit deadlines here are24h or144h; boundary cases and wider temporal coverage remain needed.",
+    "Targeted siblings share wording intentionally and must stay together in future splits.",
+    "No real or reserved evaluation message is read; these rows are training only."
+  ]
+}

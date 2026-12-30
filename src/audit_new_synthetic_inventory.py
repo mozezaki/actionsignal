@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-BATCHES=['final_assistant_reviewed_v1','briefed_reviewed_v1','assistant_expansion_batch2_v1']
+BATCHES=['final_assistant_reviewed_v1','briefed_reviewed_v1','assistant_expansion_batch2_v1','assistant_deadline_batch3_v1']
 
 def main():
     rows=[];batches=[]
