@@ -1,0 +1,53 @@
+{
+  "purpose": "generation_engineering_and_assistant_quality_audit_not_human_validation",
+  "runs": [
+    {
+      "run": "final_hf_pilot_v1",
+      "structurally_valid_rows": 0,
+      "raw_response_logs": 0,
+      "human_approved": 0,
+      "training_eligible": 0
+    },
+    {
+      "run": "final_hf_pilot_v2",
+      "structurally_valid_rows": 3,
+      "raw_response_logs": 1,
+      "human_approved": 0,
+      "training_eligible": 0
+    },
+    {
+      "run": "final_hf_pilot_v3",
+      "structurally_valid_rows": 3,
+      "raw_response_logs": 1,
+      "human_approved": 0,
+      "training_eligible": 0
+    },
+    {
+      "run": "final_hf_pilot_v4",
+      "structurally_valid_rows": 0,
+      "raw_response_logs": 1,
+      "human_approved": 0,
+      "training_eligible": 0
+    },
+    {
+      "run": "final_hf_pilot_v5",
+      "structurally_valid_rows": 18,
+      "raw_response_logs": 7,
+      "human_approved": 0,
+      "training_eligible": 0
+    }
+  ],
+  "do_not_sum_rows_across_runs": "Runs reuse scenario IDs; retries are not independent examples.",
+  "decision": "Do not scale these local generator attempts. Review a separate60-row assistant-authored native-language pilot; preserve all previous artifacts.",
+  "observations": [
+    "v1: optional Triton kernel import failed on Windows; resolved by use_kernels=False.",
+    "v2/v3: Hebrew payment notices contained unnatural wording; v2 unclear text explicitly said no action was needed.",
+    "v4: English evidence differed only by capitalization; v5 records case-only normalization and retains raw evidence.",
+    "v5: six groups/18 English drafts saved; stopped at group0066 because evidence said access expires tonight while body said access ends tonight. No paraphrase repair allowed.",
+    "v5 spot-check: appointment ends in24h is unnatural; we will contact you soon was proposed unclear although no recipient action was requested.",
+    "v5 spot-check: payment messages across groups are near duplicates; template diversity is insufficient.",
+    "Qwen3.5-4B native Hebrew trial: model ran locally in30.57s at8.76GB peak allocated memory, but returned a list with extra fields instead of the required object and produced awkward off-domain language. Zero structurally accepted rows."
+  ],
+  "hebrew_translation_completed": false,
+  "matched_final_training_arms_ready": false
+}

@@ -29,3 +29,13 @@ Counterfactual augmentation is established (see related_work.md). Our proposed c
 Pinned NotifAI revision:e641bb311e31c6582143866eed37c88adf1ed8f9.
 Downloaded file SHA256:4e66f9070c5c9bf6bad30fc414feecf07ec6a5c9f7b72980edd00abf632546c9.
 Scripts preserve the source card and byte snapshot in ignored local data/external/. Only aggregate intake evidence and downloader code belong in the public repository until redistribution details and privacy checks are complete.
+
+
+Generator screening update30Dec2026: Qwen3-4B-Instruct-2507 and
+[Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) both ran locally, but the tiny
+native-Hebrew generation samples failed quality screening. The latter is pinned
+at851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a and uses the official
+[text-only loader](https://huggingface.co/docs/transformers/model_doc/qwen3_5).
+These tests do not measure their classification accuracy. The current60-message
+review pilot is separately assistant-authored, with explicit non-replayable
+interactive-generation provenance. No model-quality improvement is claimed.

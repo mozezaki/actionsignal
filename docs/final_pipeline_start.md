@@ -77,3 +77,67 @@ The library emitted a generic AutoTokenizer/config model-type warning and a depr
 return-dict warning. The successful fixture run checks execution and class mapping, not
 semantic adequacy. Actual validation and checkpoint save/reload checks remain required
 before final experiments. Full fine-tuning on approved data has not happened yet.
+
+
+## Direct local Qwen generation fallback
+
+`src/generate_hf_pilot.py` runs the pinned Qwen3-4B-Instruct-2507 snapshot through
+Transformers on CUDA. It needs no Ollama server or paid API. The dependency lock
+includes Accelerate. Model weights are downloaded from the public Hugging Face
+snapshot, then inference stays on this computer.
+
+```powershell
+.\.venv\Scripts\python.exe src/generate_hf_pilot.py --specs data/generated/final_v1/generation_specs.jsonl --run runs/api/final_hf_pilot_v1 --max-groups 1
+```
+
+After the first structural smoke batch passes, omit `--max-groups 1` to resume the
+remaining fixed pilot groups. The runner caps the plan at60 candidates, records
+the complete prompts/outputs, model revision, package versions, settings, seed,
+time, memory, and runner hash. Resuming with changed settings or code is rejected;
+use a new run directory and preserve prior attempts. A failed structural check
+saves its raw response before stopping. No held-out notifications enter the prompts.
+All successful rows remain proposed labels with training_eligible=false.
+
+This backend uses sampling followed by validation, not Ollama's constrained JSON
+schema decoder. Record that distinction if comparing generation attempts. Seven
+fixture tests cover structural rejection and preservation of unapproved status.
+Human semantic review of all60 candidates is still required before scaling.
+
+
+Generation audit on30Dec2026: the first Qwen3-4B direct Hebrew batches were rejected
+by assistant quality screening for unnatural language and a label-policy error.
+An English-draft trial saved18 structurally valid rows, then stopped on a nonliteral
+evidence quote. Spot checks also found near-duplicate wording and ambiguous labels.
+No row is human-approved or training-eligible. See results/generation_pilot_quality.json.
+Do not resume old manifests after runner changes; the hash guard intentionally rejects them.
+
+A separate tiny native-language trial now supports `--model Qwen/Qwen3.5-4B`, pinned
+in config/final_models.json. It uses the official text-only Qwen3_5ForCausalLM loader,
+standard PyTorch attention, optional hub kernels disabled, and thinking disabled.
+This is a generator candidate, not an accepted replacement or a measured classifier.
+The `--english-drafts` option remains an experimental fallback: Hebrew-target rows
+are marked translation_required and must not be counted as Hebrew training data.
+
+
+## Current review pilot: assistant-authored native messages
+
+The Qwen3.5 tiny trial also failed format/language screening. It is not selected as
+the production generator. A separate60-message native Hebrew/English pilot was
+written interactively by the assistant, with30 per arm and10 per class per arm.
+Its provenance and hashes are in data/generated/final_assistant_pilot_v1/manifest.json.
+This is a new generation method, not a repair or continuation of the local-model runs.
+It has no exposed generation seed or model revision; preserve the exact artifacts
+and report that limitation. No real or held-out notification text was used.
+
+The page presents blank labels without displaying internal label-bearing IDs.
+Message wording is read-only so first-pass exclusions are measurable. Exported CSV
+uses quality_checked, rather than the real-message page's privacy_checked field.
+The synthetic review CSV requires its own import validation; do not send it through
+the real-message importer. Human approval and scaling remain pending.
+
+```powershell
+python src/build_synthetic_review.py --data data/generated/final_assistant_pilot_v1/candidates.jsonl --out reports/final/ActionSignal_Synthetic_Pilot_Review.html
+```
+
+The builder refuses to overwrite an existing output. Source/JavaScript syntax checks
+passed; the page has not yet been interactively exercised in a browser.

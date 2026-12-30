@@ -1,0 +1,102 @@
+{
+  "final_general_0000": [
+    ["חיוב שלא הושלם", "החיוב עבור המנוי לא עבר. כדי שהשירות לא יופסק, יש להסדיר את התשלום עד היום בשעה 20:00.", "יש להסדיר את התשלום עד היום בשעה 20:00"],
+    ["הקבלה מוכנה", "התשלום עבור ההזמנה התקבל. הקבלה זמינה בחשבון שלך, ואין צורך לבצע פעולה נוספת.", "אין צורך לבצע פעולה נוספת"],
+    ["בירור תשלום", "נמצא הפרש בין הסכום שהועבר לבין סכום החשבונית. נא ליצור קשר עם מחלקת הגבייה לבירור.", "נא ליצור קשר עם מחלקת הגבייה לבירור"]
+  ],
+  "final_general_0011": [
+    ["Balance due", "Your parking permit renewal is unpaid. Please settle the balance by 4 pm today to keep the permit active.", "Please settle the balance by 4 pm today"],
+    ["Annual fee reminder", "Your annual membership fee is due on 20 January. Please arrange payment by that date; no earlier payment is required.", "due on 20 January"],
+    ["Refund details needed", "We cannot complete your refund with the details currently on file. Please contact the billing team to update them.", "Please contact the billing team to update them"]
+  ],
+  "final_general_0022": [
+    ["שינוי בתור למחר", "התור שלך למחר בוטל. לשמירת התור החלופי שהוצע לך, יש לאשר אותו עד היום בשעה 17:00.", "יש לאשר אותו עד היום בשעה 17:00"],
+    ["אישור תור", "התור שלך ל-12 בינואר בשעה 11:30 נקבע בהצלחה. זו הודעת אישור בלבד, ואין צורך להשיב.", "אין צורך להשיב"],
+    ["מסמך חסר לקראת התור", "חסר מסמך שנדרש לקראת הביקור. נא לפנות למזכירות כדי לברר איזה מסמך יש להעביר.", "נא לפנות למזכירות כדי לברר איזה מסמך יש להעביר"]
+  ],
+  "final_general_0033": [
+    ["Confirm tomorrow's appointment", "Your appointment is tomorrow at 10 am. You must confirm by 6 pm today, otherwise the slot will be released.", "You must confirm by 6 pm today"],
+    ["URGENT: optional earlier appointment", "An earlier slot is available tomorrow. Taking it is optional; your existing appointment stays confirmed if you do nothing.", "Taking it is optional"],
+    ["Booking needs attention", "We have two different dates recorded for your booking. Please contact reception so we can confirm which date is correct.", "Please contact reception so we can confirm which date is correct"]
+  ],
+  "final_general_0044": [
+    ["מועד איסוף אחרון", "החבילה ממתינה בנקודת האיסוף. יש לאסוף אותה עד מחר בשעה 18:00; לאחר מכן היא תוחזר לשולח.", "יש לאסוף אותה עד מחר בשעה 18:00"],
+    ["הטכנאי שובץ", "ביקור הטכנאי נקבע ל-10 בינואר בין 09:00 ל-11:00. כל הפרטים אושרו, ואין צורך להשיב להודעה.", "אין צורך להשיב להודעה"],
+    ["בעיה בכתובת המשלוח", "לא הצלחנו לזהות את הכניסה לבניין בכתובת שמסרת. נא ליצור קשר עם שירות המשלוחים להשלמת הפרטים.", "נא ליצור קשר עם שירות המשלוחים להשלמת הפרטים"]
+  ],
+  "final_general_0055": [
+    ["Delivery confirmation required", "The courier is holding your delivery for tomorrow. Please confirm the delivery window by 3 pm today or it will be cancelled.", "Please confirm the delivery window by 3 pm today"],
+    ["Optional delivery upgrade", "You can choose evening delivery until noon today. This is optional; your original delivery arrangement will remain unchanged.", "This is optional"],
+    ["Service request paused", "Your repair request is paused because we need more details about the device. Please contact the service desk to continue.", "Please contact the service desk to continue"]
+  ],
+  "final_general_0066": [
+    ["חתימה נדרשת היום", "הבקשה שלך מוכנה להגשה, אך חסרה חתימה. יש לחתום על הטופס עד היום בשעה 16:00 כדי להגיש אותה במועד.", "יש לחתום על הטופס עד היום בשעה 16:00"],
+    ["הבקשה נקלטה", "הבקשה לעדכון הפרטים נקלטה ונמצאת בטיפול. בשלב זה אין צורך לשלוח מסמכים נוספים או ליצור קשר.", "אין צורך לשלוח מסמכים נוספים או ליצור קשר"],
+    ["בירור בנוגע למסמך", "המסמך שהעברת אינו תואם לפרטים שבבקשה. נא לפנות למרכז השירות לבירור ולהמשך הטיפול.", "נא לפנות למרכז השירות לבירור ולהמשך הטיפול"]
+  ],
+  "final_general_0077": [
+    ["Permit document deadline", "Your permit application is missing a signed declaration. Please submit it by 5 pm tomorrow to keep the application open.", "Please submit it by 5 pm tomorrow"],
+    ["URGENT notice: receipt copy", "This is a copy of the receipt for your completed application. The application is already accepted and you do not need to respond.", "you do not need to respond"],
+    ["Application detail mismatch", "The name on one supporting document does not match your application. Please contact the office to clarify the discrepancy.", "Please contact the office to clarify the discrepancy"]
+  ],
+  "final_general_0088": [
+    ["אישור משמרת", "אני סוגר את סידור העבודה למחר. צריך את האישור שלך למשמרת עד היום ב-15:00 כדי שאוכל לפרסם את הסידור.", "צריך את האישור שלך למשמרת עד היום ב-15:00"],
+    ["סיכום הישיבה", "מצורף סיכום הישיבה מאתמול לעיונך. כל המשימות כבר חולקו, ולא נדרשת ממך תגובה כרגע.", "לא נדרשת ממך תגובה כרגע"],
+    ["בדיקת הקובץ", "יש משהו שלא מסתדר בנתונים בקובץ ששלחת. אפשר לבדוק אותם ולעדכן אותי מה צריך לתקן?", "אפשר לבדוק אותם ולעדכן אותי מה צריך לתקן?"]
+  ],
+  "final_general_0099": [
+    ["Key handover today", "I need you to return the spare key by 7 pm today because the new tenant arrives this evening. Please confirm the handover time.", "return the spare key by 7 pm today"],
+    ["Optional team lunch", "We are booking tables for lunch tomorrow. Joining is optional; reply by 4 pm today only if you would like a seat.", "Joining is optional"],
+    ["Cover request", "Could you cover one of my shifts? I still need to check which day it will be. Please let me know whether we can discuss it.", "I still need to check which day it will be"]
+  ],
+  "final_targeted_0000": [
+    ["יתרת תשלום לקורס", "נותרה יתרת תשלום עבור הקורס. יש להסדיר אותה עד 2 בינואר בשעה 10:00 כדי לשמור את מקומך.", "עד 2 בינואר בשעה 10:00"],
+    ["יתרת תשלום לקורס", "נותרה יתרת תשלום עבור הקורס. יש להסדיר אותה עד 8 בינואר בשעה 10:00 כדי לשמור את מקומך.", "עד 8 בינואר בשעה 10:00"],
+    ["יתרת תשלום לקורס", "נותרה יתרת תשלום עבור הקורס. יש להסדיר אותה כדי לשמור את מקומך; לבירור מועד התשלום נא לפנות למזכירות.", "לבירור מועד התשלום נא לפנות למזכירות"]
+  ],
+  "final_targeted_0011": [
+    ["Storage renewal", "Your storage subscription expires tonight. Renewal by 8 pm today is required to retain access to your stored files.", "Renewal by 8 pm today is required"],
+    ["Storage renewal", "Your storage subscription is already renewed. An upgrade is available until 8 pm today, but it is optional and your current access is secure.", "it is optional and your current access is secure"],
+    ["Storage renewal", "There is an issue with your storage renewal. Please contact billing to find out whether any payment is still required to retain access.", "find out whether any payment is still required"]
+  ],
+  "final_targeted_0022": [
+    ["מסמך לקראת הביקור", "לקראת הביקור שלך מחר, יש להעביר את טופס ההתחייבות עד היום בשעה 16:00. בלי הטופס לא נוכל לקיים את הביקור.", "יש להעביר את טופס ההתחייבות עד היום בשעה 16:00"],
+    ["מסמך לקראת הביקור", "טופס ההתחייבות לביקור שלך מחר כבר התקבל ונבדק. אין צורך להעביר אותו שוב או לבצע פעולה נוספת.", "אין צורך להעביר אותו שוב או לבצע פעולה נוספת"],
+    ["מסמך לקראת הביקור", "חסר לנו טופס התחייבות לקראת הביקור שלך. נא ליצור קשר עם המזכירות כדי לבדוק איזה טופס דרוש ולהסדיר את העברתו.", "חסר לנו טופס התחייבות לקראת הביקור שלך"]
+  ],
+  "final_targeted_0033": [
+    ["Appointment confirmation", "Your appointment tomorrow is provisional. Please confirm by 2 pm today; otherwise it will be cancelled.", "Please confirm by 2 pm today"],
+    ["URGENT: appointment information", "Your appointment tomorrow is fully confirmed. This message is for information only; no reply or other action is required.", "no reply or other action is required"],
+    ["URGENT: appointment query", "We need to clarify the status of your appointment. Please contact reception to check whether the booking is confirmed.", "check whether the booking is confirmed"]
+  ],
+  "final_targeted_0044": [
+    ["איסוף חבילה", "החבילה שלך מוכנה לאיסוף. יש לאסוף אותה עד 4 בינואר בשעה 10:00, אחרת היא תוחזר לשולח.", "עד 4 בינואר בשעה 10:00"],
+    ["איסוף חבילה", "החבילה שלך מוכנה לאיסוף. יש לאסוף אותה עד 10 בינואר בשעה 10:00, אחרת היא תוחזר לשולח.", "עד 10 בינואר בשעה 10:00"],
+    ["איסוף חבילה", "החבילה שלך מוכנה לאיסוף. נא ליצור קשר עם נקודת האיסוף לבירור המועד האחרון לפני החזרתה לשולח.", "לבירור המועד האחרון לפני החזרתה לשולח"]
+  ],
+  "final_targeted_0055": [
+    ["Engineer visit", "The engineer can attend tomorrow only if you confirm by noon today. Confirmation is required to keep the visit booked.", "Confirmation is required to keep the visit booked"],
+    ["Engineer visit", "The engineer's visit tomorrow is confirmed. An earlier slot is offered until noon today; accepting it is optional and your booking is safe.", "accepting it is optional and your booking is safe"],
+    ["Engineer visit", "We need to check the arrangements for the engineer's visit. Please contact scheduling to find out whether confirmation is still required.", "find out whether confirmation is still required"]
+  ],
+  "final_targeted_0066": [
+    ["מסמך לבקשת ההיתר", "חסר אישור כתובת בבקשת ההיתר שלך. יש להעביר אותו עד היום בשעה 17:00, אחרת לא נוכל להגיש את הבקשה בזמן.", "יש להעביר אותו עד היום בשעה 17:00"],
+    ["מסמך לבקשת ההיתר", "אישור הכתובת לבקשת ההיתר שלך התקבל. הבקשה הוגשה במועד, ואין צורך לשלוח מסמכים נוספים.", "אין צורך לשלוח מסמכים נוספים"],
+    ["מסמך לבקשת ההיתר", "חסר אישור כתובת בבקשת ההיתר שלך. נא ליצור קשר עם המשרד כדי לברר איזה אישור יתקבל ומתי יש להגישו.", "מתי יש להגישו"]
+  ],
+  "final_targeted_0077": [
+    ["Application signature", "Your application is ready, but your signature is still missing. Please sign it by 3 pm today so we can submit it before the deadline.", "Please sign it by 3 pm today"],
+    ["URGENT: application copy", "Your signed application has already been submitted on time. This copy is for your records; you do not need to take any action.", "you do not need to take any action"],
+    ["URGENT: application check", "We need to check whether your application has the correct signature. Please contact the office to clarify what is needed next.", "clarify what is needed next"]
+  ],
+  "final_targeted_0088": [
+    ["אישור סידור העבודה", "צריך את האישור שלך לסידור העבודה עד 6 בינואר בשעה 10:00 כדי שאוכל להעביר אותו לצוות.", "עד 6 בינואר בשעה 10:00"],
+    ["אישור סידור העבודה", "צריך את האישור שלך לסידור העבודה עד 12 בינואר בשעה 10:00 כדי שאוכל להעביר אותו לצוות.", "עד 12 בינואר בשעה 10:00"],
+    ["אישור סידור העבודה", "צריך את האישור שלך לסידור העבודה לפני שאעביר אותו לצוות. נצטרך לתאם בינינו מתי אפשר לסיים את הבדיקה.", "נצטרך לתאם בינינו מתי אפשר לסיים את הבדיקה"]
+  ],
+  "final_targeted_0099": [
+    ["Team session", "Attendance at tomorrow's safety session is required. Please confirm by 5 pm today so your place can be reserved.", "Attendance at tomorrow's safety session is required"],
+    ["Team session", "Tomorrow's team discussion is optional. Reply by 5 pm today only if you want to join; there is no requirement to attend.", "there is no requirement to attend"],
+    ["Team session", "We are arranging a team session and need to check who should attend. Please contact the organiser to find out whether you are required.", "find out whether you are required"]
+  ]
+}

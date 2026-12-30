@@ -1,0 +1,22 @@
+{
+  "reviewed_rows": 38,
+  "labels": {
+    "non_urgent": 36,
+    "urgent": 1,
+    "unclear": 1
+  },
+  "languages": {
+    "en": 12,
+    "he": 26
+  },
+  "privacy_confirmed": 38,
+  "excluded": 0,
+  "assigned_to_test": 0,
+  "training_eligible": 0,
+  "status": "human_reviewed_pending_scope_privacy_and_group_audit",
+  "limitations": [
+    "Only one urgent and one unclear example; inadequate class coverage for final evaluation.",
+    "Review CSV read from Library text; original byte transfer unavailable. Import source hashes, IDs and receipt times verified.",
+    "No claim of test independence before grouping and split freeze."
+  ]
+}

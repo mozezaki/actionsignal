@@ -1,0 +1,27 @@
+{
+  "method": "interactive_assistant_authored",
+  "generator_revision": "not_exposed",
+  "seed": null,
+  "purpose": "60_candidate_human_review_pilot",
+  "private_or_heldout_input_used": false,
+  "human_approved": 0,
+  "training_eligible": 0,
+  "languages": {
+    "he": 30,
+    "en": 30
+  },
+  "arms": {
+    "general": 30,
+    "targeted": 30
+  },
+  "labels_per_arm": {
+    "urgent": 10,
+    "non_urgent": 10,
+    "unclear": 10
+  },
+  "spec_sha256": "a7721960016d44acb954d26b59e35b956d6846b23a2af835fcaed126f3dab93f",
+  "authored_messages_sha256": "4a3e0728e192ae1a14feb9b7bdf7be16bdbf1de090b6f1d131bbf983eba3528e",
+  "candidate_sha256": "5aebddeeeb8c761b805ac43a0cd9d821dc689d4d501ec4392087e8c669c45a23",
+  "reproducibility_limit": "Exact interactive generation cannot be replayed by a seed; preserve the complete authored artifact and train/evaluate reproducibly from its hash.",
+  "instructions": "Author fictional natural Hebrew/English notifications using the selected 20 specification groups, three labels per group. General groups contain independent scenarios; targeted groups vary action/deadline/optionality/context within the same situation. Preserve receipt-relative policy. Do not use real or held-out text. No PII, scams, codes, or clinical interpretation."
+}
