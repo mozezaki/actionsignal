@@ -1,0 +1,24 @@
+{
+  "stage": "assistant_overlap_review_not_human_gold",
+  "candidates_reviewed": 15,
+  "family_links_retained": 15,
+  "linked_to_historical_development": 9,
+  "linked_to_other_prior_collections": 6,
+  "urgency_labels_changed": 0,
+  "human_approvals": 0,
+  "assigned_to_final_test": 0,
+  "source_claims_original_message_identity_verified": 0,
+  "total_assistant_semantically_viewed_candidates": 20,
+  "remaining_not_semantically_viewed_by_this_assistant": 79,
+  "additional_cancellation_policy_holds": 1,
+  "total_known_cancellation_policy_holds": 2,
+  "context_omission_flags": 1,
+  "private_review_sha256": "1c53cd396b389345e726185a85a91cf029c38c4f71fb346defc15c364494f176",
+  "limitations": [
+    "AI comparison confirms substantial shared content, not original mailbox identity or human labels.",
+    "Nine development-linked candidates must not be counted as independent final-test examples.",
+    "Other links require family grouping with prior collections before any evaluation partition.",
+    "Remaining79 were not semantically read by this assistant, but all99 were already screened by Dot AI.",
+    "Omitted quoted context was flagged, not silently restored from another representation."
+  ]
+}

@@ -1,5 +1,7 @@
 # Dot email collection: first audit
 
+Follow-up: assistant review retained all15 flagged family links after comparing core content with prior representations. Nine are linked to historical development and must stay out of an independent final test; six link to other earlier collections. Total assistant exposure is now20 of99 candidates. Two cancellation-policy holds and one omission of quoted deadline context are recorded. No urgency labels or human approvals were changed. See `results/dot_overlap_review.json`. The findings below describe the initial structural screen; its automated flags alone were not the semantic review.
+
 30 December2026. The attached CSV contains99 AI-screened email candidates:55 Hebrew and44 English. Suggested labels are10 urgent,50 non-urgent and39 unclear. None are newly human-approved, imported into model training, or assigned to final evaluation.
 
 The file-transfer helper failed. A complete native Library text read (lines1-100, including the header) made a content-level audit possible. The local private snapshot is the parsed text representation, not claimed byte-identical to the original108,896-byte attachment. Its hash must not be cited as the original file hash. Both source identity and this limitation are retained privately.
