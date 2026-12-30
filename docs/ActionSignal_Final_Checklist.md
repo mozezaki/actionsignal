@@ -118,7 +118,7 @@ Fallback by2January: if GLiClass training integration fails, fine-tune a Qwen3 s
 - [ ] Daniel reviews all60 pilot rows. Do not scale until the first-pass semantic acceptance gate is checked. Exact interactive generation has no exposed seed/model revision; preserve artifacts and disclose this limitation.
 - [x] GLiClass snapshot downloaded and actual optimizer smoke test passed in the isolated environment.
 - [x] Qwen3-4B and Qwen3.5-4B downloaded and local generation executed; this does not establish classifier accuracy.
-- [ ] Full training on approved final data and zero/few-shot classification comparisons remain pending.
+- [ ] Full training on approved final data and final locked zero/few-shot comparisons remain pending; historical development comparisons are recorded below.
 - [ ] Freeze policy including expired/contradictory deadline edge cases after review. Existing labels/results remain unchanged.
 
 Next action for Daniel:review ActionSignal_Synthetic_Pilot_Review.html and return its CSV. The38 real decisions are imported (36 non-urgent,1 urgent,1 unclear); next collection must improve urgent/unclear coverage before any final test freeze.
@@ -145,4 +145,12 @@ Next action for Daniel:review ActionSignal_Synthetic_Pilot_Review.html and retur
 - [x] Completed two full-weight GLiClass runs on the historical reviewed15 examples per arm, fixed five epochs and seed42. Both checkpoints saved and reload verified.
 - [x] Evaluated only the36 previously seen development messages. Macro-F1: pretrained0.4602, general fine-tuned0.4593, targeted fine-tuned0.3978. No targeted improvement demonstrated.
 - [x] Published aggregate metrics/configuration and six loader guard tests. Private predictions and checkpoints remain local. See docs/gliclass_development_pilot.md.
-- [ ] The larger approved dataset, three-seed final training, modern Qwen zero/few-shot comparisons and independent locked evaluation are still pending. This exploratory pilot does not complete those requirements.
+- [ ] The larger approved dataset, three-seed final training and independent locked evaluation remain pending. Modern Qwen development comparisons were subsequently completed below. This exploratory pilot does not complete final evaluation requirements.
+
+### Three-family development comparison,30Dec2026
+
+- [x] Ran pinned Qwen3-4B zero-shot and fixed three-shot classification on the same36 historical development messages. Macro-F1:0.3298 zero-shot,0.6103 three-shot;36/36 valid outputs per variant.
+- [x] Reran both TF-IDF arms on identical source hashes and input fields. Published an aggregate comparison with GLiClass, per-class errors and27 Hebrew/9 English slices.
+- [x] Qwen few-shot examples are three fixed historical approved synthetic training messages, all Hebrew; no held-out or new real message was used as an example.
+- [ ] These runs establish three model families and actual fine-tuning at pilot scale only. The2,400-message target, broader real data, controlled final ablations, seed uncertainty and locked final evaluation remain unfinished.
+- [ ] Urgent recall is still only3/6 for Qwen three-shot despite its higher overall macro-F1. Do not present this as a reliable notification product.

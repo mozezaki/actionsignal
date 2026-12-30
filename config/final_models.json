@@ -9,7 +9,7 @@
     "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
     "gated": false,
     "license": "apache-2.0",
-    "status": "local_generation_runs_but_pilot_quality_insufficient"
+    "status": "historical_zero_and_three_shot_evaluated_generation_pilot_failed_final_test_pending"
   },
   "Qwen/Qwen3.5-4B": {
     "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
