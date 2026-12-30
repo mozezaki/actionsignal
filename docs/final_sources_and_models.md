@@ -1,3 +1,19 @@
+# Current source and model status - 30 December 2026
+
+This status supersedes the historical planning snapshot below. Full evidence is in the linked reports; downloaded rows, provisional labels and human gold are separate counts.
+
+- Real public pool:488 NUS SMS and500 Enron candidates screened.180 messages have assistant semantic reviews, yielding157 provisional AI labels. These are development-exposed, not human gold.60 additional candidates remain reserved for Daniel's label-blind review.
+- New annotation lead:the Sappelli Enron CSV contains1145 rows across1120 IDs.112 non-repeated IDs have concordant immediate-reply annotations, but source-body matching and codebook verification remain pending. Zero accepted new message bodies or urgency labels from this source. See [the follow-up source audit](real_source_followup.md).
+- Accepted new synthetic training data:312 messages,156/arm, explicitly AI self-reviewed. Historical210 and public raw synthetic imports remain separate. See [the inventory](../results/new_synthetic_inventory.json).
+- GLiClass:actual full-weight pilot training completed for both30-example arms at three seeds. TF-IDF used matching data. Qwen3-4B ran zero-shot, three-shot and extraction-plus-policy experiments. None has completed final locked real evaluation.
+- [Temporal diagnostic](temporal_diagnostic_v1.md):six GLiClass pilot checkpoints failed the receipt-dependent boundary transitions; unchanged Qwen extraction-plus-policy classified23/24 fictional cases correctly. This is diagnostic development evidence only.
+- Both Qwen3-4B and Qwen3.5-4B ran locally. Early native-Hebrew generation attempts failed quality screening; a later12-row brief-guided trial required assistant repairs/adaptation. Do not treat model availability as bulk-generation quality approval.
+- Recent related work includes PersoNo's personalized mixed-reality urgency task. Do not claim that notification urgency classification or applying LLMs to it is new.
+
+Final human review, source/family validation, policy clarification, full matched training expansion and locked-test comparisons remain outstanding.
+
+## Historical planning snapshot (superseded where status differs)
+
 # Final source and model decisions — checked30December2026
 
 ## Data
