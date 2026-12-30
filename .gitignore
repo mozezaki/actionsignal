@@ -7,3 +7,7 @@ data/private/
 runs/
 local_results/
 *.csv
+
+data/external/
+data/generated/
+reports/final/

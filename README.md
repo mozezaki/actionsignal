@@ -1,4 +1,8 @@
-# Notification Urgency: Synthetic Data Study
+# ActionSignal — Notification Urgency Classification
+
+**Final completion deadline: 9 January 2027.** See the [working checklist](docs/ActionSignal_Final_Checklist.md), [source/model decisions](docs/final_sources_and_models.md), and [pipeline start commands](docs/final_pipeline_start.md).
+
+**30 December progress:** downloaded 10,800 public synthetic notifications and quarantined 8,450 unique English-script candidates (zero approved urgency labels). Prepared 2,400 balanced generation specifications, not generated messages. Selected pinned GLiClass Multilang Mini and Qwen3-4B-Instruct-2507 checkpoints; training is pending. Private real-message review is underway. Historical midterm evidence follows.
 
 Can targeted synthetic training improve urgency classification on real Hebrew and English notifications?
 

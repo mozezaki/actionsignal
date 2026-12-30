@@ -1,3 +1,5 @@
+> Historical midterm design. Its provisional December completion dates are superseded by [the final checklist](ActionSignal_Final_Checklist.md), targeting 9 January 2027. Frozen results below remain unchanged.
+
 # Experimental design and progress
 
 Question: can targeted synthetic examples improve three-class urgency recognition on real Hebrew/English notifications? The label depends on required action and time at receipt, not the subject category.

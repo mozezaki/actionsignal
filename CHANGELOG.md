@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-30 — ActionSignal final phase
+
+- Confirm ActionSignal repository rename and update project links.
+- Add requirement-linked checklist through 9 January 2027, modern-model selections and bounded novelty claim.
+- Add pinned public-source intake, balanced generation planning, local pilot generator and experimental time-policy layer.
+- Add private-review page builder; no private email content is committed.
+- Keep all new candidates unapproved. No new model performance is claimed.
+
+
 ## 2026-12-20 — Current midterm consolidation
 
 - Replace the nine-category finance prototype with the current three-class action-urgency scope.

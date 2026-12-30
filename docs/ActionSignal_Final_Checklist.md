@@ -1,0 +1,117 @@
+# ActionSignal — final completion checklist
+
+**Finish by: 9 January 2027, 18:00 Israel time.** Working freeze: 8 January. Owner: Daniel, with assistant implementation/research support. Updated30 December2026. The professor has not reviewed this notification project; feedback about old models and small data came from the separate package project.
+
+Sources: [final presentation guide](https://www.apartsin.com/teaching/guides/final-presentation.html), [repository submission guide](https://www.apartsin.com/teaching/guides/github-submission.html). This is a working plan, not a claim that the final is complete.
+
+## Recommended final scope
+
+**Question:** Do matched synthetic action/deadline contrasts improve Hebrew/English notification urgency classification on new real messages, compared with equally sized ordinary synthetic training?
+
+Input: subject, notification text, receipt timestamp where genuinely available. Output: urgent / non_urgent / unclear. Target users: people triaging incoming service and administrative notices. Keep payments, appointments, deliveries/services, administration and personal/work notices. Exclude known scams, verification codes and clinical interpretation.
+
+Proposed contribution: a bilingual contrastive dataset and evaluation protocol that separates action requirement, time remaining and missing context. Add an interpretable extraction-plus-policy variant to test whether explicit time arithmetic helps. This applies established counterfactual methods; neither using a recent model nor producing thousands of messages is itself novelty. Do not claim a first-of-its-kind method without evidence.
+
+Concrete example: “Submit the form by4January12:00.” Received1January12:00 means72h remaining; received3January12:00 means24h. Under our policy, the required-action label changes. “Optional registration closes tonight” remains non-urgent. Compare these cases without letting template siblings cross partitions.
+
+## Requirement-to-evidence checklist
+
+The requirement column condenses the professor's guides. Evidence and targets are our implementation choices.
+
+| Done | Requirement | ActionSignal acceptance evidence | Due |
+|---|---|---|---|
+| [x] | Clear final task | Scope/question above; confirm policy before new labels | Dec30 |
+| [ ] | Evidence-backed contributions | Separate completed dataset/model/protocol/results from proposals | Jan8 |
+| [ ] | Reproducible methodology | Source revisions, hashes, prompts, review audit, splits, configurations | Jan3 |
+| [ ] | Three models; trained/fine-tuned model; zero/few-shot variants | TF-IDF, fine-tuned GLiClass, Qwen zero/few-shot; actual checkpoints and outputs | Jan5 |
+| [ ] | Comparable evaluation conditions | Identical locked rows, fields, labels and metric implementation | Jan6 |
+| [ ] | Baselines, alternatives and relevant ablations | Equal-size general/targeted; direct/extracted policy; timing ablation | Jan6 |
+| [ ] | Variation, readable charts and captions | Three training seeds; per-class counts; paired family bootstrap | Jan7 |
+| [ ] | Interpretation and representative errors | Deadline arithmetic, optionality, missing context, language slices | Jan7 |
+| [ ] | Data, generation and model examples | Actual approved examples; successful and failed predictions | Jan7 |
+| [ ] | Supported conclusions and specific future work | Report negative results; no significance claims without evidence | Jan8 |
+| [ ] | Multiple improvement cycles | Retain midterm evidence, pilot QA, corrected process and final comparison | Jan7 |
+| [ ] | Complete repository and reproducibility | Clean environment run, commands, sample data, checkpoints, visual abstract, licenses | Jan8 |
+| [ ] | Standalone final presentation | Final PPTX/PDF, Hebrew script; earlier slides retained; rehearsal | Jan9 |
+
+## Current inventory — do not confuse counts
+
+- **210 historical synthetic messages:**180 AI-reviewed training examples plus30 reviewed/adjudicated pilot examples. Preserve prior experiments separately.
+- **36 seen real development messages:**6urgent,19non-urgent,11unclear. These are not independent test data.
+- **9 reserved real candidates:**still need human labels and split checks. No model evaluation on them during this work.
+- **10,800 newly downloaded public synthetic rows:**NotifAI source snapshot. English-script filter and exact deduplication yielded8,450 candidates, **zero accepted urgency labels**. Source claims16,000; actual pinned file has10,800.
+- **40 recent emails retrieved;38 on the new private review page:**two from20December omitted conservatively. All38 remain unlabeled and unassigned. Automated redaction needs human checking. These are not automatically38 additional valid dataset rows.
+- **2,400 new generation specifications:**1,200 per arm, matched across class/language/domain. These are instructions, **not2,400 generated messages**.
+
+## Data target and quality gates
+
+1. **Core goal:2,400 accepted newly generated training messages**,1,200 general and1,200 targeted. Each arm:400/class,600Hebrew+600English,240/domain. General examples are independent; targeted examples form coherent contrasts. Match generator/version, format, length distribution, domain, language and class counts. Keep the old210 separate from this controlled comparison.
+2. **Public source pool:**screen NotifAI in stages. Start with300 stratified candidates, reannotate under our policy, preserve source provenance. Use any accepted common-source subset identically in both arms; it must not create an unequal-data advantage. Report with/without this shared subset as a secondary comparison only if time allows.
+3. **Real target:150 newly accepted messages**, not150 retrieved emails. Aim for50 validation and100 locked test, with at least25/class in the test if collection allows; never force labels. If rare classes are oversampled, call this a class-balanced diagnostic test and report the sampling procedure. Also retain a small unfiltered chronological sample to describe natural prevalence if feasible.
+4. The38-message page is intake only. Decide splits by source/provider/template family before model development uses new labels. Test messages, paraphrases and translations must never become training prompts or few-shot examples. The9 reserved candidates can join only after duplicate/family checks.
+5. **Generation pilot:**60 messages,30/arm, both languages and all five domains. Review all60 for naturalness, semantic label correctness, optionality, times and duplicates. Require at least90% first-pass semantic acceptance and no unresolved systematic error before scale-up. This90% is an operational QA gate, not a statistical guarantee.
+6. **Large batches:**automated checks on every row; human audit at least10% stratified by arm/language/class/domain, plus every flagged row. Record sample denominators and first-pass decisions. Unsampled rows remain machine-screened; never describe all2,400 as human-approved. If systematic errors appear, quarantine and fix the entire affected stratum.
+7. Get an independent second annotator for a feasible subset (target30real+60synthetic), before discussion. Report agreement and disagreements separately from adjudication. If unavailable, disclose single-annotator evaluation; do not present AI-human agreement as inter-human reliability.
+8. **Stretch:4,800 accepted training messages** only if the core data and all model pilots are working by3January. Extra volume is optional; the clean real test and completed experiments take priority. Track scenarios/families as well as row counts.
+
+## Model plan — three actual model families/baselines
+
+| Model | Role | Training / comparison | Why |
+|---|---|---|---|
+| Character TF-IDF + logistic regression | Cheap reference | Train both equal-size arms, three seeds | Shows whether expensive models add value; keep despite its age |
+| knowledgator/gliclass-multilang-mini | Main modern classifier | Fine-tune model weights on both arms; zero-shot reference | ~288M multilingual model; model card explicitly includes Hebrew; practical16GB-GPU starting point |
+| Qwen/Qwen3-4B-Instruct-2507 | Instruction-model comparator | Fixed zero-shot and fixed few-shot prompts; optional QLoRA after core runs | Modern4B non-thinking checkpoint; manageable candidate for local inference |
+
+Qwen extraction-plus-policy is an ablation of the Qwen system, not a fourth independent model. Two prompts for one checkpoint do not replace the three-model requirement. Use canonical model IDs plus immutable downloaded revisions, exact versions and actual measured hardware memory. GPU observed: RTX5070Ti,16GB. Fitting a training job still requires a smoke test.
+
+Fallback by2January: if GLiClass training integration fails, fine-tune a Qwen3 small checkpoint with LoRA and keep GLiClass zero-shot as the third distinct model. If quantization/Windows dependencies block LoRA, use a verified small multilingual encoder fine-tuning path. Record the change; do not quietly substitute an old baseline and call it new. No paid cloud run without a chosen budget.
+
+## Experiments and evaluation lock
+
+- E1:TF-IDF and fine-tuned GLiClass, general1,200 vs targeted1,200, same validation/test, seeds13/42/73. Use validation macro-F1 for selection. Balance class/language/domain and match compute/search budgets.
+- E2:Qwen zero-shot vs fixed few-shot (examples only from training/development). Freeze prompts before test. Invalid outputs count as failures and are reported; do not silently drop them.
+- E3:Qwen direct classification vs extracted required-action/deadline facts plus deterministic policy. Record extraction errors separately from policy/arithmetic errors. A correct rule engine is not proof of a correct classifier.
+- E4:targeted-trained model with/without receipt-time input on diagnostic cases whose label depends on that input. Report it as an ablation, with gold labels unchanged and its purpose explicit.
+- E5:optional500/1,000/1,200 per-arm learning curve only after core comparisons; use nested group-safe subsets. Avoid turning the final test into repeated tuning feedback.
+- Metrics:macro-F1 primary; per-class precision/recall/F1 and counts, confusion matrix, urgent false-negative and false-positive counts, Hebrew/English and domain slices, batch1 latency and peak memory. Runtime context must accompany cost/latency claims.
+- Diagnostic contrast benchmark:separate previously unused scenario families; measure fraction of groups with every variant correct, expected label-change accuracy, and robustness to urgency-word decoys. Keep natural-real and synthetic-diagnostic scores separate.
+- Uncertainty:report mean/spread across training seeds; paired bootstrap over independent source/template families on the locked test where sample size allows. Distinguish this from seed variability. Small class counts remain a limitation.
+- Lock chosen configurations, model revisions, prompts and test manifest before the final test run. A single scheduled evaluation batch may score all preregistered systems/seeds. No fixing prompts from test errors and calling the rerun independent.
+
+## Working schedule
+
+| Date | Assistant work | Daniel's task | Exit condition |
+|---|---|---|---|
+| Dec30 | Requirements mapping, source audit/intake, specifications, policy prototype, review page | Review first38 emails; provide exclusions/corrections | Written scope and actionable intake |
+| Dec31 | Generator60-row pilot; more real-message retrieval; review tooling | Review pilot and next real batch | Generation errors understood; policy clarified |
+| Jan1 | Group/dedup audit; manifests; dependency/model smoke tests | Finish first100 real reviews; second reviewer if available | Group-safe candidate splits and usable model setup |
+| Jan2 | Scale batches; audit failures; baseline runs | Review flagged rows and missing real classes |2,400 accepted target or documented shortfall; fine-tuning runs |
+| Jan3 | Complete training corpus, source ledger and EDA | Finalize real labels and unresolved cases | Freeze data and test split; stretch decision |
+| Jan4–5 | Three-model experiments; equal-size comparison; dev-only refinements | Check examples and explain method | Chosen systems/configs and saved checkpoints |
+| Jan6 | Locked final evaluation, timing/memory, uncertainty | Review failure categories after scoring | Final raw results; no test-driven retuning |
+| Jan7 | Figures, error analysis, conclusions, inference demo | Practice explaining results | Evidence complete |
+| Jan8 | Final English slides, Hebrew notes, clean-run reproduction, GitHub audit | Full timed rehearsal | Submission candidate frozen |
+| Jan9 | Fix presentation/reproduction issues only; verify links/files | Final rehearsal and submit by18:00 | Complete deliverables; backups available |
+
+## Package-project lessons applied
+
+- Select contemporary models for a reason; retain a simple baseline for comparison.
+- Pilot generation before a large run. Thousands of repetitive or mislabeled samples are not progress.
+- Make the original contribution testable: matched contrasts and time/context sensitivity, not “we usedAI.”
+- Train/fine-tune actual model parameters, show the checkpoint and measured results.
+- Show both failures and successes; no cherry-picked examples or invented improvement.
+- Reproduce the final pipeline in a clean environment. Freeze experiments early enough to explain them.
+
+## Progress completed today
+
+- [x] Read both official guides and current version4 midterm report.
+- [x] Verified repository is now [mozezaki/actionsignal](https://github.com/mozezaki/actionsignal).
+- [x] Downloaded and hashed NotifAI snapshot; imported candidates without automatic label mapping.
+- [x] Searched recent mail and built private38-message review page; labels still blank.
+- [x] Created balanced2,400-row generation specification (zero messages generated by this step).
+- [x] Implemented experimental action/time policy and eight boundary tests; four intake/planning tests passed.
+- [ ] Local generation:Ollama server was offline; launch attempt failed with Access denied. Waiting for normal app startup.
+- [ ] GLiClass/Qwen download and actual fine-tuning smoke tests. GlobalPython currently has noPyTorch.
+- [ ] Freeze policy including expired/contradictory deadline edge cases after review. Existing labels/results remain unchanged.
+
+Next action for Daniel:open ActionSignal_Real_Review.html, review the38 candidates, export theCSV, and return it. This helps us find out whether the real-test target is achievable before spending time generating thousands more messages.

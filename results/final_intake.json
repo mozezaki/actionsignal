@@ -1,0 +1,28 @@
+{
+  "source": "charlesfeng1/notifai-dataset",
+  "revision": "e641bb311e31c6582143866eed37c88adf1ed8f9",
+  "declared_license": "Apache-2.0",
+  "origin": "synthetic per source card",
+  "raw_sha256": "4e66f9070c5c9bf6bad30fc414feecf07ec6a5c9f7b72980edd00abf632546c9",
+  "raw_bytes": 2653562,
+  "parsed_rows": 10800,
+  "malformed_lines": [],
+  "english_heuristic_unique_candidates": 8450,
+  "duplicate_english_candidates_removed": 250,
+  "source_folder_counts": {
+    "Work": 3653,
+    "Alerts": 1167,
+    "Promotions": 1872,
+    "Personal": 1758
+  },
+  "approved_urgency_labels": 0,
+  "training_eligible": 0,
+  "status": "quarantine_pending_language_scope_label_and_family_review",
+  "limitations": [
+    "Source card says16000 and viewer10800; report downloaded counts separately.",
+    "English script filter is not language verification.",
+    "Source priority is not our urgency gold label.",
+    "No receipt time invented.",
+    "This corpus cannot substitute for real evaluation."
+  ]
+}

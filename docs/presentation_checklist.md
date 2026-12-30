@@ -60,5 +60,5 @@ Charge laptop, bring charger/adapter, download PPTX/PDF/notes, verify offline op
 | Owner, dates, outputs, risks and final submission | Slide12 |
 
 Guide: https://www.apartsin.com/teaching/guides/midterm-presentation.html
-Repository: https://github.com/mozezaki/finance-alert-synthetic-data
+Repository: https://github.com/mozezaki/actionsignal
 This is a progress presentation, not a claim of a completed final project or guaranteed grade.

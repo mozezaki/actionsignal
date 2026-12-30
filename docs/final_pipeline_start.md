@@ -1,0 +1,33 @@
+# Starting the final pipeline
+
+The final work is tracked in [ActionSignal_Final_Checklist.md](ActionSignal_Final_Checklist.md). Existing midterm scores are historical development evidence. No final model has been trained yet.
+
+These initial tools use Python's standard library and preserve candidate/approved distinctions.
+
+```powershell
+python src/import_notifai_final.py --out data/external/notifai_final_v1
+python src/plan_final_generation.py --out data/generated/final_v1/generation_specs.jsonl
+python -m unittest discover -s tests -v
+```
+
+The importer downloads a pinned source and records hashes. It does not map priority to urgency or invent receipt times. A repeated import requires a fresh destination. The planner creates 2,400 specifications, not message text.
+
+After starting local Ollama and selecting an installed model, run the 60-message generation pilot:
+
+```powershell
+python src/generate_final_pilot.py --specs data/generated/final_v1/generation_specs.jsonl --model YOUR_INSTALLED_LOCAL_MODEL --run runs/api/final_generation_pilot
+```
+
+Replace the model placeholder with an installed local tag. The runner saves its actual model digest, options, requests and responses, processes three rows per call, rejects malformed output, and resumes completed groups only when run settings match. It never sends private notifications and never marks machine-generated labels human-approved. It has been syntax-checked; actual generation remains blocked until the local server is available. Human semantic review must precede scaling beyond the pilot.
+
+`action_policy.py` is an experimental deterministic decision layer over extracted facts. Its unit tests cover time boundaries, optionality and missing information. It does not extract those facts from natural language yet; it is not a finished model or a measured improvement.
+
+For a private candidate JSONL, build a browser review page with:
+
+```powershell
+python src/build_final_review.py --data data/private/final_mail_candidates_20261230.jsonl --out reports/final/ActionSignal_Real_Review.html
+```
+
+This particular intake excludes messages before 21 December 2026 to avoid the earlier collection window. The page is offline, starts with blank labels, allows redaction/editing, and exports CSV. CSV formula-sensitive strings are prefixed with an apostrophe; the future import validator must account for that explicit serialization safeguard and compare IDs/source hashes. An export is a human decision record, not automatic acceptance into the final test.
+
+Do not publish private source data, generated review pages, or email identifiers. Public-source candidates also stay quarantined until language, scope, labels, semantic duplicates and attribution have been reviewed.
