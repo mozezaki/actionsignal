@@ -1,0 +1,32 @@
+{
+  "reviewed_rows": 40,
+  "reviewer_type": "ai",
+  "human_approved": 0,
+  "labels": {
+    "non_urgent": 14,
+    "unclear": 14,
+    "urgent": 2
+  },
+  "decisions": {
+    "provisional_label": 30,
+    "exclude": 9,
+    "hold": 1
+  },
+  "source_sha256": "59a94a20e881ed653cc7c6c35f251b750eecfde2922c1ee1062c57cb1d12e517",
+  "decisions_sha256": "d7c3d9e7378e87f1926be5bce37a3b089b74715abb7a3f2e591a00a441176c39",
+  "independent_human_gold": 0,
+  "training_eligible": 0,
+  "generation_input_allowed": 0,
+  "public_release_approved": 0,
+  "urgent_rows": 2,
+  "provisional_urgent_template_groups": 1,
+  "sampling": "20 of47 whole-text immediacy keyword candidates plus10 other hash-selected rows; then10 additional current-section keyword candidates with bodies <=3000 characters. Enriched, not representative.",
+  "limitations": [
+    "All labels are provisional assistant judgments, not human gold.",
+    "Both urgent examples share a performance-feedback reminder family.",
+    "Quoted requests, completed tasks, optional offers and legal footers confound urgency keywords.",
+    "All40 viewed messages are now development-exposed.",
+    "Residual identifiers remain; no text is approved for public release.",
+    "One relative-time case held pending policy clarification; cancellation policy remains separately pending."
+  ]
+}

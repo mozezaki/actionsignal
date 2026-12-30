@@ -35,6 +35,8 @@ Before final partitioning, check near-duplicate text, quoted threads, normalized
 
 Track the30 source-suitability pilot IDs in `prefix_fit30.jsonl` as development-exposed, along with their near-duplicate/thread families. Do not silently promote them into a newly independent final test. If the complete archive sample includes them, flag them for development use or replacement before evaluation locking.
 
+Later semantic reviews are recorded in `development_exposure.jsonl` using IDs and raw/body hashes. Pass the ledger with `--exposure-manifest` when screening a cached-prefix directory; otherwise the runner looks for it in its source directory. The current ledger covers70 reviewed messages. An old snapshot's exposure flags describe the time it was created and must not override later review records. Exact exposure checks do not replace thread/family grouping.
+
 Pending policy decision: whether a same-day cancellation requiring a change of plans qualifies as urgent without an explicit request. This is a task-definition choice raised with Daniel, not an invitation to silently change prior labels. Leave affected new candidates unlabeled until resolved.
 
 Create a local review copy with `python src/prepare_public_real_privacy.py --data <candidate-jsonl> --out <fresh-local-directory>`. This replaces a conservative set of contact, booking, ticket and access-code patterns. It preserves original files and records transformation hashes. It never approves publication or training. Review residual names, addresses, codes, source metadata and semantic preservation before releasing an example; do not publish the entire review copy based on regex results.

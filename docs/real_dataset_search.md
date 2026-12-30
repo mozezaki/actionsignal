@@ -84,6 +84,16 @@ The first cached-prefix pass reached more than300,000 files but stopped on the f
 
 The current message-level public review pool is988 candidates:488 NUS SMS plus500 Enron emails. The3,655 Enron intent sentences are tracked separately and must not be added as3,655 full notifications. No accepted-real-label count has increased from these imports. Next steps are scope review, source/thread grouping and privacy verification, followed by clearly attributed annotations under the frozen policy.
 
+## First semantic review of the500-email sample
+
+The assistant read40 complete redacted messages and recorded explicit decisions:30 provisional labels (2 urgent,14 non-urgent,14 unclear),9 scope exclusions and1 hold for relative timing without verified receipt time. These are AI judgments, not human gold or public-release approvals. Aggregate evidence and source/decision hashes are in `results/enron_semantic_review_round1.json`; per-message notes and text stay local.
+
+Sampling deliberately enriched immediacy language:20 hash-ranked examples from47 whole-text keyword hits plus10 other examples; then10 additional examples with such terms before common quote markers and bodies no longer than3,000 characters. This adaptive sample cannot estimate natural class prevalence. Both urgent examples share a performance-feedback reminder family, so two rows provide only one provisional urgent family. A third related reminder permits starting immediately but gives an absolute completion date; permission is not an immediate deadline.
+
+False keyword cues occur in quoted completed requests, sender promises, conditional instructions, optional promotions and misdelivery footers. Exclusions include unreadable attachment-only content, authentication recovery material, promotional/news content and a visibly incomplete message. The redacted copy still contains residual identifiers, reinforcing the requirement for manual privacy checking.
+
+All40 are now development-exposed; this supersedes their initial unreviewed exposure flags in the immutable screening snapshot. The local `development_exposure.jsonl` ledger now records70 IDs plus raw/body hashes, combining this batch with the earlier30-message suitability pilot. `audit_enron_real.py` accepts this ledger by default in its source directory or through `--exposure-manifest`; explicitly missing ledgers fail. Thread and near-duplicate exposure still require grouping. No final test has been locked or evaluated.
+
 1. Sample full Enron messages for domain relevance before a large annotation investment; retain source dates without fabricating receipt-time semantics.
 2. Review candidate scope, redact remaining identifiers and group threads/templates/contributors before assigning splits. Do not force rare urgent labels.
 3. Keep AI annotations explicitly provisional. Final human-reviewed evaluation remains an outstanding requirement.

@@ -45,6 +45,8 @@ class EnronIntakeTests(unittest.TestCase):
             member='maildir/fixture/inbox/1.'
             exposed=parse_message(raw,member)
             (root/'prefix_fit30.jsonl').write_text(json.dumps(exposed)+'\n',encoding='utf-8')
+            later=parse_message(raw.replace(b'request form',b'cost report'),'maildir/third/inbox/3.')
+            (root/'development_exposure.jsonl').write_text(json.dumps({'id':'different-source-id','body_sha256':normalized_key(later['text'])})+'\n',encoding='utf-8')
             with tarfile.open(archive,'w:gz') as tar:
                 for name,data in [(member,raw),('maildir/second/inbox/2.',raw),('maildir/third/inbox/3.',raw.replace(b'request form',b'cost report'))]:
                     info=tarfile.TarInfo(name);info.size=len(data);tar.addfile(info,io.BytesIO(data))
@@ -54,7 +56,8 @@ class EnronIntakeTests(unittest.TestCase):
             summary=json.loads((root/'out/summary.json').read_text())
             self.assertEqual(summary['sampled_rows'],2)
             self.assertEqual(summary['counters']['exact_body_duplicates_removed'],1)
-            self.assertEqual(summary['sampled_development_exposed'],1)
+            self.assertEqual(summary['sampled_development_exposed'],2)
+            self.assertIsNotNone(summary['additional_exposure_manifest_sha256'])
             rows=[json.loads(line) for line in (root/'out/screening_candidates.jsonl').read_text().splitlines()]
             self.assertTrue(all(row['label'] is None and not row['training_eligible'] and row['received_at'] is None for row in rows))
             self.assertNotEqual(subprocess.run(command,capture_output=True).returncode,0)
