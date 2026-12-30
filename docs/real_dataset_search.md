@@ -51,6 +51,14 @@ Aggregate evidence is in `results/enron_prefix_fit_summary.json`. Source rows an
 
 One policy edge case was raised with Daniel: same-day cancellation notices can require an immediate change of plans without an explicit reply/action request. The current action-only rule can call these non-urgent. His preference is pending; no policy or historical label has been changed. Final labeling and policy freeze must resolve this explicitly, with any resulting policy revision versioned separately from historical results.
 
+## Additional source checks
+
+- Zenodo API record7368962 resolves to the urgency-paper record whose only listed file is `MoMM_2022___short___preprint.pdf` (133,477 bytes, file endpoint record7368963). This verifies that this specific deposit does not provide the notification corpus; it does not prove that the corpus is unavailable elsewhere. No author contact or paid service was initiated.
+- [Notification Priority Classification Using Semantic Analysis](https://github.com/sofiasanjose/Notification-Priority-Classification-Using-Semantic-Analysis) is a closer topical match. Its README claims742 original/737 processed real notices and10 apps. The inspected source CSV instead has755 rows,340 distinct exact stripped text strings,415 repeated-text rows and69 app names; one text repeats10 times. CSV SHA-256: `c9c57100bd53ea5534960df35942ed226eab3d307ed1fac2feb8cb99cb50ceab`. The repository tree inspected was `0ddd27b7a36d714f915cf972b6dfe72f6cb313d9`. The root tree did not show a license file, and the collection method and origin of timestamps remain unverified. The accompanying course-report PDF was fetched but not parsed because the local PDF reader dependency was absent. **Hold: do not count as verified real data or import source urgency labels.** Repetition and documentation mismatch are quality flags, not proof of synthetic authorship.
+- Full Enron transfer was restarted as validated HTTP ranges using `src/download_enron_archive.py`, reusing68,157,440 bytes of the original prefix. Four workers fetch4MiB chunks with Content-Range, length and ETag checks. The complete archive still requires successful assembly, hashing and full screening. Partial bytes are not a completed download.
+
+An end-to-end fixture archive now verifies duplicate removal, development-exposure propagation, empty approval fields and overwrite refusal.98 tests pass. This verifies the implementation on fixtures, not real-source semantic quality.
+
 1. Sample full Enron messages for domain relevance before a large annotation investment; retain source dates without fabricating receipt-time semantics.
 2. Review candidate scope, redact remaining identifiers and group threads/templates/contributors before assigning splits. Do not force rare urgent labels.
 3. Keep AI annotations explicitly provisional. Final human-reviewed evaluation remains an outstanding requirement.

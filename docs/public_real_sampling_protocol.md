@@ -8,6 +8,8 @@ Use the official CMU 2015-05-07 archive, retain its URL and SHA-256, and verify 
 
 `python src/audit_enron_real.py` performs these steps:
 
+The archive can be fetched with `python src/download_enron_archive.py`. This downloader preserves an existing interrupted prefix, validates ranged responses and caches completed chunks. Do not run two downloaders against the same destination. Inspect any prior assembly or completed archive before retrying. The final whole-archive hash is checked by the screening command.
+
 1. Scan the complete archive, rejecting files over64KB and non-plain-text or multipart messages. Restrict decoded body length to40–4,000 characters without silently truncating text.
 2. Deduplicate normalized full bodies globally. Archive order determines which duplicate occurrence supplies mailbox metadata; this is a documented bias, not proof of authorship or independence.
 3. Use action/time keyword matches only to create retrieval strata. Keep up to5 hash-ranked examples per mailbox per stratum; selection uses a fixed42 salt.
