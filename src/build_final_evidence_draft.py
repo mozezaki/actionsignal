@@ -28,7 +28,8 @@ def main():
     if out.exists():raise FileExistsError('Keep earlier presentation snapshots')
     out.mkdir(parents=True)
     files=['gliclass_reviewed_pilot_multiseed','reviewed_pilot_model_comparison','receipt_masking_development_ablation',
-           'extraction_development_ablation','real_evaluation_readiness','public_real_review_progress','briefed_generation_pilot_review']
+           'extraction_development_ablation','real_evaluation_readiness','public_real_review_progress','briefed_generation_pilot_review',
+           'new_synthetic_inventory','matched156_model_comparison','fixed30_update_comparison','temporal_v1_156','temporal_extraction_v1']
     reports={n:json.loads((ROOT/f'results/{n}.json').read_text()) for n in files}
     g=reports[files[0]];t=reports[files[1]];receipt=reports[files[2]];q=reports[files[3]]
     assert g['development_rows']==36 and not g['final_test'] and not q['final_test']
@@ -159,6 +160,43 @@ def main():
          'Complete by 9 January 2027. This draft must be updated after the remaining experiments.'],
         'לסיום, הקוד והתוצאות המסכמות נמצאים בגיטהאב. הודעות פרטיות ותחזיות ברמת הודעה לא מפורסמות. לפני ההגשה נדרש להשלים תוויות אמיתיות, להקפיא את הכללים והקבוצות, להרחיב את האימון ולבצע את ההערכה הסופית. אם שואלים האם הכול מוכן, התשובה כרגע היא לא: הפיילוטים מוכנים, אבל הניסוי המאשר עדיין חסר.',35,
         caption='Guide: apartsin.com/teaching/guides/final-presentation.html · Related work: empushy.github.io/momm22/')
+    # Refresh current evidence while retaining the original 16-slide / 15-minute structure.
+    inventory=reports['new_synthetic_inventory'];expanded=reports['matched156_model_comparison'];fixed=reports['fixed30_update_comparison']
+    assert inventory['new_accepted_training_rows']==312 and len(fixed['runs'])==6
+    slides[3]['table'][1]=['New synthetic','312','AI self-reviewed;156/arm; no human gold']
+    slides[3]['notes']='יש לנו כעת 312 הודעות סינתטיות חדשות, 156 בכל זרוע. כולן נבדקו בידי עוזר AI ולא בידי מעריך אנושי עצמאי. סט הפיתוח מכיל רק 36 הודעות אמיתיות שכבר שימשו לניסויים. ההחלטות האנושיות הנוספות והמועמדים לבדיקה אינם מבחן סופי נעול.'
+    slides[7].update(title='Matched expansion: fixed settings',kicker='156 SYNTHETIC MESSAGES PER ARM',
+        body=['Each arm:52/class;78 Hebrew +78 English; matched domain counts.',
+              'Full-weight GLiClass:5 epochs, learning rate1e-5;160 updates/run.',
+              'Seeds42 /123 /2026; all six saved checkpoints verified.',
+              'Same36 seen real messages; more updates and content both changed.'],
+        notes='הרחבנו ל-156 דוגמאות בכל זרוע ושמרנו על איזון שפות ותוויות. שמרנו גם על הגדרות האימון, אבל חמישה אפוקים על יותר דאטה יוצרים יותר עדכוני משקולות: 160 במקום 30. לכן אי אפשר לייחס את ההבדל רק לכמות הדאטה. כל ששת הצ׳קפוינטים נטענו מחדש ונבדקו.')
+    slides[8].update(title='More synthetic data did not help',kicker='MEAN MACRO-F1: THREE SEEDS',plot=None,
+        table=[['Condition','General','Targeted'],
+               ['GLiClass:30 rows /30 updates',f"{g['summaries']['general']['mean_macro_f1']:.3f}",f"{g['summaries']['targeted']['mean_macro_f1']:.3f}"],
+               ['GLiClass:156 rows /160 updates',f"{expanded['summaries']['gliclass']['general']['mean_macro_f1']:.3f}",f"{expanded['summaries']['gliclass']['targeted']['mean_macro_f1']:.3f}"],
+               ['Expanded pool /30-update cap',f"{fixed['summaries']['general']['mean_macro_f1']:.3f}",f"{fixed['summaries']['targeted']['mean_macro_f1']:.3f}"],
+               ['TF-IDF:156 rows',f"{expanded['summaries']['tfidf']['general']['mean_macro_f1']:.3f}",f"{expanded['summaries']['tfidf']['targeted']['mean_macro_f1']:.3f}"]],
+        notes='זו התוצאה השלילית המרכזית: הגדלת הדאטה לא שיפרה את הממוצע. גם הגבלת האימון לשלושים עדכונים לא החזירה את תוצאת הפיילוט. בהגבלה הזאת המודל רואה 150 מתוך 156 דוגמאות פעם אחת, לעומת חזרה על שלושים דוגמאות בפיילוט. לא בחרנו את הסיד הטוב ביותר. זה לא מוכיח שדאטה סינתטי תמיד מזיק, אלא שההרחבה המסוימת הזאת לא סיפקה שיפור.',
+        caption='Same36 seen real rows. Cap sees150/156 rows once. Expanded GLiClass seed SD:0.083 general /0.040 targeted.')
+    slides[8]['widths']=[7.4,2.3,2.3]
+    slides[10].update(title='Sensitivity is not correct time reasoning',kicker='SYNTHETIC TEMPORAL DIAGNOSTIC',plot=None,
+        table=[['Check','Expanded GLiClass','Qwen extraction + policy'],
+               ['49h to48h label transition','0/4 in every seed','4/4'],
+               ['Missing receipt handled','0/4 in every seed','4/4'],
+               ['Optional urgency decoys','2-4/4 across runs','3/4'],
+               ['All six variants correct','0/4 families','3/4 families']],
+        notes='בדקנו ארבעה מצבים סינתטיים עם 24 וריאציות. מעבר מ-49 שעות ל-48 שעות אמור לשנות את התווית. אף צ׳קפוינט של המודל המאומן לא הצליח במעבר הזה או בטיפול בזמן קבלה חסר. חילוץ עובדות עם כלל החלטה הצליח יותר, אבל עדיין טעה בהודעה על פעולה אופציונלית. זה מבחן סינתטי קטן שתוכנן אחרי שראינו חולשות, ולא דיוק על הודעות אמיתיות חדשות.',
+        caption='24 assistant-authored rows /4 families; post-development diagnostic, not human gold or a final real test.')
+    slides[10]['widths']=[5.1,3.1,3.8]
+    slides[12]['body'][0]='Expanded targeted GLiClass: mean macro-F1 0.468; seed SD 0.040.'
+    slides[13]['table']=[['Completed evidence','Still required before final claims'],
+        ['312 AI-reviewed new synthetic rows','Target2,400;2,088 remaining'],
+        ['Three model families; expanded fine-tuning','Real validation and locked test'],
+        ['Fixed-update + temporal diagnostics','Resolve observed failures; independent evidence'],
+        ['Review workflow;60 fresh candidates','Human labels, privacy and group audit']]
+    slides[14]['body'][1]='Observed: expansion and fixed-update controls did not recover pilot performance.'
+    slides[14]['notes']='התרומה כרגע היא פרוטוקול דו-לשוני וניסויים שמפרידים פעולה, זמן וחוסר מידע. ההרחבה לא שיפרה ביצועים, וגם הגבלת מספר העדכונים לא פתרה את הבעיה. חילוץ עם כלל החלטה נראה מבטיח בבדיקת הזמנים הסינתטית, אבל אין עדיין הוכחת יתרון על מבחן אמיתי עצמאי. התוצאות השליליות הן חלק מהסיפור המדעי ולא משהו שמסתירים.'
     prs=Presentation();prs.slide_width=Inches(W);prs.slide_height=Inches(H)
     def rgb(c):return RGBColor.from_string(c.lstrip('#'))
     with PdfPages(out/'ActionSignal_Final_Evidence_Draft.pdf') as pdf:
@@ -179,6 +217,7 @@ def main():
                 slide.shapes.add_picture(str(out/s['plot']),Inches(.65),Inches(1.65),width=Inches(12.05),height=Inches(4.6))
             elif s['table']:
                 rows=s['table'];cols=len(rows[0]);widths=([5.7,6.3] if cols==2 and s['kicker']=='SUBMISSION GATES' else [8.9,3.1] if cols==2 else [3.1,2.0,6.9] if cols==3 else [4.6,2,3.3,2.1])
+                widths=s.get('widths',widths)
                 rowh=min(.82,4.5/len(rows));y=1.7
                 for ri,row in enumerate(rows):
                     x=.65
@@ -199,6 +238,7 @@ def main():
     notes=['<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>ActionSignal — הערות דובר</title><style>body{font:19px Arial;max-width:900px;margin:40px auto;padding:20px;line-height:1.7}section{border-bottom:1px solid #ccc;padding:15px 0}h2{color:#175f55}small{color:#666}</style><h1>ActionSignal — הערות דובר לטיוטת הראיות</h1><p>טיוטה, לא גרסת הגשה סופית. אין תוצאות על מבחן עצמאי. הקצבת הזמן כוללת הסבר של הגרפים והטבלאות; ההערות הן עוגני דיבור ולא טקסט שצריך להקריא מילה במילה.</p>']
     for i,s in enumerate(slides,1):notes.append(f'<section><h2>{i}. <span dir="ltr">{html.escape(s["title"])}</span></h2><small>זמן יעד: {s["seconds"]} שניות</small><p>{html.escape(s["notes"])}</p></section>')
     notes.append('<h2>תשובות קצרות לשאלות צפויות</h2><p><b>מה החידוש?</b> בדיקה מבוקרת של פעולה, מועד והקשר חסר, בדאטה דו-לשוני. לא טענת ראשוניות.</p><p><b>למה רק36 דוגמאות בהערכה?</b> זהו סט פיתוח קיים. עדיין צריך להשלים הערכה עצמאית עם יותר דוגמאות נדירות.</p><p><b>למה AI בודק את הדאטה שלו?</b> זו מגבלה מפורשת. בדיקת מבנה וביקורת של העוזר אינן תחליף לאימות אנושי עצמאי.</p><p><b>האם היעד2400 הושג?</b> לא. יש72 הודעות חדשות שאושרו לביקורת AI; כל יתר התכנון אינו דאטה שהופק.</p><p><b>האם timestamps עוזרים?</b> בממוצע בפיילוט כן, אבל האפקט לא אחיד ואינו מוכיח חישוב תאריכים תקין.</p></html>')
+    notes=[n.replace('יש72 הודעות','יש312 הודעות') for n in notes]
     (out/'ActionSignal_Hebrew_Speaking_Notes_Draft.html').write_text('\n'.join(notes),encoding='utf-8')
     manifest=dict(status='evidence_draft_not_final_submission',slides=len(slides),target_seconds=sum(s['seconds'] for s in slides),
                   runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
