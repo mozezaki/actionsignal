@@ -1,0 +1,42 @@
+# Final evaluation protocol — pending data lock
+
+Written30 December2026 after development experiments, before any approved final-test evaluation. This is a prospective final-evaluation plan, not a claim that the existing development analyses were preregistered. No final dataset or model lock is complete yet.
+
+## Data gates
+
+Target1,200 accepted new synthetic rows per arm, with matched class/language/domain distributions and documented method strata. Count unique accepted rows, not specifications or copied bundles. If the target is missed, record the actual shortfall and freeze the largest equally sized approved arms before evaluation; do not select a training size using test results.
+
+Real labels must be human-supplied, with privacy/scope checks and confirmed family assignments. AI suggestions remain distinct. Group duplicate messages, sender templates and linked threads before assigning validation/test. Exclude historical development rows and their linked families from the independent final test. Explicitly audit the existing reserved candidates; an unflagged automatic similarity check is insufficient proof of independence. Do not use any held-out body or translation for generation.
+
+Target50 validation and100 test rows, with at least25 test examples per class if collection permits. These are collection goals, not reasons to force labels. Record class/language/domain counts, selection procedure and missing receipt evidence. If review or coverage falls short, publish a smaller exploratory evaluation with the limitation clearly stated; do not claim that the target or independent-test gate passed. Resolve cancellation policy before final labeling. Unverified receipt claims must not silently become verified model inputs.
+
+## Fixed comparisons
+
+| System | Training/prompt conditions | Seeds |
+|---|---|---|
+| Character TF-IDF + logistic regression | Matched general and targeted arms; existing3–5gram/C=1/balanced configuration |13,42,73 |
+| Full-weight GLiClass multilingual mini | Same two arms; pinned revision; limited validation selection below |13,42,73 |
+| Qwen3-4B-Instruct-2507 | Frozen zero-shot and fixed three-shot prompts | Deterministic greedy inference |
+| Qwen extraction + deterministic policy | Same input fields; frozen extraction prompt/parser/policy | Deterministic greedy inference |
+
+The last two rows use one model family. Keep the baseline, trained classifier and instruction model as three distinct families. Use revisions already recorded in config/final_models.json; any change requires a documented pre-test amendment and new lock. Qwen3.5 generator trials do not count as an evaluated classifier.
+
+For GLiClass, keep learning rate1e-5, weight decay0.01, microbatch1, accumulation5 and maximum384 tokens. Compare only3 versus5 epochs on the new validation set, training seed42, both arms. Select one shared epoch count by the mean of the two arms' validation macro-F1; choose3 epochs on an exact tie. Retrain both arms at that shared setting for final seeds13/42/73. Keep all validation outcomes. No learning-rate sweep or best-seed selection. These final seeds preserve the original checklist plan; earlier development seeds42/123/2026 remain separate.
+
+Three-shot examples must come only from approved training material, one per class. Freeze exact IDs, text hashes and their order before final scoring; do not choose them using test examples. Freeze all prompt and parser code hashes. Receipt masking may be scored as a predeclared sensitivity condition on the same frozen checkpoints, with original gold labels unchanged; it is not a new independent test.
+
+## Scoring and uncertainty
+
+Primary metric: fixed three-class macro-F1. Report all class supports, precision/recall/F1, confusion matrices, urgent misses and false alarms, invalid outputs, and verified language/domain slices with their denominators. Invalid/malformed predictions are failures, never dropped or silently relabeled unclear. Retain absent classes in macro-F1 with zero contribution when appropriate; call tiny or missing-class slices descriptive only.
+
+Report mean and sample SD across the three training seeds, and every seed's result. Do not count repeated predictions on the same messages as extra independent examples. For paired system comparisons, use5,000 family resamples with replacement, bootstrap seed42, identical sampled families for both systems, and95% percentile intervals. Report intervals separately per training seed; seed SD and family-sampling intervals answer different questions. No multiplicity-adjusted significance or equivalence claim is planned.
+
+Measure batch1 latency and peak allocated GPU memory on the same hardware, recording precision, prompt/output limits, warm-up handling and whether loading is excluded. Report extraction/policy latency separately from direct prompting. Keep existing24-row synthetic temporal diagnostics explicitly separate from natural-real test scores; they were designed after development failures and are not blind confirmation.
+
+## Lock and execution
+
+Before accessing final test predictions, write a manifest containing: policy version/hash; train/validation/test hashes and row counts; human review and family-audit references; receipt verification handling; model revisions; environment/hardware; chosen hyperparameters and validation-selection record; prompt/exemplar/parser hashes; seeds; metrics and planned comparisons. No placeholder hashes count as a completed lock.
+
+Run all locked systems and seeds as one scheduled evaluation batch. After scoring, analyze errors without changing the evaluated system. Any test-informed fix belongs to a new exploratory version and requires genuinely new test data for an independent claim. A deterministic rerun of identical artifacts may check reproducibility but does not create new evidence.
+
+The current blockers are human review, receipt/family verification, cancellation policy, training-data shortfall and an approved split—not missing evaluation code. Present these honestly if the deadline arrives before they are resolved.

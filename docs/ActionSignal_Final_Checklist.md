@@ -72,6 +72,8 @@ Fallback by2January: if GLiClass training integration fails, fine-tune a Qwen3 s
 
 ## Experiments and evaluation lock
 
+The [prospective final evaluation protocol](final_evaluation_protocol.md) makes the procedure below concrete. It is written after development results, before final evaluation; no test lock is complete. Final training seeds remain13/42/73. Completed development runs used42/123/2026 and must not be relabeled as final experiments.
+
 - E1:TF-IDF and fine-tuned GLiClass, general1,200 vs targeted1,200, same validation/test, seeds13/42/73. Use validation macro-F1 for selection. Balance class/language/domain and match compute/search budgets.
 - E2:Qwen zero-shot vs fixed few-shot (examples only from training/development). Freeze prompts before test. Invalid outputs count as failures and are reported; do not silently drop them.
 - E3:Qwen direct classification vs extracted required-action/deadline facts plus deterministic policy. Record extraction errors separately from policy/arithmetic errors. A correct rule engine is not proof of a correct classifier.
@@ -125,7 +127,7 @@ Fallback by2January: if GLiClass training integration fails, fine-tune a Qwen3 s
 - [ ] Full training on approved final data and final locked zero/few-shot comparisons remain pending; historical development comparisons are recorded below.
 - [ ] Freeze policy including expired/contradictory deadline edge cases after review. Existing labels/results remain unchanged.
 
-Next action:review and audit the expanded REAL message pool, as Daniel requested. Large synthetic generation is paused at60 new AI-reviewed rows. The38 human real decisions are imported (36 non-urgent,1 urgent,1 unclear);7 additional AI labels are provisional (3 non-urgent,4 unclear). Real urgent coverage remains inadequate for strong claims. The public message review pool now has488 NUS SMS and500 Enron emails;3,655 intent sentences are tracked separately. None is an accepted urgency label. Full Enron transfer was blocked by network policy;290,455,552 cached contiguous bytes were screened explicitly as an incomplete archive prefix, yielding500 candidates from89 mailboxes. No complete-download claim is made.
+Next action:review and audit the expanded REAL message pool, as Daniel requested. New synthetic accepted inventory is312, with further scale-up paused for real review and diagnosis. The99 Dot email candidates have a private review page and validated importer;15 family links were retained by AI review, including9 to historical development. None of the99 is human-approved yet. The38 earlier human real decisions remain pending split audit (36 non-urgent,1 urgent,1 unclear);7 additional AI labels are provisional. Real urgent coverage remains inadequate for strong claims. The public message pool has488 NUS SMS and500 Enron emails;3,655 intent sentences are separate. Full Enron transfer was blocked;290,455,552 cached bytes were screened explicitly as an incomplete prefix, yielding500 candidates from89 mailboxes. No complete-download claim is made.
 
 
 ### Latest continuation update,30Dec2026
