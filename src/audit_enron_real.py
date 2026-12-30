@@ -53,6 +53,10 @@ def main():
     with archive.open('rb') as f:
         digest=hashlib.file_digest(f,'sha256').hexdigest()
     if digest!=manifest['sha256']:raise ValueError('Archive hash mismatch')
+    exposure_path=a.source/'prefix_fit30.jsonl'
+    exposed_rows=[json.loads(line) for line in exposure_path.read_text(encoding='utf-8').splitlines() if line.strip()] if exposure_path.exists() else []
+    exposed_ids={row['id'] for row in exposed_rows}
+    exposed_bodies={normalized_key(row['text']) for row in exposed_rows}
     counters=collections.Counter();seen=set();pools=collections.defaultdict(list)
     strata=collections.Counter();owners=set()
     with tarfile.open(archive,mode='r|gz') as tar:
@@ -70,6 +74,9 @@ def main():
             if row is None:
                 counters['format_or_length_excluded']+=1;continue
             key=normalized_key(row['text'])
+            row['development_exposed']=row['id'] in exposed_ids or key in exposed_bodies
+            if row['development_exposed']:
+                row['qa_flags'].append('suitability_pilot_exposed_not_independent_test')
             if key in seen:
                 counters['exact_body_duplicates_removed']+=1;continue
             seen.add(key);counters['unique_length_eligible']+=1
@@ -99,6 +106,8 @@ def main():
         sampled_rows=len(rows),sampled_strata=dict(collections.Counter(r['sampling_stratum'] for r in rows)),
         sampled_mailboxes=len({r['source_mailbox'] for r in rows}),
         sampled_aware_sent_dates=sum(r['source_sent_at'] is not None for r in rows),
+        sampled_development_exposed=sum(r['development_exposed'] for r in rows),
+        exposure_manifest_sha256=hashlib.sha256(exposure_path.read_bytes()).hexdigest() if exposure_path.exists() else None,
         verified_receipt_times=0,approved_urgency_labels=0,accepted_training_rows=0,
         runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         limitations=['Enriched sample of short plain-text emails, not representative prevalence.',

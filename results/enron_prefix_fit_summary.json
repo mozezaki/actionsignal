@@ -1,0 +1,24 @@
+{
+  "status": "incomplete_archive_prefix_suitability_only",
+  "files_inspected": 5000,
+  "stop_reason": "5000_file_limit",
+  "eligible_unique": 3937,
+  "keyword_candidates": 1187,
+  "mailboxes": 3,
+  "sampled": 30,
+  "labels_approved": 0,
+  "reviewed_rows": 30,
+  "scope_counts": {
+    "exclude_scope": 2,
+    "candidate_notice": 12,
+    "thread_context_review": 16
+  },
+  "approved_urgency_labels": 0,
+  "source_rows_sha256": "6d375306a5351ab04acd194bf7f5b271905b7e86870f15a747840752c1da32fb",
+  "limitations": [
+    "First 5000 archive files only; three mailboxes; not representative.",
+    "Selected from action-and-time keyword stratum only.",
+    "No verified receipt times or approved urgency labels.",
+    "Quotes, thread history, privacy identifiers and policy edge cases require review."
+  ]
+}

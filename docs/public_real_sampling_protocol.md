@@ -29,6 +29,10 @@ Assistant review produces provisional AI annotations. Human-reviewed evaluation 
 
 Before final partitioning, check near-duplicate text, quoted threads, normalized subject families, contributor concentration and overlap across Enron variants. Do not mix an Enron sentence annotation with its source email across train/test. Real evaluation text, translations and paraphrases remain forbidden generation inputs.
 
+Track the30 source-suitability pilot IDs in `prefix_fit30.jsonl` as development-exposed, along with their near-duplicate/thread families. Do not silently promote them into a newly independent final test. If the complete archive sample includes them, flag them for development use or replacement before evaluation locking.
+
+Pending policy decision: whether a same-day cancellation requiring a change of plans qualifies as urgent without an explicit request. This is a task-definition choice raised with Daniel, not an invitation to silently change prior labels. Leave affected new candidates unlabeled until resolved.
+
 ## Source decision
 
 Volume alone is not acceptance. Report the actual reviewed denominator and exclusions by reason, then select a modest domain-relevant supplement. Keep original source snapshots and historical experiment results unchanged. If public corpora mainly provide workplace messages, say so rather than presenting them as a representative medical/billing/consumer-notification dataset.

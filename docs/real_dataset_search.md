@@ -41,6 +41,16 @@ Enron Intent is pinned at `766ea1bdd9d54875eff4b3ed229fc39ae4dc3c39`; source fil
 
 The full-archive Enron screening procedure is documented before execution in `docs/public_real_sampling_protocol.md`. Its parser has fixture tests for sent-versus-received date separation, malformed dates, duplicate normalization and exclusion without truncation. Passing fixtures is not a completed source audit. The test suite now passes97 tests.
 
+## Enron prefix suitability pilot
+
+While the complete archive downloads, a separate pilot inspected the first5,000 file members of the available compressed prefix. This covers only3 mailboxes and must not be presented as a complete archive scan or representative sample. It found3,937 unique length-eligible bodies, including1,187 action-and-time keyword matches. Thirty of those matches were selected by sorting SHA-256 of `pilot73:` plus the source ID, then taking the first30.
+
+The assistant read all30 complete selected bodies and recorded scope decisions locally:12 candidate notices,16 needing thread/context review,2 scope exclusions. These are suitability decisions, not urgency labels. Candidate notices include requests with deadlines, scheduling changes, confirmations and optional event notices. The thread cases demonstrate that quoted deadlines and requests cannot automatically be attributed to the current message. Travel examples also retain identifiers that require redaction before any public use.
+
+Aggregate evidence is in `results/enron_prefix_fit_summary.json`. Source rows and per-row review notes stay local under `data/external/enron_real_audit_v1/`. None has been assigned to training, validation or test; none may be used for generation. The pilot's viewed rows must be recorded as development-exposed if they reappear in the later full-archive sample.
+
+One policy edge case was raised with Daniel: same-day cancellation notices can require an immediate change of plans without an explicit reply/action request. The current action-only rule can call these non-urgent. His preference is pending; no policy or historical label has been changed. Final labeling and policy freeze must resolve this explicitly, with any resulting policy revision versioned separately from historical results.
+
 1. Sample full Enron messages for domain relevance before a large annotation investment; retain source dates without fabricating receipt-time semantics.
 2. Review candidate scope, redact remaining identifiers and group threads/templates/contributors before assigning splits. Do not force rare urgent labels.
 3. Keep AI annotations explicitly provisional. Final human-reviewed evaluation remains an outstanding requirement.
