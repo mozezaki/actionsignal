@@ -130,3 +130,4 @@ Next action for Daniel:review ActionSignal_Synthetic_Pilot_Review.html and retur
 - [x] Imported38 human decisions:36 non-urgent,1 urgent,1 unclear;26 Hebrew,12 English. All remain unassigned pending privacy/scope/family audit.
 - [ ] Retrieve additional real candidates with genuine required action and missing timing; do not manufacture rare-class labels or count synthetic data as real.
 - [x] Saved the60-message synthetic review page separately. It has blank labels, hides label-bearing IDs, and preserves original wording for first-pass quality assessment.
+- [x] Synthetic CSV importer implemented with five fixture tests. Partial review cannot pass the numeric gate; relabels/exclusions reduce agreement; scaling still requires family/semantic audit. No synthetic human review has been imported yet.

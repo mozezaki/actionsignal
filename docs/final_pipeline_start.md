@@ -132,7 +132,7 @@ and report that limitation. No real or held-out notification text was used.
 The page presents blank labels without displaying internal label-bearing IDs.
 Message wording is read-only so first-pass exclusions are measurable. Exported CSV
 uses quality_checked, rather than the real-message page's privacy_checked field.
-The synthetic review CSV requires its own import validation; do not send it through
+The synthetic review CSV uses its own importer; do not send it through
 the real-message importer. Human approval and scaling remain pending.
 
 ```powershell
@@ -141,3 +141,18 @@ python src/build_synthetic_review.py --data data/generated/final_assistant_pilot
 
 The builder refuses to overwrite an existing output. Source/JavaScript syntax checks
 passed; the page has not yet been interactively exercised in a browser.
+
+After the synthetic review CSV is returned:
+
+```powershell
+python src/import_synthetic_review.py --source data/synthetic/final_assistant_pilot_v1/candidates.jsonl --csv PATH_TO_SYNTHETIC_REVIEW_CSV --reviewer Daniel --run data/private/synthetic_review_round1
+```
+
+The importer checks the source hash, IDs, original wording, receipt times and quality
+confirmation. It preserves exclusions and corrected labels. Partial exports are
+accepted as progress, but cannot pass the pilot gate. The numeric screen requires
+all60 reviewed and at least27 of30 unchanged proposed labels accepted in each arm.
+Relabels and exclusions do not count as first-pass agreement. Even a numeric pass
+does not authorize scaling: inspect systematic errors, family coherence and semantic
+duplicates first. All imported decisions remain unassigned and training-ineligible.
+The destination must be new so earlier review rounds cannot be overwritten.
