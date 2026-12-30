@@ -1,0 +1,346 @@
+{
+  "stage": "historical_small_data_exploration",
+  "final_test": false,
+  "runs": {
+    "general": {
+      "manifest": {
+        "stage": "legacy_development_exploratory_not_final_test",
+        "model": "knowledgator/gliclass-multilang-mini",
+        "revision": "0bd888b6c3ef9fca5f0a9d407bddfbbc7623486b",
+        "seed": 42,
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "weight_decay": 0.01,
+        "micro_batch": 1,
+        "accumulation_steps": 5,
+        "max_length": 384,
+        "checkpoint_selection": "last_epoch_fixed_in_advance",
+        "label_order": [
+          "urgent",
+          "non_urgent",
+          "unclear"
+        ],
+        "label_descriptions": [
+          "urgent: required action within 48 hours or immediately",
+          "non-urgent: optional, resolved, no action needed, or clearly later than 48 hours",
+          "unclear: required action or timing cannot be determined"
+        ],
+        "train_rows": 15,
+        "dev_rows": 36,
+        "train_sha256": "13aa08561e8d1a8ff593c1081872679306efe4b1e230a556bbf519d1fa877718",
+        "dev_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+        "script_sha256": "c0ff09cb3c9650b0b04978a5b2fcc2a1ddff9c2c5aca6e13aa60a85a104395c3",
+        "precision": "float32 weights/AdamW state; bfloat16 autocast",
+        "gpu": "NVIDIA GeForce RTX 5070 Ti",
+        "packages": {
+          "torch": "2.11.0+cu128",
+          "gliclass": "0.1.22",
+          "transformers": "5.27.1",
+          "scikit-learn": "1.10.0"
+        },
+        "dev_text_inputs_over_384_tokens": 0,
+        "deterministic_algorithms": false,
+        "limitations": [
+          "Small historical training set; development results only.",
+          "Input truncation may remove relevant context. No model or prompt selection on a locked test."
+        ]
+      },
+      "metrics": {
+        "pretrained": {
+          "accuracy": 0.6111111111111112,
+          "macro_f1": 0.46016260162601624,
+          "per_class": {
+            "urgent": {
+              "precision": 0.42857142857142855,
+              "recall": 1.0,
+              "f1-score": 0.6,
+              "support": 6.0
+            },
+            "non_urgent": {
+              "precision": 0.7272727272727273,
+              "recall": 0.8421052631578947,
+              "f1-score": 0.7804878048780488,
+              "support": 19.0
+            },
+            "unclear": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 11.0
+            },
+            "accuracy": 0.6111111111111112,
+            "macro avg": {
+              "precision": 0.3852813852813853,
+              "recall": 0.6140350877192983,
+              "f1-score": 0.46016260162601624,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "precision": 0.45526695526695526,
+              "recall": 0.6111111111111112,
+              "f1-score": 0.5119241192411924,
+              "support": 36.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              3,
+              16,
+              0
+            ],
+            [
+              5,
+              6,
+              0
+            ]
+          ]
+        },
+        "finetuned": {
+          "accuracy": 0.4722222222222222,
+          "macro_f1": 0.45925925925925926,
+          "per_class": {
+            "urgent": {
+              "precision": 0.3333333333333333,
+              "recall": 0.5,
+              "f1-score": 0.4,
+              "support": 6.0
+            },
+            "non_urgent": {
+              "precision": 0.75,
+              "recall": 0.3157894736842105,
+              "f1-score": 0.4444444444444444,
+              "support": 19.0
+            },
+            "unclear": {
+              "precision": 0.42105263157894735,
+              "recall": 0.7272727272727273,
+              "f1-score": 0.5333333333333333,
+              "support": 11.0
+            },
+            "accuracy": 0.4722222222222222,
+            "macro avg": {
+              "precision": 0.5014619883040935,
+              "recall": 0.5143540669856459,
+              "f1-score": 0.45925925925925926,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "precision": 0.5800438596491229,
+              "recall": 0.4722222222222222,
+              "f1-score": 0.46419753086419757,
+              "support": 36.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              3,
+              1,
+              2
+            ],
+            [
+              4,
+              6,
+              9
+            ],
+            [
+              2,
+              1,
+              8
+            ]
+          ]
+        },
+        "epoch_losses": [
+          1.0240885416666667,
+          0.8357747395833334,
+          0.7205729166666667,
+          0.7143229166666667,
+          0.551416015625
+        ],
+        "training_seconds": 3.7730793999508023,
+        "peak_allocated_bytes": 5701900800,
+        "optimizer_steps": 15,
+        "checkpoint_reload_verified": true,
+        "final_test": false
+      }
+    },
+    "targeted": {
+      "manifest": {
+        "stage": "legacy_development_exploratory_not_final_test",
+        "model": "knowledgator/gliclass-multilang-mini",
+        "revision": "0bd888b6c3ef9fca5f0a9d407bddfbbc7623486b",
+        "seed": 42,
+        "epochs": 5,
+        "learning_rate": 1e-05,
+        "weight_decay": 0.01,
+        "micro_batch": 1,
+        "accumulation_steps": 5,
+        "max_length": 384,
+        "checkpoint_selection": "last_epoch_fixed_in_advance",
+        "label_order": [
+          "urgent",
+          "non_urgent",
+          "unclear"
+        ],
+        "label_descriptions": [
+          "urgent: required action within 48 hours or immediately",
+          "non-urgent: optional, resolved, no action needed, or clearly later than 48 hours",
+          "unclear: required action or timing cannot be determined"
+        ],
+        "train_rows": 15,
+        "dev_rows": 36,
+        "train_sha256": "76eb5790e4961c1c9635b67877c41afbab6a07447a5efe9f5398821741eaf3ee",
+        "dev_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+        "script_sha256": "c0ff09cb3c9650b0b04978a5b2fcc2a1ddff9c2c5aca6e13aa60a85a104395c3",
+        "precision": "float32 weights/AdamW state; bfloat16 autocast",
+        "gpu": "NVIDIA GeForce RTX 5070 Ti",
+        "packages": {
+          "torch": "2.11.0+cu128",
+          "gliclass": "0.1.22",
+          "transformers": "5.27.1",
+          "scikit-learn": "1.10.0"
+        },
+        "dev_text_inputs_over_384_tokens": 0,
+        "deterministic_algorithms": false,
+        "limitations": [
+          "Small historical training set; development results only.",
+          "Input truncation may remove relevant context. No model or prompt selection on a locked test."
+        ]
+      },
+      "metrics": {
+        "pretrained": {
+          "accuracy": 0.6111111111111112,
+          "macro_f1": 0.46016260162601624,
+          "per_class": {
+            "urgent": {
+              "precision": 0.42857142857142855,
+              "recall": 1.0,
+              "f1-score": 0.6,
+              "support": 6.0
+            },
+            "non_urgent": {
+              "precision": 0.7272727272727273,
+              "recall": 0.8421052631578947,
+              "f1-score": 0.7804878048780488,
+              "support": 19.0
+            },
+            "unclear": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 11.0
+            },
+            "accuracy": 0.6111111111111112,
+            "macro avg": {
+              "precision": 0.3852813852813853,
+              "recall": 0.6140350877192983,
+              "f1-score": 0.46016260162601624,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "precision": 0.45526695526695526,
+              "recall": 0.6111111111111112,
+              "f1-score": 0.5119241192411924,
+              "support": 36.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              6,
+              0,
+              0
+            ],
+            [
+              3,
+              16,
+              0
+            ],
+            [
+              5,
+              6,
+              0
+            ]
+          ]
+        },
+        "finetuned": {
+          "accuracy": 0.3888888888888889,
+          "macro_f1": 0.3977673325499413,
+          "per_class": {
+            "urgent": {
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1-score": 0.5,
+              "support": 6.0
+            },
+            "non_urgent": {
+              "precision": 0.75,
+              "recall": 0.15789473684210525,
+              "f1-score": 0.2608695652173913,
+              "support": 19.0
+            },
+            "unclear": {
+              "precision": 0.3076923076923077,
+              "recall": 0.7272727272727273,
+              "f1-score": 0.43243243243243246,
+              "support": 11.0
+            },
+            "accuracy": 0.3888888888888889,
+            "macro avg": {
+              "precision": 0.5192307692307693,
+              "recall": 0.46172248803827753,
+              "f1-score": 0.3977673325499413,
+              "support": 36.0
+            },
+            "weighted avg": {
+              "precision": 0.5731837606837608,
+              "recall": 0.3888888888888889,
+              "f1-score": 0.3531466248857553,
+              "support": 36.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              3,
+              0,
+              3
+            ],
+            [
+              1,
+              3,
+              15
+            ],
+            [
+              2,
+              1,
+              8
+            ]
+          ]
+        },
+        "epoch_losses": [
+          1.2348307291666667,
+          1.1846354166666666,
+          0.984765625,
+          1.1153645833333334,
+          0.893359375
+        ],
+        "training_seconds": 3.8618848000187427,
+        "peak_allocated_bytes": 5702664704,
+        "optimizer_steps": 15,
+        "checkpoint_reload_verified": true,
+        "final_test": false
+      }
+    }
+  },
+  "limitations": [
+    "Only 15 previously reviewed synthetic training rows per arm and one seed.",
+    "Evaluation uses 36 previously seen real development rows, not an independent test.",
+    "Historical training arms are not the new 2400-row matched corpus.",
+    "Training time excludes loading, evaluation, checkpoint saving and reload verification.",
+    "Input token-length counts exclude the internal classification label prompt.",
+    "No evidence here that targeted augmentation improves performance."
+  ]
+}
