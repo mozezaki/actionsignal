@@ -1,0 +1,22 @@
+{
+  "status": "evidence_draft_not_final_submission",
+  "slides": 16,
+  "target_seconds": 900,
+  "runner_sha256": "d9243b2fe125985e61ae75fd67a4a13aeef2df08dc9d24894ade22052a90b41b",
+  "source_hashes": {
+    "gliclass_reviewed_pilot_multiseed": "4b168cb17ca65fb1288730dd8f323aa294b9b4d36f1d24f5d76548193db35e2a",
+    "reviewed_pilot_model_comparison": "84da72acda89b1305c0da41e2fcc86379dd54939d81a46385597a8e646e96df8",
+    "receipt_masking_development_ablation": "b5423ffcc398ac82c199e5562a339b4797595619d208bf7f507fc4186445d85f",
+    "extraction_development_ablation": "8b368b9ca220252e8b350b28698f89706ce2febd8bb62ce894b83ea5f095fd84",
+    "real_evaluation_readiness": "856b36775847d705570dbc36d9c7e44c0e5b80d5cf5dab3482c00120e25f96a3",
+    "public_real_review_progress": "15b99a1829d775171f0d1abfd5e516e17f6eebb00a5210e70e7cdb8c4e363fef",
+    "briefed_generation_pilot_review": "8c55ae2abde0f126057696260bacf0b8d2f19794213403e4f3206e2e7b2593ff"
+  },
+  "private_message_bodies_read": false,
+  "final_test_results": false,
+  "artifacts": {
+    "ActionSignal_Final_Evidence_Draft.pdf": "9a46d66b927a091ae8564ad248e8308810692de4091488ea36db40c645b62026",
+    "ActionSignal_Final_Evidence_Draft.pptx": "c5fac613ba6f9a493603c9ae2b83e48a45791090bf0615e10e63a8f4eb47d7f4",
+    "ActionSignal_Hebrew_Speaking_Notes_Draft.html": "e2befe301f6c0c976bce9bf70b494f8be4f011f6f3ba680152878c0f8e32618f"
+  }
+}

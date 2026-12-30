@@ -1,0 +1,11 @@
+# Final-presentation evidence draft
+
+Created a16-slide English PPTX, a16-page PDF backup and Hebrew speaking notes with a15-minute timing plan. Every slide is marked as a development-evidence draft. The presentation separates completed pilot evidence from outstanding data, human review and final-test requirements. It does not claim the project is ready for final submission.
+
+The narrative covers task/policy, an actual reviewed synthetic contrast, dataset provenance, generation failures, three model families, matched training conditions, mean/seed variation, Qwen prompt/extraction comparisons, receipt masking, a confusion matrix, uncertainty and completion gates. The existing72 new synthetic rows are distinguished from the60 used in the latest experiments. Public AI labels and human decisions are never combined as gold. No private message bodies are read by the builder or included in the artifacts.
+
+The professor's final-presentation guide was checked again on30December2026: https://www.apartsin.com/teaching/guides/final-presentation.html . Outstanding representative private error examples are not invented or published; the current draft uses aggregate error counts and a synthetic data example. The final version still needs approved qualitative prediction cases and the completed independent evaluation.
+
+Reproduce in an environment with `requirements-presentation.txt`, the aggregate results and standard model-independent dependencies: `python src/build_final_evidence_draft.py --out <fresh-output-directory>`. The script also checks the existing `.deps` cache for installed presentation libraries. PPTX titles, tables and body text are editable; charts are embedded images. The PDF is produced from the same slide specification, not by rendering PowerPoint. Native PowerPoint rendering has not been interactively checked.
+
+Verification: rendered tables/charts visually inspected;16 PPTX slides and PDF page objects; Hebrew notes on all slides; all PPTX shapes within slide bounds; draft watermark throughout. Source and artifact hashes are in `results/final_evidence_draft_manifest.json`. The output artifacts were saved privately for Daniel. Earlier midterm files remain unchanged.

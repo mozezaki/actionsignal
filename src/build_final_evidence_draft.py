@@ -1,0 +1,210 @@
+"""Build a public-safe English evidence draft and Hebrew notes from aggregate reports."""
+import argparse
+import hashlib
+import html
+import json
+import statistics
+import sys
+import textwrap
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'.deps'))
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.backends.backend_pdf import PdfPages
+from matplotlib.patches import Rectangle
+from pptx import Presentation
+from pptx.util import Inches,Pt
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+
+BG='#102033';FG='#edf4fc';MUTED='#b5c6da';ACCENT='#68dcc0';CORAL='#ed9b80'
+W,H=13.333,7.5
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--out',type=Path,required=True);args=parser.parse_args()
+    out=args.out
+    if out.exists():raise FileExistsError('Keep earlier presentation snapshots')
+    out.mkdir(parents=True)
+    files=['gliclass_reviewed_pilot_multiseed','reviewed_pilot_model_comparison','receipt_masking_development_ablation',
+           'extraction_development_ablation','real_evaluation_readiness','public_real_review_progress','briefed_generation_pilot_review']
+    reports={n:json.loads((ROOT/f'results/{n}.json').read_text()) for n in files}
+    g=reports[files[0]];t=reports[files[1]];receipt=reports[files[2]];q=reports[files[3]]
+    assert g['development_rows']==36 and not g['final_test'] and not q['final_test']
+    assert reports['briefed_generation_pilot_review']['cumulative_new_accepted_training_rows']==72
+    plt.rcParams.update({'font.family':'Arial','font.size':14})
+    def chart(name):
+        fig,ax=plt.subplots(figsize=(11.6,4.35),layout='constrained');fig.patch.set_facecolor(BG);ax.set_facecolor(BG)
+        ax.tick_params(colors=FG);ax.xaxis.label.set_color(FG);ax.yaxis.label.set_color(FG);ax.title.set_color(FG)
+        for sp in ax.spines.values():sp.set_color(MUTED)
+        return fig,ax,out/name
+    fig,ax,p=chart('matched_models.png')
+    for i,arm in enumerate(['general','targeted']):
+        linear=t['summaries'][arm]['mean_macro_f1'];vals=[r['finetuned']['macro_f1'] for r in g['runs'] if r['arm']==arm]
+        ax.bar(i-.18,linear,.33,color=MUTED,label='TF-IDF' if i==0 else None)
+        ax.bar(i+.18,statistics.mean(vals),.33,color=ACCENT,yerr=statistics.stdev(vals),capsize=7,label='Fine-tuned GLiClass' if i==0 else None)
+        ax.scatter([i+.18-.05,i+.18,i+.18+.05],vals,color=BG,edgecolors=FG,zorder=4,s=45)
+        ax.text(i-.18,linear+.015,f'{linear:.3f}',color=FG,ha='center')
+        ax.text(i+.18,max(vals)+.035,f'{statistics.mean(vals):.3f}',color=FG,ha='center')
+    ax.set(xticks=[0,1],xticklabels=['General synthetic','Targeted synthetic'],ylabel='Macro-F1 (higher is better)',ylim=(0,.75))
+    ax.legend(facecolor=BG,labelcolor=FG,loc='upper left');fig.savefig(p,dpi=170);plt.close(fig)
+    fig,ax,p=chart('receipt_masking.png')
+    for run,color in zip(receipt['runs'],[ACCENT,CORAL,'#9eb9ff']):
+        values=[run['conditions'][c]['macro_f1'] for c in ['receipt_present','receipt_hidden']]
+        ax.plot([0,1],values,'o-',color=color,linewidth=2,label=f"Seed {run['seed']}")
+    ax.set(xticks=[0,1],xticklabels=['Receipt present','Receipt hidden'],ylabel='Macro-F1',ylim=(.40,.65),xlim=(-.2,1.2))
+    ax.legend(facecolor=BG,labelcolor=FG);fig.savefig(p,dpi=170);plt.close(fig)
+    qm=q['extraction_policy']['metrics'];fig,ax,p=chart('extraction_confusion.png')
+    matrix=qm['confusion_matrix'][:3];image=ax.imshow(matrix,cmap='Blues',vmin=0,vmax=19,aspect='auto')
+    for i,row in enumerate(matrix):
+        for j,value in enumerate(row):ax.text(j,i,str(value),ha='center',va='center',fontsize=23,color='white' if value>9 else BG)
+    ax.set(xticks=range(4),xticklabels=['Urgent','Non-urgent','Unclear','Invalid'],yticks=range(3),
+           yticklabels=['Urgent (6)','Non-urgent (19)','Unclear (11)'],xlabel='Predicted label',ylabel='Human development label')
+    fig.savefig(p,dpi=170);plt.close(fig)
+    slides=[]
+    def add(title,kicker,body,notes,seconds=55,table=None,plot=None,caption=''):
+        slides.append(dict(title=title,kicker=kicker,body=body,notes=notes,seconds=seconds,table=table,plot=plot,caption=caption))
+    add('ActionSignal','BILINGUAL NOTIFICATION URGENCY',
+        ['Can matched action/deadline contrasts improve urgency classification?',
+         'Input: message, subject and genuine receipt time when available.',
+         'Output: urgent / non-urgent / unclear.',
+         'Evidence draft: experiments completed; independent final evaluation pending.'],
+        'אני מציג את ActionSignal: סיווג הודעות לפי הצורך בפעולה והזמן שנותר. השאלה היא האם דוגמאות סינתטיות עם שינוי מבוקר בפעולה או במועד עוזרות יותר מדוגמאות כלליות. זו טיוטת ראיות מעודכנת, ולא טענה שהפרויקט הסתיים. עדיין אין ציון על מבחן סופי עצמאי.',35)
+    add('Urgency is a decision policy','TASK DEFINITION',
+        ['Urgent: required action within 48h, or explicit immediate/ASAP action.',
+         'Non-urgent: optional, completed, no action, or a clearly later deadline.',
+         'Unclear: required action or timing cannot be established.',
+         'Same-day cancellations without an explicit action: policy decision still pending.'],
+        'דחיפות אינה רק הופעה של המילה דחוף. אנחנו מפרידים בין חובה לבצע פעולה לבין אפשרות, ובין מועד קרוב לבין מועד חסר. חשוב לומר שהכלל לגבי ביטול תור באותו יום עדיין לא הוכרע. לא שיניתי בדיעבד את התוויות או התוצאות כדי להתאים לכלל חדש.',55)
+    add('One situation, three labels','ACTUAL REVIEWED SYNTHETIC CONTRAST',[],
+        'זו דוגמה סינתטית שבאמת קיימת בקובץ, ולא דוגמה מהודעות פרטיות. זמן הקבלה הוא שני בינואר בעשר. תשלום עד שלושה בינואר בצהריים משאיר עשרים ושש שעות ולכן דחוף. עד שמונה בינואר משאיר מאה ארבעים ושש שעות ולכן לא דחוף. כשהחובה נשארת אבל המועד חסר, התווית לא ברורה. אלה קטעים מקוצרים מההודעות, לא תוצאות חיזוי.',60,
+        table=[['Receipt: 2 Jan 2027, 10:00 +02:00','Policy label'],
+               ['Studio rental fee due 3 January at noon (26h).','Urgent'],
+               ['Same fee due 8 January at noon (146h).','Non-urgent'],
+               ['Same fee required; deadline not supplied.','Unclear']],
+        caption='Shortened excerpts from briefed_reviewed_v1. Synthetic, AI-reviewed; no human approval.')
+    add('Data counts are not interchangeable','PROVENANCE AND REVIEW STATUS',[],
+        'כאן חשוב לא לחבר את כל המספרים למספר מרשים אחד. יש שבעים ושתיים הודעות סינתטיות חדשות שהעוזר בדק, אבל הניסויים האחרונים השתמשו רק בשישים הראשונות. שלושים ושש הודעות אמיתיות כבר שימשו לפיתוח. שלושים ושמונה החלטות אנושיות נוספות עדיין ממתינות לבדיקת קבוצות, והן כמעט כולן לא דחופות. מאה חמישים ושבע התוויות הציבוריות הן זמניות של AI. שישים מועמדים חדשים מחכים לבדיקה שלי.',70,
+        table=[['Collection','Count','Permitted interpretation'],['New synthetic','72','AI-reviewed; 60 used in current training pilot'],
+               ['Seen real development','36','6 urgent / 19 non-urgent / 11 unclear'],['Additional human review','38','36 non-urgent; 1 urgent; 1 unclear; pending audit'],
+               ['Public real AI labels','157','Development only; provisional labels'],['Fresh public candidates','60','Awaiting human decisions; no model evaluation']],
+        caption='Historical 210 synthetic rows and nine reserved private candidates remain separate; no final test score.')
+    add('Real-source expansion has limits','NUS SMS + ENRON',
+        ['988 candidates screened:488 SMS and500 emails; neither source supplies our urgency gold.',
+         'Enron intake uses an incomplete archive prefix; sampling is keyword-enriched.',
+         'Receipt time is unverified in these public sources; source dates are kept separate.',
+         'Reviewed IDs, source groups and approximate families are tracked to reduce leakage.'],
+        'חיפשנו מקורות אמיתיים לפני הגדלה של הסינתטי. מצאנו SMS ממאגר NUS ומיילים מ-Enron, אבל הם לא מאגר מוכן למשימה שלנו. הסינון מכוון למילות פעולה וזמן ולכן אינו מדגם שמייצג שכיחות טבעית. בנוסף, תאריך שליחה אינו בהכרח זמן קבלה. המקורות ישנים וייתכן שהופיעו באימון מוקדם של המודלים. לכן גם הפרדה מקומית אינה מבטיחה עצמאות מוחלטת.',55,
+        caption='Sources: github.com/kite1988/nus-sms-corpus · cs.cmu.edu/~enron/')
+    add('Generation needs semantic review','FAILED ATTEMPTS ARE PART OF THE EVIDENCE',
+        ['Native Hebrew drafts had poor wording; valid JSON did not guarantee valid labels.',
+         'Brief-guided trial:12 English drafts, then explicit review and 6 Hebrew adaptations.',
+         '3 English drafts unchanged;3 repaired; all 6 Hebrew outputs reviewed as adaptations.',
+         'Example removed: “more than48 hours after receipt” inside the notification text.'],
+        'ניסיונות ההפקה המקומיים חשפו בעיה אמיתית: גם כשקובץ עובר בדיקת מבנה, ההודעה יכולה להיות לא טבעית או להסביר את כללי הסיווג במקום להישמע כמו הודעה. ניסינו תדריכים מפורשים ואז עיבוד לעברית. תיעדנו את הטיוטה, כל תיקון ומקור ההפקה. אי אפשר להציג את זה כביקורת אנושית עצמאית או לאשר אלפי הודעות אוטומטית.',55,
+        caption='Generation method differs from the original 60; retain matched method strata in later comparisons.')
+    add('Three model families, explicit roles','BASELINE · FINE-TUNING · INSTRUCTION MODEL',[],
+        'ההשוואה כוללת בסיס פשוט, מסווג רב-לשוני שעבר אימון אמיתי, ומודל הוראות מודרני. הבסיס חשוב דווקא משום שהוא זול: אם הוא מספיק טוב, צריך להצדיק מודל כבד יותר. GLiClass עבר עדכון של כל המשקולות. ב-Qwen בדקנו אפס דוגמאות, שלוש דוגמאות, וגם חילוץ עובדות וכלל החלטה. החילוץ הוא וריאנט של אותו מודל, לא משפחת מודלים רביעית.',55,
+        table=[['Model','Role','Configuration'],['Character TF-IDF + logistic','Cheap baseline','3–5grams; balanced; C=1'],
+               ['GLiClass multilingual mini','Main trained classifier','Full-weight fine-tuning; pinned revision'],
+               ['Qwen3-4B-Instruct-2507','Instruction comparator','Zero-shot /3-shot / extraction+policy']],
+        caption='Same 36 development messages. Qwen prompt experiments are separate from the matched30/arm training study.')
+    add('Matched pilot: what was controlled','30 SYNTHETIC MESSAGES PER ARM',
+        ['Each arm:10/class,15 Hebrew +15 English,6/domain across five domains.',
+         'GLiClass:5 epochs, learning rate1e-5, batch1, accumulation5;30 updates/run.',
+         'Seeds42 /123 /2026; fixed last epoch, no best-seed selection.',
+         'All six checkpoints reloaded successfully. Identical data hashes for the TF-IDF comparison.'],
+        'כל זרוע קיבלה שלושים דוגמאות עם אותן התפלגויות של שפה, תחום ותווית. בחרנו מראש מספר אפוקים וסידס ולא בחרנו בדיעבד את הריצה הטובה ביותר. כל צ׳קפוינט נשמר ונטען מחדש. ההתאמה לא הופכת את הניסוי למבודד לחלוטין: התוכן שונה וגם מספר המצבים והקשרים משפיע. זה פיילוט קטן על סט פיתוח שכבר ראינו.',60,
+        caption='Labels are AI self-reviewed. Input fields: received_at, subject, text; labels/evidence are not input text.')
+    add('Targeted data helps one model, hurts another','MATCHED PILOT RESULTS',[],
+        'ב-GLiClass הממוצע עולה מכמעט חצי ל-0.535, והזרוע הממוקדת טובה יותר בשלושת הסידס. לעומת זאת, ב-TF-IDF אותה אסטרטגיה יורדת מ-0.433 ל-0.368. לכן המסקנה אינה שדאטה ממוקד תמיד טוב יותר. יש כאן השפעה שתלויה במודל ובפיילוט. הקווים מציגים סטיית תקן בין סידס, לא רווח סמך על אוכלוסיית הודעות חדשה.',70,
+        plot='matched_models.png',caption='Mean macro-F1; GLiClass bars ± sample SD across 3 seeds; dots show every seed. Same 36 seen real messages.')
+    add('Qwen: prompting and explicit policy','SEPARATE DEVELOPMENT ABLATION',[],
+        'באותן שלושים ושש הודעות, שלוש דוגמאות בפרומפט משפרות מאוד לעומת אפס דוגמאות. חילוץ עובדות ואז כלל החלטה נותן ציון מעט גבוה יותר, אבל גם שלוש תשובות לא תקינות וזמן ריצה גבוה יותר. לא נסיק שהמערכת עם הכלל ניצחה באופן מובהק: בניתוח אי-הוודאות ההפרש מול few-shot כולל גם אפס.',70,
+        table=[['Qwen condition','Macro-F1','Mean seconds/message','Invalid'],
+               ['Direct zero-shot',f"{q['direct_zero_shot']['macro_f1']:.3f}",f"{q['direct_zero_shot']['mean_seconds_per_message']:.2f}",'0'],
+               ['Direct3-shot',f"{q['direct_three_shot']['macro_f1']:.3f}",f"{q['direct_three_shot']['mean_seconds_per_message']:.2f}",'0'],
+               ['Extraction + policy',f"{qm['macro_f1']:.3f}",f"{qm['mean_seconds_per_message']:.2f}",str(qm['invalid_outputs'])]],
+        caption='Local RTX5070Ti. Fixed greedy prompts; invalid outputs count as errors. Three shots are older synthetic examples.')
+    add('Does receipt time affect predictions?','INPUT-MASKING ABLATION',[],
+        'הסתרנו רק את זמן הקבלה, בלי לשנות תוויות ובלי לאמן שוב. לפני ההסתרה וידאנו שהצ׳קפוינטים משחזרים בדיוק את התחזיות הקודמות. הממוצע יורד מ-0.535 ל-0.507, אבל בסיד אחד יש שיפור קטן. המודל רגיש לשדה הזמן, אך זה עדיין לא מוכיח שהוא מחשב זמנים נכון. צריך סט נפרד שבו ההבדל בין הדוגמאות הוא הזמן בלבד.',55,
+        plot='receipt_masking.png',caption='Targeted checkpoints; gold unchanged.6–11 predictions change per seed. This is not a dedicated temporal benchmark.')
+    add('Urgent misses remain a central weakness','EXTRACTION + POLICY: ERROR COUNTS',[],
+        'המטריצה מראה למה לא מספיק להציג רק את הציון הכולל. מתוך שש הודעות דחופות המערכת מזהה שלוש. שתיים מקבלות תווית אחרת ואחת נכשלת בפורמט או באימות. מתוך אחת-עשרה הודעות לא ברורות, ארבע מסווגות כלא דחופות ושתיים לא תקינות. אלה מגבלות משמעותיות במערכת שאמורה לעזור עם הודעות חשובות.',60,
+        plot='extraction_confusion.png',caption='Counts on 36 historical development messages. Invalid includes extraction/evidence validation failures.')
+    interval=q['paired_family_bootstrap']['extraction_policy_zero_shot_minus_direct_three_shot']['percentile_95_interval']
+    add('Uncertainty limits the claim','VARIATION IS NOT TEST INDEPENDENCE',
+        ['Targeted GLiClass: mean macro-F1 0.535; sample seed SD 0.046.',
+         f'Extraction minus3-shot: +0.032; family-bootstrap interval [{interval[0]:.3f}, {interval[1]:.3f}].',
+         '5,000 paired resamples of 35 provisional families; interval includes zero.',
+         'Repeated development-set reuse and small class counts remain unresolved.'],
+        'יש שני סוגי אי-ודאות שונים. שונות בין סידס מתארת את תהליך האימון על אותו דאטה. bootstrap של משפחות מתאר רגישות למדגם שנצפה, בהנחה שהקיבוץ נכון. אף אחד מהם לא הופך סט פיתוח שנעשה בו שימוש חוזר למבחן עצמאי. ההפרש הקטן בין חילוץ לבין שלוש דוגמאות אינו בסיס לטענה מובהקת.',55)
+    add('What is complete—and what is not','SUBMISSION GATES',[],
+        'הטבלה הזאת צריכה להיות מעודכנת לפני ההגשה. כבר קיימים אימון אמיתי, השוואת מודלים, אבלציות ותיעוד של כישלונות. עדיין אין את כמות הדאטה המתוכננת ואין מבחן סופי נעול. שלושים ושמונה ההחלטות האנושיות הקיימות מכילות רק דוגמה דחופה אחת ודוגמה לא ברורה אחת. שישים המועמדים החדשים נועדו לחזק את הבדיקה, אבל עצם הכנתם אינה אישור לתוויות.',60,
+        table=[['Completed evidence','Still required before final claims'],['72 reviewed new synthetic rows','Target 2,400; 2,328 remaining'],
+               ['Three model families; actual fine-tuning','Larger matched training runs'],['Controlled pilot and masking ablation','Dedicated temporal contrast benchmark'],
+               ['Human-review workflow +60 fresh candidates','Human labels, final group audit, locked test']],
+        caption='Additional human review: 36 non-urgent, 1 urgent, 1 unclear. Too few rare-class examples for reliable performance claims.')
+    add('Current conclusion','MODEST, TESTABLE CONTRIBUTION',
+        ['Built: bilingual data/review pipeline with explicit provenance and approval boundaries.',
+         'Observed: targeted augmentation has model-dependent effects in the small pilot.',
+         'Observed: explicit extraction/policy reduces some errors, but introduces invalid outputs and latency.',
+         'Not established: reliable improvement on unseen real notifications.'],
+        'התרומה כרגע היא תהליך דו-לשוני שניתן לבדוק ולשחזר, יחד עם ניסויים שמראים גם תוצאות שליליות. החידוש המוצע הוא הפרדה מבוקרת בין צורך בפעולה, זמן ואי-ודאות, ולא עצם השימוש במודל חדש. עדיין לא הוכחנו שיפור על הודעות אמיתיות שלא ראינו. זו בדיוק הטענה שהניסוי הסופי צריך לבדוק.',50)
+    add('Reproduce and finish','REPOSITORY + NEXT ACTIONS',
+        ['Repository: github.com/mozezaki/actionsignal',
+         'Evidence: results/*; commands and caveats: docs/*; checkpoint predictions stay private.',
+         'Next: human real-message review → group/policy freeze → balanced expansion → final evaluation.',
+         'Complete by 9 January 2027. This draft must be updated after the remaining experiments.'],
+        'לסיום, הקוד והתוצאות המסכמות נמצאים בגיטהאב. הודעות פרטיות ותחזיות ברמת הודעה לא מפורסמות. לפני ההגשה נדרש להשלים תוויות אמיתיות, להקפיא את הכללים והקבוצות, להרחיב את האימון ולבצע את ההערכה הסופית. אם שואלים האם הכול מוכן, התשובה כרגע היא לא: הפיילוטים מוכנים, אבל הניסוי המאשר עדיין חסר.',35,
+        caption='Guide: apartsin.com/teaching/guides/final-presentation.html · Related work: empushy.github.io/momm22/')
+    prs=Presentation();prs.slide_width=Inches(W);prs.slide_height=Inches(H)
+    def rgb(c):return RGBColor.from_string(c.lstrip('#'))
+    with PdfPages(out/'ActionSignal_Final_Evidence_Draft.pdf') as pdf:
+        for number,s in enumerate(slides,1):
+            fig=plt.figure(figsize=(W,H),facecolor=BG);ax=fig.add_axes([0,0,1,1]);ax.set(xlim=(0,W),ylim=(H,0));ax.axis('off')
+            slide=prs.slides.add_slide(prs.slide_layouts[6]);slide.background.fill.solid();slide.background.fill.fore_color.rgb=rgb(BG)
+            def text(value,x,y,w,size=22,color=FG):
+                value='\n'.join(textwrap.fill(line,width=max(15,int(w*72/(size*.51))),replace_whitespace=False) for line in value.split('\n'))
+                ax.text(x,y,value,fontsize=size,color=color,va='top',linespacing=1.23)
+                height=max(.18,size/72*1.35*len(value.split('\n'))+.12)
+                shape=slide.shapes.add_textbox(Inches(x),Inches(y-.03),Inches(w),Inches(height))
+                tf=shape.text_frame;tf.word_wrap=True;tf.margin_left=0;tf.margin_top=0
+                for i,line in enumerate(value.split('\n')):
+                    p=tf.paragraphs[0] if i==0 else tf.add_paragraph();p.text=line;p.font.name='Arial';p.font.size=Pt(size);p.font.color.rgb=rgb(color);p.space_after=Pt(0);p.line_spacing=1.23
+            text(s['kicker'],.65,.35,12,12,ACCENT);text(s['title'],.65,.78,12,29)
+            if s['plot']:
+                ax.imshow(plt.imread(out/s['plot']),extent=(.65,12.7,6.25,1.65),aspect='auto')
+                slide.shapes.add_picture(str(out/s['plot']),Inches(.65),Inches(1.65),width=Inches(12.05),height=Inches(4.6))
+            elif s['table']:
+                rows=s['table'];cols=len(rows[0]);widths=([5.7,6.3] if cols==2 and s['kicker']=='SUBMISSION GATES' else [8.9,3.1] if cols==2 else [3.1,2.0,6.9] if cols==3 else [4.6,2,3.3,2.1])
+                rowh=min(.82,4.5/len(rows));y=1.7
+                for ri,row in enumerate(rows):
+                    x=.65
+                    for ci,cell in enumerate(row):
+                        ax.add_patch(Rectangle((x,y),widths[ci]-.03,rowh-.03,facecolor='#24415b' if ri==0 else '#193149'))
+                        cell=slide.shapes.add_shape(MSO_SHAPE.RECTANGLE,Inches(x),Inches(y),Inches(widths[ci]-.03),Inches(rowh-.03))
+                        cell.fill.solid();cell.fill.fore_color.rgb=rgb('#24415b' if ri==0 else '#193149');cell.line.fill.background()
+                        text(str(cell),x+.10,y+.12,widths[ci]-.23,16 if len(rows)>5 else 18,ACCENT if ri==0 else FG);x+=widths[ci]
+                    y+=rowh
+            else:
+                y=1.85
+                for line in s['body']:text('• '+line,.8,y,11.8,22);y+=1.12
+            if s['caption']:text(s['caption'],.7,6.55,11.9,12,MUTED)
+            text('DEVELOPMENT EVIDENCE · DRAFT · 30 DEC 2026',.65,7.15,10.5,10,MUTED);text(str(number),12.1,7.15,.5,10,MUTED)
+            slide.notes_slide.notes_text_frame.text=s['notes']
+            pdf.savefig(fig,facecolor=BG);fig.savefig(out/f'slide_{number:02}.png',dpi=110,facecolor=BG);plt.close(fig)
+    prs.save(out/'ActionSignal_Final_Evidence_Draft.pptx')
+    notes=['<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>ActionSignal — הערות דובר</title><style>body{font:19px Arial;max-width:900px;margin:40px auto;padding:20px;line-height:1.7}section{border-bottom:1px solid #ccc;padding:15px 0}h2{color:#175f55}small{color:#666}</style><h1>ActionSignal — הערות דובר לטיוטת הראיות</h1><p>טיוטה, לא גרסת הגשה סופית. אין תוצאות על מבחן עצמאי. הקצבת הזמן כוללת הסבר של הגרפים והטבלאות; ההערות הן עוגני דיבור ולא טקסט שצריך להקריא מילה במילה.</p>']
+    for i,s in enumerate(slides,1):notes.append(f'<section><h2>{i}. <span dir="ltr">{html.escape(s["title"])}</span></h2><small>זמן יעד: {s["seconds"]} שניות</small><p>{html.escape(s["notes"])}</p></section>')
+    notes.append('<h2>תשובות קצרות לשאלות צפויות</h2><p><b>מה החידוש?</b> בדיקה מבוקרת של פעולה, מועד והקשר חסר, בדאטה דו-לשוני. לא טענת ראשוניות.</p><p><b>למה רק36 דוגמאות בהערכה?</b> זהו סט פיתוח קיים. עדיין צריך להשלים הערכה עצמאית עם יותר דוגמאות נדירות.</p><p><b>למה AI בודק את הדאטה שלו?</b> זו מגבלה מפורשת. בדיקת מבנה וביקורת של העוזר אינן תחליף לאימות אנושי עצמאי.</p><p><b>האם היעד2400 הושג?</b> לא. יש72 הודעות חדשות שאושרו לביקורת AI; כל יתר התכנון אינו דאטה שהופק.</p><p><b>האם timestamps עוזרים?</b> בממוצע בפיילוט כן, אבל האפקט לא אחיד ואינו מוכיח חישוב תאריכים תקין.</p></html>')
+    (out/'ActionSignal_Hebrew_Speaking_Notes_Draft.html').write_text('\n'.join(notes),encoding='utf-8')
+    manifest=dict(status='evidence_draft_not_final_submission',slides=len(slides),target_seconds=sum(s['seconds'] for s in slides),
+                  runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                  source_hashes={n:hashlib.sha256((ROOT/f'results/{n}.json').read_bytes()).hexdigest() for n in files},
+                  private_message_bodies_read=False,final_test_results=False,
+                  artifacts={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir() if p.suffix in {'.pdf','.pptx','.html'}})
+    (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(manifest,indent=2))
+
+if __name__=='__main__':main()
