@@ -1,0 +1,61 @@
+{
+  "source_rows": {
+    "enron_public": 30,
+    "nus_public": 127
+  },
+  "pending_rows": 157,
+  "proposed_components": 155,
+  "pending_components": 155,
+  "pending_rows_linked_to_seen_development": null,
+  "pending_rows_with_screening_flags": 157,
+  "flag_counts": {
+    "missing_or_unzoned_receipt": 157,
+    "long_digit_identifier_pattern": 1
+  },
+  "pair_link_reason_counts": {
+    "same_normalized_subject": 3
+  },
+  "assigned_to_test": 0,
+  "human_family_confirmations": 0,
+  "training_eligible": 0,
+  "reserved_candidates_read": false,
+  "limitations": [
+    "Conservative automated suggestions; not semantic duplicate adjudication.",
+    "Matching subjects or boilerplate can overgroup unrelated messages.",
+    "Different wording/provider aliases can hide family overlap; an unlinked row is not proven independent.",
+    "Privacy/scope patterns are flags, not confirmed violations or automatic exclusions.",
+    "The nine reserved candidates are not read; cross-reserved overlap remains unaudited.",
+    "NUS contributor identity and manually suggested template links are not automatically unioned by this audit.",
+    "All rows were already read for development review; component count is not an independent test sample size.",
+    "Historical/private development comparison was not performed; corresponding overlap counts are null, not evidence of no overlap.",
+    "For SMS, contributor grouping should be considered in addition to wording-based components."
+  ],
+  "screening_by_source": {
+    "enron_public": {
+      "rows": 30,
+      "rows_linked_to_seen_development": null,
+      "rows_with_flags": 30
+    },
+    "nus_public": {
+      "rows": 127,
+      "rows_linked_to_seen_development": null,
+      "rows_with_flags": 127
+    }
+  },
+  "input_hashes": {
+    "enron_public": [
+      "4fe1c6209d95ad646e92e1dddfa850447f98aede8af30c265ba60a250e3600fe"
+    ],
+    "nus_public": [
+      "daacd4d11496ca1addb01a19b0fab89da11dd9296cdee7c1b6552f5f473fa53d",
+      "060f6c00211300899eeb5ca9f67d7ec4497d0964da953365c0aa701ec44d0c4a"
+    ]
+  },
+  "scope": "157 provisionally labeled public real development messages only; no private or reserved sources read",
+  "all_rows_development_exposed": true,
+  "human_gold": 0,
+  "runner_sha256": "e9d83fc2e864c7b6e1f47090fd27c55048f5f53c79e5ff602e43930691c0c616",
+  "historical_development_comparison_performed": false,
+  "nus_distinct_contributors": 51,
+  "nus_urgent_distinct_contributors": 14
+}

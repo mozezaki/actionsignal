@@ -1,0 +1,24 @@
+{
+  "rows": 180,
+  "csv_sha256": "7efa072e2d6e8457fff342b03cfe88bd289de722ebf25a6974dc2bc72e397a4d",
+  "csv_fields": [
+    "id",
+    "source",
+    "label",
+    "decision",
+    "reviewer_type",
+    "human_approved",
+    "development_exposed",
+    "scope_version"
+  ],
+  "contains_message_text": false,
+  "contains_subjects": false,
+  "contains_private_mail": false,
+  "source_review_hashes": [
+    "4fe1c6209d95ad646e92e1dddfa850447f98aede8af30c265ba60a250e3600fe",
+    "daacd4d11496ca1addb01a19b0fab89da11dd9296cdee7c1b6552f5f473fa53d",
+    "060f6c00211300899eeb5ca9f67d7ec4497d0964da953365c0aa701ec44d0c4a"
+  ],
+  "annotation_method": "Provisional ChatGPT assistant review; no human gold; see docs/real_dataset_search.md.",
+  "usage": "Development annotation metadata only. Do not use as independent human evaluation or as training data in the matched synthetic experiment."
+}

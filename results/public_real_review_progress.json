@@ -1,15 +1,15 @@
 {
-  "reviewed_rows": 100,
-  "provisional_labels": 73,
+  "reviewed_rows": 180,
+  "provisional_labels": 157,
   "labels": {
-    "non_urgent": 29,
-    "unclear": 34,
-    "urgent": 10
+    "non_urgent": 76,
+    "unclear": 64,
+    "urgent": 17
   },
   "decisions": {
-    "provisional_label": 73,
-    "exclude": 23,
-    "hold": 4
+    "provisional_label": 157,
+    "exclude": 17,
+    "hold": 6
   },
   "by_source": {
     "CMU Enron 2015-05-07": {
@@ -26,16 +26,16 @@
       }
     },
     "kite1988/nus-sms-corpus": {
-      "reviewed_rows": 60,
+      "reviewed_rows": 140,
       "labels": {
-        "urgent": 8,
-        "unclear": 20,
-        "non_urgent": 15
+        "urgent": 15,
+        "unclear": 50,
+        "non_urgent": 62
       },
       "decisions": {
-        "provisional_label": 43,
-        "exclude": 14,
-        "hold": 3
+        "provisional_label": 127,
+        "exclude": 8,
+        "hold": 5
       }
     }
   },
@@ -49,8 +49,12 @@
       "rows": 40
     },
     {
-      "sha256": "ef2278765bf491634ad35a26e1f3c55bf49481965279437affabb06b9cfba2b1",
+      "sha256": "daacd4d11496ca1addb01a19b0fab89da11dd9296cdee7c1b6552f5f473fa53d",
       "rows": 60
+    },
+    {
+      "sha256": "060f6c00211300899eeb5ca9f67d7ec4497d0964da953365c0aa701ec44d0c4a",
+      "rows": 80
     }
   ],
   "runner_sha256": "0f33764bb269fc87b6cfc089ea254569b3e3ec92acc29f3750935e128554546e",

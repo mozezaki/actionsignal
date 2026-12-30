@@ -1,0 +1,28 @@
+{
+  "reviewed_rows": 80,
+  "reviewer_type": "ai",
+  "human_approved": 0,
+  "labels": {
+    "non_urgent": 38,
+    "urgent": 7,
+    "unclear": 30
+  },
+  "decisions": {
+    "provisional_label": 75,
+    "hold": 2,
+    "exclude": 3
+  },
+  "reviewed_contributors": 43,
+  "urgent_contributors": 7,
+  "source_sha256": "faf3db33b9f29efc4d4822c6414e689a1baf74c8935b0f6c0fd5965fb504c4bb",
+  "decisions_sha256": "8e19c9d561e9b45000ac26d5ca83d9c363cd61c5b0d57b5ca4d89506ce0ac0c2",
+  "sampling": "80 previously unviewed action-keyword candidates, hash-ranked with nus-review2 prefix; maximum3 rows per contributor.",
+  "scope_version": "ordinary_personal_messages_included_v2",
+  "limitations": [
+    "Provisional AI labels only; no human gold.",
+    "Personal conversation without a required task is retained as non-urgent.",
+    "Timing and change-of-plans holds remain unresolved.",
+    "Keyword-enriched selection is not representative prevalence.",
+    "Source/conversation independence and privacy remain unverified."
+  ]
+}

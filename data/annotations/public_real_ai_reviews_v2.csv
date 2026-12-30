@@ -1,0 +1,181 @@
+id,source,label,decision,reviewer_type,human_approved,development_exposed,scope_version
+enron_8bd1e9fce7c263731b8d,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_f511632bcb07f1a721a5,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_1cdcce77b5221eedf73c,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_e6a923bd18afe8b115b8,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_9a4dccbb0126a578143d,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_4677cbed1e791d942990,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_ce9a904a7b433be8a663,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_149e82d66afafaaa4d11,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_9c13ea836a29e5f9392c,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_39bd6e03abc8290d3eb7,CMU Enron 2015-05-07,,exclude,ai,false,true,pre_scope_v2_unchanged
+enron_acad7b7093ef3f02ce7f,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_9e8975561cd77f3c9129,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_469daf97d6d271e4f766,CMU Enron 2015-05-07,,exclude,ai,false,true,pre_scope_v2_unchanged
+enron_9067d9bc8280aa32f9b1,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_acdd6965223087347071,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_060b9384d6e8f9fab838,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_ff383a32d55de1f6d2ff,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_23b48c181531cf6d17d1,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_3e7d4cc03bb89a50b1ee,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_c110f14df7f47b6dd98e,CMU Enron 2015-05-07,,exclude,ai,false,true,pre_scope_v2_unchanged
+enron_e468605fa0877a4223e4,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_a287932cda17b9b4d0cb,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_482bdfab9a1de17889cb,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_3d68e21cc0f603e17a3d,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_e3a12c8af0d030e4694d,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_0009a374de0662657669,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_0615ac8fde8aa55e50a9,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_ff5cb14cad4b1e93b235,CMU Enron 2015-05-07,,hold,ai,false,true,pre_scope_v2_unchanged
+enron_e077a90682e1a62897c9,CMU Enron 2015-05-07,,exclude,ai,false,true,pre_scope_v2_unchanged
+enron_e3310ddcbc8958794b15,CMU Enron 2015-05-07,,exclude,ai,false,true,pre_scope_v2_unchanged
+enron_560f74b77074080ffc22,CMU Enron 2015-05-07,,exclude,ai,false,true,pre_scope_v2_unchanged
+enron_0baafde48f24607a000e,CMU Enron 2015-05-07,urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_fe0aae85e6059dc3d34a,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_b2133a1240c55a3d3f79,CMU Enron 2015-05-07,,exclude,ai,false,true,pre_scope_v2_unchanged
+enron_8b36578aea7b7cffe937,CMU Enron 2015-05-07,,exclude,ai,false,true,pre_scope_v2_unchanged
+enron_3184add47687886b5348,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_3ec880f3307b13a4ec9d,CMU Enron 2015-05-07,non_urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_bffc111681c98bbc2d12,CMU Enron 2015-05-07,urgent,provisional_label,ai,false,true,pre_scope_v2_unchanged
+enron_60ee0541396547d0f223,CMU Enron 2015-05-07,,exclude,ai,false,true,pre_scope_v2_unchanged
+enron_f10db3185a3cd59dfa62,CMU Enron 2015-05-07,unclear,provisional_label,ai,false,true,pre_scope_v2_unchanged
+nus_18267,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_33430,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_15267,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_19042,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_45354,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14293,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_15408,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_41738,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_19189,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_35986,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_9432,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_17401,kite1988/nus-sms-corpus,,exclude,ai,false,true,ordinary_personal_messages_included_v2
+nus_14566,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_35075,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_12393,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_40384,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_21593,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_40580,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_12973,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14637,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_43356,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_25405,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_28623,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_20820,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_18170,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_16153,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_28018,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_11421,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_41329,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_20804,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_40630,kite1988/nus-sms-corpus,,hold,ai,false,true,ordinary_personal_messages_included_v2
+nus_27217,kite1988/nus-sms-corpus,,exclude,ai,false,true,ordinary_personal_messages_included_v2
+nus_45377,kite1988/nus-sms-corpus,,hold,ai,false,true,ordinary_personal_messages_included_v2
+nus_38186,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14340,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_33501,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_21128,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_26738,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_45353,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_13364,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_12365,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_28974,kite1988/nus-sms-corpus,,exclude,ai,false,true,ordinary_personal_messages_included_v2
+nus_31014,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_15669,kite1988/nus-sms-corpus,,hold,ai,false,true,ordinary_personal_messages_included_v2
+nus_44130,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_10246,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_16415,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_17208,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_16095,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_34911,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14675,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_10387,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_44200,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_6961,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_13499,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_11639,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_34601,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_1714,kite1988/nus-sms-corpus,,exclude,ai,false,true,ordinary_personal_messages_included_v2
+nus_12736,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_10379,kite1988/nus-sms-corpus,,exclude,ai,false,true,ordinary_personal_messages_included_v2
+nus_25679,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_45648,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_28700,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_19825,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_28683,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14813,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_28646,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_6720,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_18087,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14312,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_12235,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14686,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_37289,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_26502,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_24001,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_17501,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_15519,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_26679,kite1988/nus-sms-corpus,,hold,ai,false,true,ordinary_personal_messages_included_v2
+nus_17469,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_33532,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_4681,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14648,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_34808,kite1988/nus-sms-corpus,,exclude,ai,false,true,ordinary_personal_messages_included_v2
+nus_41965,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_15908,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_21202,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_12254,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_26722,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14389,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_1813,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_13122,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_4504,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_19537,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14422,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_41263,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_35627,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_10102,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_15834,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_12539,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_16108,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_43454,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_11205,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_13842,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14319,kite1988/nus-sms-corpus,,exclude,ai,false,true,ordinary_personal_messages_included_v2
+nus_38794,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_35197,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_15354,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14269,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_19961,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_10877,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_18420,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_45292,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_43818,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14374,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_20753,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_15077,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_18266,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_14522,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_23758,kite1988/nus-sms-corpus,,hold,ai,false,true,ordinary_personal_messages_included_v2
+nus_29714,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_21250,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_13828,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_27707,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_1766,kite1988/nus-sms-corpus,urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_35053,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_16356,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_9509,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_30930,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_15344,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_9155,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_27975,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_5845,kite1988/nus-sms-corpus,,exclude,ai,false,true,ordinary_personal_messages_included_v2
+nus_12732,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_45105,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_15036,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_12092,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_5691,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_40870,kite1988/nus-sms-corpus,non_urgent,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_15339,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2
+nus_10595,kite1988/nus-sms-corpus,unclear,provisional_label,ai,false,true,ordinary_personal_messages_included_v2

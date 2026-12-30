@@ -104,6 +104,18 @@ All60 reviewed SMS are development-exposed, unassigned to final evaluation, forb
 
 Across both new public sources, semantic review has covered100 messages:73 provisional AI labels (10 urgent,29 non-urgent,34 unclear),23 exclusions and4 holds. This is separate from the earlier qualitative suitability samples, the38 existing human private decisions, the7 provisional private-email labels and all synthetic data. **Zero new human gold labels are claimed.** `src/summarize_public_real_reviews.py` validates AI attribution, development exposure and disabled approval/training flags before producing `results/public_real_review_progress.json`. Input-file hashes are recorded; no text or identities are included in the public summary.
 
+## Second SMS batch and scope consistency revision
+
+The second batch adds80 previously unread action-keyword SMS, sampled deterministically with `nus-review2:` and a maximum3 rows per contributor (43 contributors). Full-message assistant review produced75 provisional labels (7 urgent,38 non-urgent,30 unclear),3 exclusions and2 holds. Source and decision hashes are in `results/nus_semantic_review_round2.json`.
+
+Consistency review found that some intact ordinary personal conversation was excluded while similar acknowledgements were retained. To match the intended phone-message task, the scope now explicitly retains ordinary personal messages with no required task as non-urgent. Nine prior NUS exclusions were revised to provisional non-urgent in `reviewed_scope_v2.jsonl`; the original reviewed file and decisions remain unchanged. `results/nus_scope_consistency_revision.json` records this change. Urgency timing rules and historical model results were not changed; the cancellation question remains pending.
+
+**Current combined semantic review:180 messages,157 provisional AI labels (17 urgent,76 non-urgent,64 unclear),17 exclusions and6 holds.** The earlier100-row totals above are historical snapshots. Counts still exclude private human decisions, private AI reviews, suitability-only reads and synthetic messages. All reviewed rows are development-exposed; NUS exposure now covers170 rows including its earlier30 suitability messages.
+
+The157 labeled rows passed the existing automated family screen:155 provisional wording/subject components, with the three performance-feedback messages linked by subject. This is **not155 confirmed independent examples**. NUS labels span51 contributors, and its15 urgent rows span14 contributors. Manually suggested SMS template links and contributor grouping remain outstanding. All157 lack verified receipt timestamps; one residual long-number identifier was flagged. No private/historical development comparison was performed, so those overlap fields are null. See `results/public_real_family_audit.json`.
+
+For reproducibility, `data/annotations/public_real_ai_reviews_v2.csv` publishes the180 source record IDs, decisions, provisional labels, AI attribution, scope version and exposure flags. It contains no subjects, message bodies, private email data or identities; the adjacent manifest records file/input hashes. These metadata are development annotations, not human gold, training data, or final-test labels.
+
 1. Sample full Enron messages for domain relevance before a large annotation investment; retain source dates without fabricating receipt-time semantics.
 2. Review candidate scope, redact remaining identifiers and group threads/templates/contributors before assigning splits. Do not force rare urgent labels.
 3. Keep AI annotations explicitly provisional. Final human-reviewed evaluation remains an outstanding requirement.

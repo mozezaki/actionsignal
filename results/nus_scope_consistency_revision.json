@@ -1,0 +1,9 @@
+{
+  "scope_version": "ordinary_personal_messages_included_v2",
+  "previous_review_file_preserved": true,
+  "revised_rows": 9,
+  "transition": "exclude to provisional non_urgent",
+  "reason": "Ordinary personal conversation without a required action belongs in the non-urgent phone-message class.",
+  "human_approved": 0,
+  "source_decisions_sha256": "557d8e9d01c19f1c65175895e45287ae774a292772d1187c5bfb7f7720273fe9"
+}
