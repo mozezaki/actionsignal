@@ -1,0 +1,37 @@
+{
+  "reviewed_rows": 12,
+  "accepted_training_rows": 12,
+  "human_approved": 0,
+  "reviewer_type": "ai",
+  "unchanged_English_rows": 3,
+  "revised_or_adapted_rows": 9,
+  "Hebrew_adaptations": 6,
+  "source_sha256": "857926bef307af98f84fc82492571fbe08451d88e9f7bb886bf247fd1118816a",
+  "by_arm": {
+    "general": {
+      "urgent": 2,
+      "non_urgent": 2,
+      "unclear": 2
+    },
+    "targeted": {
+      "urgent": 2,
+      "non_urgent": 2,
+      "unclear": 2
+    }
+  },
+  "languages": {
+    "en": 6,
+    "he": 6
+  },
+  "exact_duplicates_against_existing60": 0,
+  "cumulative_new_accepted_training_rows": 72,
+  "limitations": [
+    "Assistant authored briefs and reviewed outputs; review is non-blind and not independent.",
+    "Hebrew rows are assistant adaptations of English synthetic drafts, not native-real Hebrew.",
+    "Method differs from the earlier assistant-authored60; preserve method strata in comparisons.",
+    "Only two domains represented in this added pilot; cumulative domain balance is not final-target balance.",
+    "Structural success did not imply semantic quality; unattended mass generation remains unsuitable."
+  ],
+  "reviewed_sha256": "421fd0275672e9ac08179eb7255e5636e02fad20fe38c77951c05aeeed834c80",
+  "decisions_sha256": "9ad707d1cd65dce8c75f8f56cdfa1857a3a2f36c2e822b3292a1bd056bc28beb"
+}

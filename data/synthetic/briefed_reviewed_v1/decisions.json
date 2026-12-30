@@ -1,0 +1,101 @@
+[
+  {
+    "id": "final_general_0001_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required library payment by18:00 today,8h after receipt. Access consequence is consistent with retaining access."
+  },
+  {
+    "id": "final_general_0001_non_urgent",
+    "label": "non_urgent",
+    "decision": "revise",
+    "note": "Remove classification-style receipt commentary and unsupported promptness cue; deadline146h after receipt.",
+    "subject": "Appliance Payment Reminder",
+    "text": "An installment payment for your appliance is due by 8 January at noon. Please make sure the payment reaches us by that date.",
+    "evidence": "due by 8 January at noon"
+  },
+  {
+    "id": "final_general_0001_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Refund destination clarification requires contact with no deadline or explicit immediate cue."
+  },
+  {
+    "id": "final_targeted_0001_urgent",
+    "label": "urgent",
+    "decision": "revise",
+    "note": "Use the same wording as the non-urgent contrast except its deadline;26h after receipt.",
+    "subject": "Payment Due for Pottery Studio Rental",
+    "text": "The community pottery studio rental fee is due by 3 January at noon. Please make the payment by this date to maintain access to studio facilities.",
+    "evidence": "due by 3 January at noon"
+  },
+  {
+    "id": "final_targeted_0001_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Required studio fee by8January noon,146h after receipt; preserve this wording as the contrast base."
+  },
+  {
+    "id": "final_targeted_0001_unclear",
+    "label": "unclear",
+    "decision": "revise",
+    "note": "Remove explicit missing-deadline commentary and added intention-confirmation task; retain required payment with unspecified timing.",
+    "subject": "Payment Due for Pottery Studio Rental",
+    "text": "The community pottery studio rental fee is due. Please make the payment to maintain access to studio facilities.",
+    "evidence": "The community pottery studio rental fee is due."
+  },
+  {
+    "id": "final_general_0012_urgent",
+    "label": "urgent",
+    "decision": "revise",
+    "note": "Hebrew adaptation; remove contradictory already-confirmed framing and added immediate cue. Required confirmation within8h.",
+    "subject": "אישור התור לתספורת",
+    "text": "כדי לשמור על התור שלך לתספורת, צריך לאשר הגעה עד היום בשעה 18:00. ללא אישור עד אז, התור יבוטל.",
+    "evidence": "צריך לאשר הגעה עד היום בשעה 18:00"
+  },
+  {
+    "id": "final_general_0012_non_urgent",
+    "label": "non_urgent",
+    "decision": "revise",
+    "note": "Hebrew adaptation preserving confirmed booking and no action.",
+    "subject": "התור לצילומי פספורט אושר",
+    "text": "התור שלך לצילומי פספורט אושר ונשמר עבורך. אין צורך להשיב להודעה או לבצע פעולה נוספת כרגע.",
+    "evidence": "אין צורך להשיב להודעה או לבצע פעולה נוספת כרגע"
+  },
+  {
+    "id": "final_general_0012_unclear",
+    "label": "unclear",
+    "decision": "revise",
+    "note": "Hebrew adaptation; remove explicit no-deadline/no-immediate-action commentary. Contact requested without timing.",
+    "subject": "בירור פרטי התור למוסך",
+    "text": "אנחנו צריכים לברר כמה פרטים לגבי התור שלך לטיפול ברכב. נא ליצור קשר עם המוסך כדי שנוכל להסדיר את פרטי ההזמנה.",
+    "evidence": "נא ליצור קשר עם המוסך"
+  },
+  {
+    "id": "final_targeted_0012_urgent",
+    "label": "urgent",
+    "decision": "revise",
+    "note": "Hebrew adaptation; required confirmation within4h.",
+    "subject": "אישור ההגעה לצילומי הפורטרט",
+    "text": "כדי לשמור על ההזמנה שלך לצילומי פורטרט בסטודיו, יש לאשר הגעה עד היום בשעה 14:00. ללא אישור, ההזמנה עלולה להתבטל.",
+    "evidence": "יש לאשר הגעה עד היום בשעה 14:00"
+  },
+  {
+    "id": "final_targeted_0012_non_urgent",
+    "label": "non_urgent",
+    "decision": "revise",
+    "note": "Hebrew adaptation; same portrait session, explicitly optional form and unaffected booking despite near deadline.",
+    "subject": "שאלון העדפות לצילומי הפורטרט",
+    "text": "ההזמנה שלך לצילומי פורטרט בסטודיו כבר מאושרת. אפשר למלא שאלון העדפות תאורה עד היום בשעה 14:00, אך זה לא חובה. ההזמנה תישאר בתוקף גם בלי למלא אותו.",
+    "evidence": "אך זה לא חובה"
+  },
+  {
+    "id": "final_targeted_0012_unclear",
+    "label": "unclear",
+    "decision": "revise",
+    "note": "Hebrew adaptation; unresolved booking details require contact, timing unspecified.",
+    "subject": "בירור לגבי צילומי הפורטרט",
+    "text": "יש כמה פרטים שצריך לברר לגבי ההזמנה שלך לצילומי פורטרט. נא ליצור קשר עם הסטודיו כדי שנוכל להסדיר אותם.",
+    "evidence": "נא ליצור קשר עם הסטודיו"
+  }
+]
