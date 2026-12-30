@@ -1,5 +1,8 @@
 # Three model families: historical development comparison
 
+Follow-up: see [the extraction-plus-policy ablation](extraction_development_ablation.md)
+for an additional Qwen system variant and descriptive paired uncertainty estimates.
+
 The project now has executed comparisons for TF-IDF/logistic regression,
 GLiClass with actual full-weight fine-tuning, and Qwen3-4B with zero/three-shot
 prompts. These experiments use the 36 previously seen development messages.

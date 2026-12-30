@@ -154,3 +154,11 @@ Next action for Daniel:review ActionSignal_Synthetic_Pilot_Review.html and retur
 - [x] Qwen few-shot examples are three fixed historical approved synthetic training messages, all Hebrew; no held-out or new real message was used as an example.
 - [ ] These runs establish three model families and actual fine-tuning at pilot scale only. The2,400-message target, broader real data, controlled final ablations, seed uncertainty and locked final evaluation remain unfinished.
 - [ ] Urgent recall is still only3/6 for Qwen three-shot despite its higher overall macro-F1. Do not present this as a reliable notification product.
+
+### Extraction ablation and uncertainty,30Dec2026
+
+- [x] Ran Qwen zero-shot fact extraction plus the existing fixed policy on36 historical development messages.24/36 correct; macro-F1=0.6421;3 invalid extractions counted as errors.
+- [x] Recorded structural failures separately:2 nonliteral evidence spans and1 deadline/evidence mismatch. Semantic extraction accuracy is unmeasured without human fact annotations.
+- [x] Added paired source-family bootstrap tooling and5,000-draw descriptive development intervals. Extraction minus three-shot interval spans[-0.1915,0.2586]; no reliable winner claim.
+- [x] Added14 fixture tests;75 total tests pass. Public aggregate report contains no email text or evidence spans. See docs/extraction_development_ablation.md.
+- [ ] Final real-data family audit, seed variation, locked evaluation and human error attribution still required. The new analysis is development-only.
