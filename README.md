@@ -11,6 +11,7 @@ Input: subject, message and a genuine receipt timestamp where available. Output:
 - [Working final checklist](docs/ActionSignal_Final_Checklist.md)
 - [Current synthetic inventory](results/new_synthetic_inventory.json)
 - [Expanded matched model comparison](docs/matched156_model_comparison.md) and [earlier pilot](docs/reviewed_pilot_model_comparison.md)
+- [Fixed-update ablation](docs/fixed_update_ablation.md) and [class error analysis](docs/expansion_error_analysis.md)
 - [Extraction + policy comparison](docs/extraction_development_ablation.md)
 - [Receipt-time ablation](docs/receipt_masking_development_ablation.md)
 - [Real-source audit](docs/real_dataset_search.md) and [human-review preparation](docs/fresh_public_human_review.md)
@@ -53,9 +54,10 @@ Each accepted new row records its source method, review decision, literal eviden
 ```bash
 python -m unittest discover -s tests -v
 python src/audit_new_synthetic_inventory.py
+python src/check_final_evidence.py
 ```
 
-Model configuration and pinned revisions: [config/final_models.json](config/final_models.json). See the linked experiment documents for commands and hashes. The latest Python suite has 122 passing tests, plus fixture-based review-page JavaScript checks. Private source text, per-message predictions and checkpoint files are not distributed; external reproduction of private scores is therefore limited.
+Model configuration and pinned revisions: [config/final_models.json](config/final_models.json). See the linked experiment documents for commands and hashes. The public checks verify aggregate arithmetic without private data or model downloads. Fixture-based review-page JavaScript checks are documented separately. Private source text, per-message predictions and checkpoint files are not distributed; external reproduction of private scores is therefore limited.
 
 ## Deadline diagnostic
 
