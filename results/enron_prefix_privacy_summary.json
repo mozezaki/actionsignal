@@ -1,0 +1,25 @@
+{
+  "rows": 30,
+  "rows_changed": 14,
+  "redactions": {
+    "email": 20,
+    "phone": 20,
+    "booking": 5,
+    "loyalty": 2,
+    "url": 3,
+    "ticket": 7,
+    "account": 1,
+    "access_code": 1
+  },
+  "source_sha256": "6d375306a5351ab04acd194bf7f5b271905b7e86870f15a747840752c1da32fb",
+  "output_sha256": "0792dab59a54b167ec4872f4a2434ca84d0d3e2f5d33c0aca67eeac13b41482d",
+  "runner_sha256": "881002ea3690d80b6e6972fbe90e7981e1f4ae9691e470015af34262d29d478e",
+  "public_release_approved": 0,
+  "human_approved": 0,
+  "limitations": [
+    "Conservative patterns do not find every name, address, account or credential.",
+    "No row is cleared for publication by this script.",
+    "Deadlines, amounts and required-action wording must be checked for preservation.",
+    "Source rows remain unchanged; review copy retains source lineage."
+  ]
+}

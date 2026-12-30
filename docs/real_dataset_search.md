@@ -59,6 +59,12 @@ One policy edge case was raised with Daniel: same-day cancellation notices can r
 
 An end-to-end fixture archive now verifies duplicate removal, development-exposure propagation, empty approval fields and overwrite refusal.98 tests pass. This verifies the implementation on fixtures, not real-source semantic quality.
 
+## Privacy preparation for the Enron pilot
+
+`src/prepare_public_real_privacy.py` created a separate local redacted copy of the30 reviewed pilot emails. It replaced59 matched items across14 rows:20 email addresses,20 telephone numbers,5 booking references,2 loyalty identifiers,3 URLs,7 ticket numbers,1 account identifier and1 access code. Aggregate counts and input/output/runner hashes are in `results/enron_prefix_privacy_summary.json`.
+
+This is conservative automated preparation, not comprehensive anonymization. Names, addresses, unrecognized codes and source mailbox metadata still require review. No row is approved for public release, human-approved, training-eligible or available to generation. The original text and existing labels remain unchanged. The current tests check preservation of example deadlines and amounts, identifier replacement and no implicit approval;101 tests pass. Private/local copies and source emails are not included in the public commit.
+
 1. Sample full Enron messages for domain relevance before a large annotation investment; retain source dates without fabricating receipt-time semantics.
 2. Review candidate scope, redact remaining identifiers and group threads/templates/contributors before assigning splits. Do not force rare urgent labels.
 3. Keep AI annotations explicitly provisional. Final human-reviewed evaluation remains an outstanding requirement.

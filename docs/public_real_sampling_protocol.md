@@ -35,6 +35,8 @@ Track the30 source-suitability pilot IDs in `prefix_fit30.jsonl` as development-
 
 Pending policy decision: whether a same-day cancellation requiring a change of plans qualifies as urgent without an explicit request. This is a task-definition choice raised with Daniel, not an invitation to silently change prior labels. Leave affected new candidates unlabeled until resolved.
 
+Create a local review copy with `python src/prepare_public_real_privacy.py --data <candidate-jsonl> --out <fresh-local-directory>`. This replaces a conservative set of contact, booking, ticket and access-code patterns. It preserves original files and records transformation hashes. It never approves publication or training. Review residual names, addresses, codes, source metadata and semantic preservation before releasing an example; do not publish the entire review copy based on regex results.
+
 ## Source decision
 
 Volume alone is not acceptance. Report the actual reviewed denominator and exclusions by reason, then select a modest domain-relevant supplement. Keep original source snapshots and historical experiment results unchanged. If public corpora mainly provide workplace messages, say so rather than presenting them as a representative medical/billing/consumer-notification dataset.
