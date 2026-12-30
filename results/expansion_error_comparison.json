@@ -1,0 +1,245 @@
+{
+  "stage": "historical_development_error_comparison",
+  "final_test": false,
+  "rows": 36,
+  "class_support": {
+    "urgent": 6,
+    "non_urgent": 19,
+    "unclear": 11
+  },
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "label_order": [
+    "urgent",
+    "non_urgent",
+    "unclear"
+  ],
+  "conditions": [
+    {
+      "training_rows_per_arm": 30,
+      "arm": "general",
+      "class_means": {
+        "urgent": {
+          "precision": 0.46153846153846156,
+          "recall": 0.7222222222222222,
+          "f1-score": 0.5504385964912281
+        },
+        "non_urgent": {
+          "precision": 0.6287878787878788,
+          "recall": 0.7368421052631579,
+          "f1-score": 0.6771372259177137
+        },
+        "unclear": {
+          "precision": 0.47777777777777775,
+          "recall": 0.18181818181818182,
+          "f1-score": 0.2615079365079365
+        }
+      },
+      "urgent_correct_per_seed": [
+        5,
+        3,
+        5
+      ],
+      "missed_urgent_per_seed": [
+        1,
+        3,
+        1
+      ],
+      "false_urgent_per_seed": [
+        8,
+        3,
+        5
+      ],
+      "predicted_class_counts_per_seed": [
+        [
+          13,
+          20,
+          3
+        ],
+        [
+          6,
+          25,
+          5
+        ],
+        [
+          10,
+          22,
+          4
+        ]
+      ]
+    },
+    {
+      "training_rows_per_arm": 30,
+      "arm": "targeted",
+      "class_means": {
+        "urgent": {
+          "precision": 0.5555555555555556,
+          "recall": 0.5,
+          "f1-score": 0.5222222222222223
+        },
+        "non_urgent": {
+          "precision": 0.6485805860805861,
+          "recall": 0.7894736842105263,
+          "f1-score": 0.7018799954970167
+        },
+        "unclear": {
+          "precision": 0.6428571428571428,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.380211161387632
+        }
+      },
+      "urgent_correct_per_seed": [
+        2,
+        4,
+        3
+      ],
+      "missed_urgent_per_seed": [
+        4,
+        2,
+        3
+      ],
+      "false_urgent_per_seed": [
+        2,
+        2,
+        3
+      ],
+      "predicted_class_counts_per_seed": [
+        [
+          4,
+          26,
+          6
+        ],
+        [
+          6,
+          28,
+          2
+        ],
+        [
+          6,
+          16,
+          14
+        ]
+      ]
+    },
+    {
+      "training_rows_per_arm": 156,
+      "arm": "general",
+      "class_means": {
+        "urgent": {
+          "precision": 0.37896825396825395,
+          "recall": 0.3888888888888889,
+          "f1-score": 0.3707773707773708
+        },
+        "non_urgent": {
+          "precision": 0.6245341614906832,
+          "recall": 0.7719298245614035,
+          "f1-score": 0.6872678149273894
+        },
+        "unclear": {
+          "precision": 0.5185185185185185,
+          "recall": 0.30303030303030304,
+          "f1-score": 0.375
+        }
+      },
+      "urgent_correct_per_seed": [
+        1,
+        3,
+        3
+      ],
+      "missed_urgent_per_seed": [
+        5,
+        3,
+        3
+      ],
+      "false_urgent_per_seed": [
+        2,
+        5,
+        4
+      ],
+      "predicted_class_counts_per_seed": [
+        [
+          3,
+          28,
+          5
+        ],
+        [
+          8,
+          23,
+          5
+        ],
+        [
+          7,
+          20,
+          9
+        ]
+      ]
+    },
+    {
+      "training_rows_per_arm": 156,
+      "arm": "targeted",
+      "class_means": {
+        "urgent": {
+          "precision": 0.4107142857142857,
+          "recall": 0.5,
+          "f1-score": 0.45054945054945056
+        },
+        "non_urgent": {
+          "precision": 0.6428904428904428,
+          "recall": 0.38596491228070173,
+          "f1-score": 0.4809865900383142
+        },
+        "unclear": {
+          "precision": 0.38657407407407407,
+          "recall": 0.6060606060606061,
+          "f1-score": 0.4716900808854832
+        }
+      },
+      "urgent_correct_per_seed": [
+        3,
+        3,
+        3
+      ],
+      "missed_urgent_per_seed": [
+        3,
+        3,
+        3
+      ],
+      "false_urgent_per_seed": [
+        4,
+        4,
+        5
+      ],
+      "predicted_class_counts_per_seed": [
+        [
+          7,
+          11,
+          18
+        ],
+        [
+          7,
+          13,
+          16
+        ],
+        [
+          8,
+          10,
+          18
+        ]
+      ]
+    }
+  ],
+  "source_sha256": {
+    "results\\gliclass_reviewed_pilot_multiseed.json": "4b168cb17ca65fb1288730dd8f323aa294b9b4d36f1d24f5d76548193db35e2a",
+    "results\\matched156_model_comparison.json": "eeedb5db87f5cec65c892b93c52b8241143980b0378efcb4cff7245af528fecd"
+  },
+  "limitations": [
+    "Same36 messages repeated across seeds, not108 independent examples.",
+    "Only six urgent messages; one changes per-run urgent recall by16.7 percentage points.",
+    "Class-level aggregates cannot establish message-level causes or paired significance.",
+    "Training volume, update count and content mix changed together.",
+    "No private text or identifiers were read by this analysis."
+  ]
+}
