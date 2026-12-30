@@ -198,3 +198,6 @@ Next action:review and audit the expanded REAL message pool, as Daniel requested
 - [x] Published text-free public-source annotation metadata and provenance manifest. No private email or message bodies included; all labels explicitly AI/provisional/development-exposed.
 - [ ] Resolve whether same-day cancellations count as urgent through immediate plan changes. Question is pending with Daniel; no historical policy or labels changed.
 - [ ] Obtain human review for any final gold evaluation labels. Assistant source/scope reviews remain explicitly AI reviews.
+- [x] Audited existing private human-review readiness:38 rows (36 non-urgent,1 urgent,1 unclear),27 provisional groups,1 seen-development family flag and1 encoding flag. No labels, splits or human statuses promoted; no new evaluation. See `real_evaluation_readiness.md` and `results/real_evaluation_readiness.json`.
+- [ ] Strengthen rare-class human evaluation evidence before claiming reliable urgent/unclear performance. Hypothetical quarantine of the two flagged rows still leaves only1 urgent and1 unclear.
+- [x] NUS intake now carries development exposure by ID and normalized body hash. Fresh screening preserves the same488 IDs/order and marks all170 viewed rows.104 tests pass; the remaining unflagged rows are not thereby proven independent. Aggregate: `results/nus_exposure_refresh_summary.json`.

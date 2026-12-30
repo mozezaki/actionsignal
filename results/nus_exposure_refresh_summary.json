@@ -1,0 +1,59 @@
+{
+  "source_manifest": {
+    "revision": "bf0a365170d324e61e4025edf363d400f1edd1a6",
+    "url": "https://raw.githubusercontent.com/kite1988/nus-sms-corpus/bf0a365170d324e61e4025edf363d400f1edd1a6/smsCorpus_en_xml_2015.03.09_all.zip",
+    "sha256": "bf73d77fce35c703dab21826cd2c1698205358c2c25b2d43da1f08671b825bdc",
+    "bytes": 2415584
+  },
+  "source_rows": 55835,
+  "country_or_empty_excluded": 9638,
+  "exact_duplicates_removed": 5344,
+  "unique_eligible_pool": 40853,
+  "keyword_pool_counts": {
+    "action_and_time": 356,
+    "action_only": 1251,
+    "other": 39246
+  },
+  "sampled_rows": 488,
+  "sampled_strata": {
+    "action_and_time": 288,
+    "action_only": 150,
+    "other": 50
+  },
+  "sampled_country_counts": {
+    "Pakistan": 1,
+    "Singapore": 212,
+    "Turkey": 1,
+    "Sri Lanka": 25,
+    "SG": 129,
+    "United States": 64,
+    "Malaysia": 9,
+    "Ghana": 4,
+    "Canada": 9,
+    "USA": 14,
+    "Bangladesh": 10,
+    "China": 2,
+    "Indonesia": 6,
+    "Philippines": 2
+  },
+  "sampled_contributors": 80,
+  "max_rows_per_contributor": 20,
+  "seed": 42,
+  "approved_urgency_labels": 0,
+  "accepted_training_rows": 0,
+  "exposure_ledger_rows": 170,
+  "exposure_manifest_sha256": "6e606b3bb651e67911b435ce3ac3dddca93a1a9ab2c0a8490eb714f53ca1d02e",
+  "sampled_development_exposed": 170,
+  "runner_sha256": "6d726e5bdc3bff6d00ebe8a6d8f52e5ae71330d8bbc8cc0a44db8c8078da9289",
+  "limitations": [
+    "Keyword matches are retrieval flags, never urgency labels.",
+    "Contributor cap is a sampling control, not a verified thread or template split.",
+    "Exposure checks match exact IDs and normalized bodies only; unflagged does not prove independence.",
+    "Country is contributor metadata, not verified origin of every message.",
+    "India and unknown country excluded; raw snapshot retained unchanged.",
+    "Message timestamp is preserved separately and never asserted to be receipt time.",
+    "Sample is enriched, not representative of natural class prevalence.",
+    "Published corpus may have appeared in model pretraining.",
+    "No source text may be used for synthetic generation."
+  ]
+}

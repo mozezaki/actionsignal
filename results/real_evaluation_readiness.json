@@ -1,0 +1,35 @@
+{
+  "status": "candidate_audit_only_not_locked_evaluation",
+  "human_reviewed_rows": 38,
+  "class_counts": {
+    "non_urgent": 36,
+    "urgent": 1,
+    "unclear": 1
+  },
+  "annotation_status_counts": {
+    "human_reviewed_pending_group_audit": 38
+  },
+  "provisional_family_components": 27,
+  "seen_development_family_flags": 1,
+  "rows_with_screening_flags": 1,
+  "hypothetical_rows_after_flag_quarantine": 36,
+  "hypothetical_class_counts_after_flag_quarantine": {
+    "non_urgent": 34,
+    "urgent": 1,
+    "unclear": 1
+  },
+  "quarantine_applied": false,
+  "labels_changed": false,
+  "split_locked": false,
+  "new_model_evaluation_performed": false,
+  "reserved_holdout_bodies_read": false,
+  "limitations": [
+    "One urgent and one unclear example cannot establish reliable class performance.",
+    "Automated grouping is provisional and does not establish independence.",
+    "Annotation and audit access must be disclosed; strict blindness is not claimed.",
+    "Public AI-labeled development messages cannot substitute for human test labels.",
+    "Private inbox and action-enriched public samples have different selection mechanisms."
+  ],
+  "source_sha256": "2c3495355d4cf4d6285c031c042a5f4ac0cfcd1b0735f18f4ad7c7382370e492",
+  "audit_sha256": "a18f73f67d3d8738702b4ecc9fcfaf048e0ee8674de5d03c46166004e8631d70"
+}

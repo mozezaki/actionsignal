@@ -3,9 +3,18 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from audit_nus_real import country_allowed, normalize
+from audit_nus_real import country_allowed, normalize, apply_exposure, normalized_body_hash
 
 class NusIntakeTests(unittest.TestCase):
+    def test_exposure_follows_id_and_duplicate_body_without_approval(self):
+        rows = [dict(id='seen', text='changed body', label=None, training_eligible=False),
+                dict(id='new-id', text='  PLEASE\n PAY Today ', label=None, training_eligible=False),
+                dict(id='unseen', text='different', label=None, training_eligible=False)]
+        ledger = [dict(id='seen', body_sha256=normalized_body_hash('Please pay today'))]
+        apply_exposure(rows, ledger)
+        self.assertEqual([r['development_exposed'] for r in rows], [True, True, False])
+        self.assertTrue(all(r['label'] is None and not r['training_eligible'] for r in rows))
+
     def test_country_exclusion_handles_case_and_missing(self):
         for value in [None,'','unknown',' India ','INDIA','india','IN']:
             self.assertFalse(country_allowed(value))

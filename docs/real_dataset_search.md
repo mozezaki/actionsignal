@@ -120,3 +120,7 @@ For reproducibility, `data/annotations/public_real_ai_reviews_v2.csv` publishes 
 2. Review candidate scope, redact remaining identifiers and group threads/templates/contributors before assigning splits. Do not force rare urgent labels.
 3. Keep AI annotations explicitly provisional. Final human-reviewed evaluation remains an outstanding requirement.
 4. Resume matched synthetic expansion only after real coverage and source limitations have been assessed. No evaluation text or paraphrase may enter generation prompts.
+
+## Exposure ledger refresh
+
+The NUS intake now reads the existing `screen_v1/development_exposure.jsonl` ledger by default, or an explicit `--exposure-manifest` (missing explicit paths fail). Matching uses source ID or normalized body hash, preserving exposure even if an exact duplicate has a different ID. A fresh `screen_exposure_v2` run reproduced the same488 IDs in the same order and correctly marked170 previously viewed messages. Original screening and reviews remain unchanged. No labels or split assignments were promoted.104 tests pass. Aggregate evidence is in `results/nus_exposure_refresh_summary.json`; an unflagged row still needs thread/template/contributor checks before any independence claim.

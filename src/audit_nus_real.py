@@ -16,6 +16,19 @@ TIME = re.compile(r'\b(today|tomorrow|tonight|now|asap|immediately|before|by|wit
 def country_allowed(country):
     return (country or '').strip().casefold() not in {'', 'unknown', 'india', 'in'}
 
+def normalized_body_hash(text):
+    key = ' '.join(unicodedata.normalize('NFKC', text).casefold().split())
+    return hashlib.sha256(key.encode('utf-8')).hexdigest()
+
+def apply_exposure(rows, ledger):
+    """Carry prior reading forward by ID and normalized body, without approving data."""
+    ids = {r['id'] for r in ledger}
+    bodies = {r['body_sha256'] for r in ledger if r.get('body_sha256')}
+    for row in rows:
+        row['development_exposed'] = row['id'] in ids or normalized_body_hash(row['text']) in bodies
+        row['exposure_check_scope'] = 'exact_id_and_normalized_body_only'
+    return rows
+
 def normalize(message, revision):
     country = message.findtext('source/userProfile/country', '')
     if not country_allowed(country):
@@ -42,9 +55,14 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--source', type=Path, default=Path('data/external/nus_real_audit_v1'))
     p.add_argument('--out', type=Path, default=Path('data/external/nus_real_audit_v1/screen_v1'))
+    p.add_argument('--exposure-manifest', type=Path, help='Reviewed-message ledger; explicitly missing paths fail')
     a=p.parse_args()
     if a.out.exists():
         raise FileExistsError('Preserve prior intake; use a fresh output path')
+    ledger_path = a.exposure_manifest or a.source/'screen_v1'/'development_exposure.jsonl'
+    if a.exposure_manifest and not ledger_path.exists():
+        raise FileNotFoundError(ledger_path)
+    ledger = [json.loads(s) for s in ledger_path.read_text(encoding='utf-8').splitlines() if s.strip()] if ledger_path.exists() else []
     manifest=json.loads((a.source/'source_manifest.json').read_text(encoding='utf-8'))
     raw=(a.source/'source.zip').read_bytes()
     assert hashlib.sha256(raw).hexdigest()==manifest['sha256']
@@ -76,6 +94,7 @@ def main():
             if per_contributor[r['source_contributor']]>=20: continue
             selected.append(dict(r, sampling_stratum=bucket))
             per_contributor[r['source_contributor']]+=1; taken+=1
+    apply_exposure(selected, ledger)
     a.out.mkdir(parents=True)
     (a.out/'screening_candidates.jsonl').write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in selected),encoding='utf-8')
     summary=dict(source_manifest=manifest, source_rows=len(root.findall('message')),
@@ -85,9 +104,13 @@ def main():
         sampled_country_counts=dict(collections.Counter(r['source_country'] for r in selected)),
         sampled_contributors=len(per_contributor), max_rows_per_contributor=max(per_contributor.values(),default=0),
         seed=42, approved_urgency_labels=0, accepted_training_rows=0,
+        exposure_ledger_rows=len(ledger),
+        exposure_manifest_sha256=hashlib.sha256(ledger_path.read_bytes()).hexdigest() if ledger_path.exists() else None,
+        sampled_development_exposed=sum(r['development_exposed'] for r in selected),
         runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         limitations=['Keyword matches are retrieval flags, never urgency labels.',
           'Contributor cap is a sampling control, not a verified thread or template split.',
+          'Exposure checks match exact IDs and normalized bodies only; unflagged does not prove independence.',
           'Country is contributor metadata, not verified origin of every message.',
           'India and unknown country excluded; raw snapshot retained unchanged.',
           'Message timestamp is preserved separately and never asserted to be receipt time.',
