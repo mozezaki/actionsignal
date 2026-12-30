@@ -28,6 +28,14 @@ For a private candidate JSONL, build a browser review page with:
 python src/build_final_review.py --data data/private/final_mail_candidates_20261230.jsonl --out reports/final/ActionSignal_Real_Review.html
 ```
 
-This particular intake excludes messages before 21 December 2026 to avoid the earlier collection window. The page is offline, starts with blank labels, allows redaction/editing, and exports CSV. CSV formula-sensitive strings are prefixed with an apostrophe; the future import validator must account for that explicit serialization safeguard and compare IDs/source hashes. An export is a human decision record, not automatic acceptance into the final test.
+This particular intake excludes messages before 21 December 2026 to avoid the earlier collection window. The page is offline, starts with blank labels, allows redaction/editing, and exports CSV. CSV formula-sensitive strings are prefixed with an apostrophe; the importer decodes this safeguard and checks IDs, source hashes, receipt times, decisions, and privacy confirmation. An export is a human decision record, not automatic acceptance into the final test.
+
+After Daniel exports the reviewed CSV, import it into a fresh private output:
+
+```powershell
+python src/import_final_review.py --source data/private/final_mail_candidates_20261230.jsonl --csv PATH_TO_REVIEWED_CSV --reviewer Daniel --out data/private/final_review_round1.jsonl
+```
+
+Partial reviews are supported. Duplicate IDs, changed source metadata, blank labels, and included messages lacking privacy confirmation are rejected. Edited text and exclusions are preserved. Every imported row remains unassigned and ineligible for training until scope, family overlap, and split audits are complete. Six fixture tests pass; no real human decisions have been imported yet. Retain the original CSV privately as the audit record. The export format cannot distinguish an intentionally typed apostrophe immediately before a formula character from its serialization escape; check any such rare edit against the original review.
 
 Do not publish private source data, generated review pages, or email identifiers. Public-source candidates also stay quarantined until language, scope, labels, semantic duplicates and attribution have been reviewed.
