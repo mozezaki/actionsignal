@@ -21,6 +21,8 @@ The result strengthens the case for obtaining real reviewed validation data befo
 
 The [class error analysis](expansion_error_analysis.md) separates the losses: general expansion reduced urgent recall, while targeted expansion shifted predictions toward unclear and reduced non-urgent recall. These distributions do not establish a causal explanation.
 
+The [paired family-bootstrap analysis](expansion_uncertainty.md) found that all nine per-seed descriptive intervals include zero. The lower expanded means are observed development outcomes, not an established population-level decline or proof that one arm is superior.
+
 ## Frozen temporal diagnostic
 
 The six expanded checkpoints were evaluated without retraining on the same 24 synthetic diagnostic rows (four situations). Every checkpoint scored 0/4 on the expected 49-to-48-hour label transition, 0/4 complete boundary triplets, and 0/4 missing-receipt cases. The expanded deadline training therefore did not fix these measured weaknesses. This diagnostic has assistant-derived labels, was designed after observing development failures, and is not real held-out accuracy. Full per-run metrics are in `results/temporal_v1_156.json`; the original30/arm diagnostic remains preserved.
