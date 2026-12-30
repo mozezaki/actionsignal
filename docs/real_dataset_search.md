@@ -1,0 +1,43 @@
+# Real-data expansion audit, 30 December 2026
+
+Large synthetic expansion is paused at Daniel's request. Expand the real candidate pool first, while keeping all historical results intact. Public real messages are candidates, not automatically independent evaluation gold: old corpora may be in model pretraining, source labels differ from our policy, and thread/template duplication must be checked.
+
+## Source shortlist
+
+| Source | Evidence and role | Decision |
+|---|---|---|
+| [NUS SMS](https://github.com/kite1988/nus-sms-corpus) | Author release: 55,835 English SMS. [Paper](https://arxiv.org/abs/1112.2468) describes collection and public-domain development methodology; do not invent a CC0 license. | Downloaded pinned XML snapshot for local screening. Weak match to service notifications; potentially useful personal/work supplement. |
+| [CMU Enron](https://www.cs.cmu.edu/~enron/) | About 0.5 million real corporate emails. Official cleaned release about 1.7GB. Research distribution with privacy guidance; not a blanket MIT text license. | Next source to sample for actionable emails. Not downloaded in this audit. Old workplace domain limits generalization to contemporary phone notices. |
+| [Verified Enron Intent](https://github.com/Charlie9/enron_intent_dataset_verified) | 3,655 sentences, 1,252 positive and 2,403 negative; reviewed by one individual. Repository declares MIT. | Auxiliary action-detection resource, not urgency gold. Sentence fragments omit dates/context. Overlaps Enron and must not be counted as an independent source. |
+| [Sappelli email annotations](https://cs.ru.nl/~msappelli/data/) | Enron task/intent annotations from two annotators include time sensitivity. | Potential useful annotation source; download, matching and distribution conditions still unverified. Avocado underlying emails require separate licensed access. |
+| [Now, Later, Never](https://empushy.github.io/momm22/) | Real app notifications collected over 550 days; multi-label urgency annotations with at least three workers. | Closest related work. Downloadable corpus not verified. Our labels are not the same. |
+
+The push-notification study already examines augmentation, time expressions and delivery date. Our contribution must be supported by matched bilingual contrast experiments and explicit missing-context/action policy evaluation, not a claim to invent urgency classification or time features.
+
+No free, usable native Hebrew notification corpus has been verified in this search. Translated English messages must not be described as naturally received Hebrew data. NotifAI is synthetic. Public email-priority datasets with GPT-generated labels do not solve the human-evaluation requirement.
+
+## Reproducible NUS screening
+
+Snapshot revision: `bf0a365170d324e61e4025edf363d400f1edd1a6`.
+ZIP SHA-256: `bf73d77fce35c703dab21826cd2c1698205358c2c25b2d43da1f08671b825bdc`.
+Raw and sampled text stay under ignored `data/external/nus_real_audit_v1/`.
+
+Run `python src/audit_nus_real.py` against the cached ZIP and source manifest. The importer refuses to overwrite prior screening output. It excludes India and unknown country metadata, deduplicates normalized text, enriches action/time keyword matches, samples with seed42, and caps each contributor at20 sampled messages. These are retrieval controls, never automatic labels. Country metadata describes the contributor; it does not prove the origin or subject matter of each message.
+
+- 55,835 raw messages.
+- 9,638 excluded by country/missing-country or empty-text gate.
+- 5,344 exact normalized duplicates removed from the remaining pool.
+- 40,853 unique eligible candidates:356 action-and-time keyword matches,1,251 action-only matches,39,246 others.
+- 488 selected across80 contributors:288 action-and-time,150 action-only,50 other. The planned500 was not reached because the contributor cap prevented filling the300-row first stratum. No replacement with repetitive examples.
+- Zero approved urgency labels or accepted training messages. All split assignments remain unset, training is disabled and generation use is forbidden.
+
+Source message times are retained separately. They are not verified receipt timestamps and timezone interpretation is unresolved. Collection dates must never substitute for receipt dates.
+
+An assistant read30 complete sampled messages, ten randomly selected per stratum with seed73. Many were conversational fragments, social suggestions or acknowledgements even in keyword-enriched strata. Some contained immediate requests or work coordination. This is a qualitative suitability check, not a completed labeling round or a population relevance estimate. The source should supplement, rather than dominate, the consumer-notification evaluation. The30-row sample is saved locally as `fit_sample30.jsonl`; no human approval is claimed.
+
+## Next gates
+
+1. Sample full Enron messages for domain relevance before a large annotation investment; retain source dates without fabricating receipt-time semantics.
+2. Review candidate scope, redact remaining identifiers and group threads/templates/contributors before assigning splits. Do not force rare urgent labels.
+3. Keep AI annotations explicitly provisional. Final human-reviewed evaluation remains an outstanding requirement.
+4. Resume matched synthetic expansion only after real coverage and source limitations have been assessed. No evaluation text or paraphrase may enter generation prompts.
