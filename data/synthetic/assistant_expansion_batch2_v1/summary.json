@@ -1,0 +1,59 @@
+{
+  "rows": 60,
+  "accepted_training_rows": 60,
+  "human_approved": 0,
+  "reviewer_type": "ai",
+  "balance": {
+    "general": {
+      "label": {
+        "urgent": 10,
+        "non_urgent": 10,
+        "unclear": 10
+      },
+      "language": {
+        "he": 15,
+        "en": 15
+      },
+      "domain": {
+        "payments": 6,
+        "appointments": 6,
+        "deliveries_services": 6,
+        "administration": 6,
+        "personal_work": 6
+      }
+    },
+    "targeted": {
+      "label": {
+        "urgent": 10,
+        "non_urgent": 10,
+        "unclear": 10
+      },
+      "language": {
+        "he": 15,
+        "en": 15
+      },
+      "domain": {
+        "payments": 6,
+        "appointments": 6,
+        "deliveries_services": 6,
+        "administration": 6,
+        "personal_work": 6
+      }
+    }
+  },
+  "cumulative_new_accepted_training_rows": 132,
+  "exact_duplicate_bodies": 0,
+  "cross_family_dice085_flags": 0,
+  "specification_sha256": "a7721960016d44acb954d26b59e35b956d6846b23a2af835fcaed126f3dab93f",
+  "candidate_sha256": "cfb92fdf5d21f2b33a35633c0c465ffbef5712e7013a62f8184ec027aa861f08",
+  "reviewed_sha256": "7d3aa31519be5c74be407d01ef1d67a9142c733ab268e623455f9be440c212ef",
+  "decisions_sha256": "fd3a8a3e49dde831c6ff73b13f6f0b9efa266c38be8e4ca2c251ca0de7f0e703",
+  "limitations": [
+    "Assistant-authored and non-blind assistant self-review, not independent human gold.",
+    "No API generation log or reproducible model revision/seed is claimed.",
+    "Automated near-duplicate checks do not establish semantic independence.",
+    "Targeted triples mainly contrast required action, resolution and missing timing; not a comprehensive temporal benchmark.",
+    "General grouping IDs are allocation buckets, not proof of shared semantic families.",
+    "No real-message text was loaded by this generator; all real evaluation stays separate."
+  ]
+}

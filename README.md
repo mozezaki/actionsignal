@@ -1,50 +1,66 @@
 # ActionSignal — Notification Urgency Classification
 
-**Final completion deadline: 9 January 2027.** See the [working checklist](docs/ActionSignal_Final_Checklist.md), [source/model decisions](docs/final_sources_and_models.md), and [pipeline start commands](docs/final_pipeline_start.md).
+Can matched synthetic action/deadline contrasts improve urgency classification on real Hebrew and English notifications?
 
-**30 December progress:** downloaded 10,800 public synthetic notifications and quarantined 8,450 unique English-script candidates (zero approved urgency labels). Prepared 2,400 balanced generation specifications, not generated messages. Selected pinned GLiClass Multilang Mini and Qwen3-4B-Instruct-2507 checkpoints; training is pending. Private real-message review is underway. Historical midterm evidence follows.
+**Deadline: 9 January 2027. Current phase: development experiments and data expansion. No independent final-test result exists.**
 
-Can targeted synthetic training improve urgency classification on real Hebrew and English notifications?
-
-**Midterm status — 20 December 2026:** implemented and trained a linear baseline, ran two local Qwen prompts, reviewed additional real/synthetic messages, and measured three development comparisons. **Targeted training has not shown a consistent advantage. No independent test result exists.**
-
-Labels are **urgent / non_urgent / unclear**. Judge required action and timing at receipt, not the subject. Urgent means required within48h or explicitly now/ASAP. Optional or resolved notices are non-urgent. Missing necessary context is unclear. The project now covers payment, appointment, delivery and administrative notices; it no longer predicts nine finance categories.
+Input: subject, message and a genuine receipt timestamp where available. Output: **urgent / non_urgent / unclear**. Required action within 48 hours or explicitly now/ASAP is urgent. Optional, completed or clearly later action is non-urgent. Insufficient action/timing context is unclear. Same-day cancellations without explicit action remain a pending policy decision.
 
 ## Start here
 
-- [Public presentation PDF](presentation/Public_Midterm.pdf) · [editable PPTX](presentation/Public_Midterm.pptx)
-- [15-minute preparation checklist](docs/presentation_checklist.md)
-- [Measured results](results/README.md) · [machine-readable metrics](results/summary.json)
-- [Experiment and completion plan](docs/experiment.md)
-- [Label policy](docs/label_policy.md) · [three-paper comparison](docs/related_work.md)
-- [Data and provenance](data/README.md) · [running the code](docs/reproduction.md)
+- [Working final checklist](docs/ActionSignal_Final_Checklist.md)
+- [Current synthetic inventory](results/new_synthetic_inventory.json)
+- [Matched model comparison](docs/reviewed_pilot_model_comparison.md)
+- [Extraction + policy comparison](docs/extraction_development_ablation.md)
+- [Receipt-time ablation](docs/receipt_masking_development_ablation.md)
+- [Real-source audit](docs/real_dataset_search.md) and [human-review preparation](docs/fresh_public_human_review.md)
+- [Final-presentation evidence draft](docs/final_evidence_draft.md)
 
-## Current evidence
+## Current evidence — 30 December 2026
 
 | Material | Count | Status |
 |---|---:|---|
-| Original synthetic arms | 90 + 90 | AI-reviewed; later human sample18 |
-| New realistic synthetic arms | 15 + 15 | All30 reviewed and policy-adjudicated |
-| Real development | 15 + 21 = 36 | Reviewed, already seen, six urgent examples total |
-| Reserved real candidates | 9 | Not evaluated; labels/split still to validate |
+| New synthetic training messages | 132 | AI self-reviewed; 66/arm; target 2,400 |
+| Seen real development messages | 36 | 6 urgent, 19 non-urgent, 11 unclear; reused development data |
+| Additional human decisions | 38 | 36 non-urgent, 1 urgent, 1 unclear; pending group audit |
+| Public real provisional AI labels | 157 | Development only; no human gold claim |
+| Fresh real candidates | 60 | Awaiting human decisions; reserved from further development review |
+| Earlier private reserved candidates | 9 | Not evaluated; labels/split still to validate |
 
-Original15: general90 macro-F1 **.555**, targeted90 **.302**. Additional21: **.411 vs .324**; revised Qwen **.400**. Combined36 with new reviewed15/arm: **.432 vs .344**. These are separate experiments, not interchangeable headline scores.
+The historical 210 synthetic rows are separate. The 10,800 imported NotifAI rows are synthetic source material, not real data or approved urgency labels. Generation specifications do not count as generated messages. Public-source dates are not silently treated as receipt times.
 
-![Class distribution and text lengths](figures/data_eda.png)
+## Matched training pilot
 
-Class imbalance, short synthetic text, missing original receipt times and unclear-label errors explain why this remains exploratory. Real messages and raw model logs are private. Only synthetic data and aggregate evidence are published; the public slides omit private excerpts.
+These runs used **only the first 60 new synthetic messages: 30 per arm**, evaluated on the same 36 previously seen real messages. They were not retrained on the current 132-row inventory.
 
-## Quick integrity check
+| Model | General macro-F1 | Targeted macro-F1 |
+|---|---:|---:|
+| Character TF-IDF + logistic regression | 0.433 | 0.368 |
+| Full-weight fine-tuned GLiClass | 0.496 | 0.535 |
+
+GLiClass reports means across seeds 42/123/2026 (sample SD 0.044/0.046). All six checkpoints reloaded successfully. The TF-IDF solver produced identical scores across seeds. **Targeted training helped GLiClass but hurt TF-IDF in this small pilot; no universal benefit is claimed.**
+
+Separate Qwen3-4B experiments on the same development rows: zero-shot macro-F1 0.330, three-shot 0.610, extraction-plus-policy 0.642. The extraction-versus-three-shot bootstrap interval includes zero; extraction also produced three invalid outputs. These prompt experiments do not use the same training procedure as the matched arms.
+
+Hiding receipt time in the three targeted GLiClass checkpoints reduced mean macro-F1 from 0.535 to 0.507. This is input sensitivity, not proof of correct date arithmetic. All results remain exploratory development evidence.
+
+## Data quality and reproducibility
+
+Each accepted new row records its source method, review decision, literal evidence and AI attribution. Authoring and review are not independent. The new batches have matched class/language/domain counts between arms; cumulative domains are not yet equally represented. The local-generation trial and its repairs are preserved separately from assistant-authored batches.
 
 ```bash
 python -m unittest discover -s tests -v
-python src/check_public_artifacts.py
+python src/audit_new_synthetic_inventory.py
 ```
 
-For training and optional Ollama evaluation, follow [reproduction instructions](docs/reproduction.md). Private evaluation text is not distributed, so exact external reproduction of the private scores is limited.
+Model configuration and pinned revisions: [config/final_models.json](config/final_models.json). See the linked experiment documents for commands and hashes. The latest Python suite has 113 passing tests, plus fixture-based review-page JavaScript checks. Private source text, per-message predictions and checkpoint files are not distributed; external reproduction of private scores is therefore limited.
 
-## Next milestone
+## Before final submission
 
-Validate and lock a new unseen evaluation set, finish synthetic review, compare equal-size arms, train/fine-tune the chosen final classifier, and evaluate once. Working dates and fallbacks are in the experiment plan. The midterm package is frozen for rehearsal.
+Complete the reviewed training expansion, obtain more human-labeled urgent/unclear real examples, resolve the policy edge case, audit source/template groups, freeze a final test and run the predeclared comparisons. The current 16-slide English/PDF draft and Hebrew notes explicitly show these gaps; they are not the final submission package.
 
-Obsolete nine-class prototype files, Indian/public SMS import artifacts, old notebooks and stale plans were removed from the current tree. Earlier work remains in Git history. See [changelog](CHANGELOG.md).
+## Historical midterm
+
+Earlier results and files are retained, not replaced by newer scores: [public PDF](presentation/Public_Midterm.pdf), [PPTX](presentation/Public_Midterm.pptx), [historical results](results/README.md), [original reproduction guide](docs/reproduction.md), [related work](docs/related_work.md), and [changelog](CHANGELOG.md). Historical experiment freezes do not apply to the active final phase.
+
+Real-message bodies stay private. Only explicitly reviewed synthetic material, public-source annotation metadata and aggregate evidence are published. Do not upload the entire local research workspace.

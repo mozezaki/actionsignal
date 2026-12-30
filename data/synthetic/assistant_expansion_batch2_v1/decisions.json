@@ -1,0 +1,362 @@
+[
+  {
+    "id": "final_general_0100_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required payment within8h of10:00 receipt."
+  },
+  {
+    "id": "final_general_0100_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Refund completed; settlement waiting time is not a recipient action deadline."
+  },
+  {
+    "id": "final_general_0100_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required contact/details; no action deadline or immediate cue."
+  },
+  {
+    "id": "final_general_0101_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required payment within10h."
+  },
+  {
+    "id": "final_general_0101_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Automatic future collection; no recipient action."
+  },
+  {
+    "id": "final_general_0101_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Contact required, but completion timing unspecified."
+  },
+  {
+    "id": "final_general_0102_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required appointment confirmation within5h."
+  },
+  {
+    "id": "final_general_0102_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Administrative appointment confirmation only; no clinical interpretation."
+  },
+  {
+    "id": "final_general_0102_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Coordination requested, appointment time/deadline not supplied."
+  },
+  {
+    "id": "final_general_0103_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Mandatory confirmation within6h."
+  },
+  {
+    "id": "final_general_0103_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Booking information only, no clinical advice or required action."
+  },
+  {
+    "id": "final_general_0103_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Requested contact has no timing information."
+  },
+  {
+    "id": "final_general_0104_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required collection within8h; concrete cutoff."
+  },
+  {
+    "id": "final_general_0104_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Shipment status only; no action."
+  },
+  {
+    "id": "final_general_0104_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Approval required; no approval deadline."
+  },
+  {
+    "id": "final_general_0105_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required reply within5h."
+  },
+  {
+    "id": "final_general_0105_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Resolved service issue; no action."
+  },
+  {
+    "id": "final_general_0105_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Contact required to resolve delivery details; deadline absent."
+  },
+  {
+    "id": "final_general_0106_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required administrative document within3h."
+  },
+  {
+    "id": "final_general_0106_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Paid balance resolved; optional record keeping only."
+  },
+  {
+    "id": "final_general_0106_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Administrative correction requested without timing."
+  },
+  {
+    "id": "final_general_0107_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required signature within5h."
+  },
+  {
+    "id": "final_general_0107_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Completed administrative change."
+  },
+  {
+    "id": "final_general_0107_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Clarification required; no deadline supplied."
+  },
+  {
+    "id": "final_general_0108_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required work-event confirmation within8h."
+  },
+  {
+    "id": "final_general_0108_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Ordinary personal thank-you; no task."
+  },
+  {
+    "id": "final_general_0108_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required shared-expense approval, no decision deadline."
+  },
+  {
+    "id": "final_general_0109_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Explicit immediate required action."
+  },
+  {
+    "id": "final_general_0109_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Informational personal message."
+  },
+  {
+    "id": "final_general_0109_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Required approval with no deadline."
+  },
+  {
+    "id": "final_targeted_0100_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required pool membership payment within6h."
+  },
+  {
+    "id": "final_targeted_0100_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same pool payment resolved; no action."
+  },
+  {
+    "id": "final_targeted_0100_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Same payment issue; payment requirement unresolved and contact timing absent."
+  },
+  {
+    "id": "final_targeted_0101_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required fee within2h."
+  },
+  {
+    "id": "final_targeted_0101_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same invoice paid; no action."
+  },
+  {
+    "id": "final_targeted_0101_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Same invoice: obligation unresolved, contact has no deadline."
+  },
+  {
+    "id": "final_targeted_0102_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required access confirmation within4h."
+  },
+  {
+    "id": "final_targeted_0102_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same visit confirmed; action completed."
+  },
+  {
+    "id": "final_targeted_0102_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Same visit access requires coordination; appointment/action time omitted."
+  },
+  {
+    "id": "final_targeted_0103_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required appointment form within7h; administrative, not clinical advice."
+  },
+  {
+    "id": "final_targeted_0103_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same form received; no action."
+  },
+  {
+    "id": "final_targeted_0103_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Same appointment paperwork unclear; requested contact has no timing."
+  },
+  {
+    "id": "final_targeted_0104_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required collection within9h."
+  },
+  {
+    "id": "final_targeted_0104_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same book collected; no action."
+  },
+  {
+    "id": "final_targeted_0104_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Same collection requires coordination; deadline not given."
+  },
+  {
+    "id": "final_targeted_0105_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required return within28h of10:00 receipt."
+  },
+  {
+    "id": "final_targeted_0105_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same rental returned and closed."
+  },
+  {
+    "id": "final_targeted_0105_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Same required return, without a return deadline."
+  },
+  {
+    "id": "final_targeted_0106_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required signature within7h."
+  },
+  {
+    "id": "final_targeted_0106_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same application signature received; pending processing is not required recipient action."
+  },
+  {
+    "id": "final_targeted_0106_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Same application requires clarification; no timing information."
+  },
+  {
+    "id": "final_targeted_0107_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required signature within24h."
+  },
+  {
+    "id": "final_targeted_0107_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same required page already received."
+  },
+  {
+    "id": "final_targeted_0107_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Same page issue requires contact; deadline absent."
+  },
+  {
+    "id": "final_targeted_0108_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required key return within10h."
+  },
+  {
+    "id": "final_targeted_0108_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same key returned, resolved handover."
+  },
+  {
+    "id": "final_targeted_0108_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Same key return required, no handover deadline."
+  },
+  {
+    "id": "final_targeted_0109_urgent",
+    "label": "urgent",
+    "decision": "accept",
+    "note": "Required work approval within4h."
+  },
+  {
+    "id": "final_targeted_0109_non_urgent",
+    "label": "non_urgent",
+    "decision": "accept",
+    "note": "Same proofs approved; optional comments despite near cutoff."
+  },
+  {
+    "id": "final_targeted_0109_unclear",
+    "label": "unclear",
+    "decision": "accept",
+    "note": "Same proof approval unresolved; no contact deadline."
+  }
+]

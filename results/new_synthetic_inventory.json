@@ -1,0 +1,71 @@
+{
+  "new_accepted_training_rows": 132,
+  "target": 2400,
+  "remaining": 2268,
+  "human_approved": 0,
+  "batches": [
+    {
+      "name": "final_assistant_reviewed_v1",
+      "rows": 60,
+      "sha256": "2f38f830108772daef160c5afea548749853bc35ff73138758c1bc3125ecaedd"
+    },
+    {
+      "name": "briefed_reviewed_v1",
+      "rows": 12,
+      "sha256": "421fd0275672e9ac08179eb7255e5636e02fad20fe38c77951c05aeeed834c80"
+    },
+    {
+      "name": "assistant_expansion_batch2_v1",
+      "rows": 60,
+      "sha256": "7d3aa31519be5c74be407d01ef1d67a9142c733ab268e623455f9be440c212ef"
+    }
+  ],
+  "arms": {
+    "general": {
+      "label": {
+        "urgent": 22,
+        "non_urgent": 22,
+        "unclear": 22
+      },
+      "language": {
+        "he": 33,
+        "en": 33
+      },
+      "domain": {
+        "payments": 15,
+        "appointments": 15,
+        "deliveries_services": 12,
+        "administration": 12,
+        "personal_work": 12
+      }
+    },
+    "targeted": {
+      "label": {
+        "urgent": 22,
+        "non_urgent": 22,
+        "unclear": 22
+      },
+      "language": {
+        "he": 33,
+        "en": 33
+      },
+      "domain": {
+        "payments": 15,
+        "appointments": 15,
+        "deliveries_services": 12,
+        "administration": 12,
+        "personal_work": 12
+      }
+    }
+  },
+  "historical210_included": false,
+  "public_synthetic_imports_included": false,
+  "final_test_used": false,
+  "latest_completed_model_pilot_training_rows": 60,
+  "limitations": [
+    "AI self-review, not independent human gold.",
+    "Matched arm distributions do not establish scenario independence.",
+    "Generation methods differ by batch; retain matched method strata.",
+    "Cumulative domains are not yet equal because the12-row trial covers only two domains."
+  ]
+}
