@@ -53,7 +53,7 @@ python -m unittest discover -s tests -v
 python src/audit_new_synthetic_inventory.py
 ```
 
-Model configuration and pinned revisions: [config/final_models.json](config/final_models.json). See the linked experiment documents for commands and hashes. The latest Python suite has 118 passing tests, plus fixture-based review-page JavaScript checks. Private source text, per-message predictions and checkpoint files are not distributed; external reproduction of private scores is therefore limited.
+Model configuration and pinned revisions: [config/final_models.json](config/final_models.json). See the linked experiment documents for commands and hashes. The latest Python suite has 121 passing tests, plus fixture-based review-page JavaScript checks. Private source text, per-message predictions and checkpoint files are not distributed; external reproduction of private scores is therefore limited.
 
 ## Deadline diagnostic
 

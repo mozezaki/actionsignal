@@ -1,5 +1,7 @@
 # Real-source follow-up, 30 December 2026
 
+Current update:all112 selected annotation IDs now match message rows in the maintainer's SQL release. A conservative newer-CMU cross-check yields53 eligible ID matches,45 changed bodies and8 seen/reserved-mailbox cases; zero fresh evaluation candidates passed every gate. See [the matching audit](sappelli_message_matching.md). Earlier mapping-pending notes below describe the initial intake.
+
 ## Useful new annotation lead: Sappelli et al.
 
 The [researchers' source page](https://cs.ru.nl/~msappelli/data/) provides two annotators' Enron email act, response expectation, task count and task time-sensitivity annotations. These use a different taxonomy from ActionSignal. The [paper](https://doi.org/10.1016/j.ins.2016.03.002) is relevant prior work on intent/task-based email prioritization.

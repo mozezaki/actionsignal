@@ -1,0 +1,35 @@
+{
+  "stage": "automated_cross_release_and_overlap_screen",
+  "source_candidate_rows": 112,
+  "source_ids_with_eligible_cmu_copies": 53,
+  "review_candidates": 0,
+  "reserved_cmu_copy_ids": 0,
+  "counts": {
+    "members_seen": 314027,
+    "matching_archive_copies": 57,
+    "oversize_members_skipped": 45,
+    "matching_copies_outside_parser_scope": 4,
+    "truncated_member": 1,
+    "no_eligible_cmu_copy_in_incomplete_prefix": 59,
+    "seen_or_reserved_mailbox": 8,
+    "cross_release_body_difference": 45
+  },
+  "redactions": {},
+  "cmu_prefix_sha256": "7bcfb407e3bc32628698f14beff2b2131ffaa54c3633ed306a1b9a333f79b212",
+  "cmu_archive_complete": false,
+  "sql_candidate_sha256": "f20847683d38ab46f66373ec4fe4151911260d7b825bf9b960875dd250d318af",
+  "runner_sha256": "0cfe431dc0e93d7ac23f01189b1a3e6acd1b23df3e3ffe2e83dab13cdee8a5c9",
+  "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "accepted_urgency_labels": 0,
+  "human_approved": 0,
+  "receipt_times_verified": 0,
+  "limitations": [
+    "Exact Message-ID plus normalized body agreement is not a semantic suitability judgment.",
+    "Only the cached CMU prefix is searched; absence does not establish deletion or invalidity.",
+    "All matching eligible-copy mailboxes are compared to known exposed/reserved mailboxes; missing copies may hide further links.",
+    "Automated subject/body similarity is conservative but can miss semantic family overlap.",
+    "Original nine private holdout bodies were not read; final split independence remains unverified.",
+    "Automatic redaction does not clear names or all identifiers; manual privacy review required.",
+    "Source immediate-reply annotations never become ActionSignal urgency labels."
+  ]
+}

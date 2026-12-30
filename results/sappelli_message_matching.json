@@ -1,0 +1,26 @@
+{
+  "stage": "exact_source_mid_lookup_no_semantic_labeling",
+  "source_url": "https://www.ah-ruhe.de/pub/R/data/enron-mysqldump_v5.sql.gz",
+  "sql_sha256": "5e815af345a3207140c20ed010c1c0e89d739fa8173ab616268c47a438f54f6a",
+  "annotation_sha256": "2b90354a06295510ff69b6184fb9e4ea718b45257f18bf0b1499b17ee868a0b9",
+  "candidate_sha256": "f20847683d38ab46f66373ec4fe4151911260d7b825bf9b960875dd250d318af",
+  "runner_sha256": "ca851a2435c245e91b7031585594bb613bd2a47f80a9868069a67251c98f1b21",
+  "message_rows_scanned": 252759,
+  "message_insert_blocks": 529,
+  "selected_annotation_ids": 112,
+  "matched_ids": 112,
+  "missing_ids": [],
+  "unique_normalized_bodies": 112,
+  "body_length_min": 26,
+  "body_length_max": 7496,
+  "accepted_urgency_labels": 0,
+  "verified_receipt_timestamps": 0,
+  "human_approved": 0,
+  "limitations": [
+    "Exact IDs in the researcher-specified MySQL release; not a new independent Enron source.",
+    "No semantic scope review, privacy approval or evaluation independence established.",
+    "Immediate reply source annotations are retrieval hints, never automatic urgent labels.",
+    "Naive source datetime strings cannot establish receipt time or timezone.",
+    "Source identifiers and complete message text stay local; public output contains aggregates only."
+  ]
+}
