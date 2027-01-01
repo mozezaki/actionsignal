@@ -24,6 +24,7 @@ The branches are separate experimental systems, not an ensemble. TF-IDF and GLiC
 - [Recorded synthetic input/output and failure cases](docs/recorded_prediction_examples.md): all 24 cases and seven system/checkpoint outputs, with no private messages
 - [Updated real-evaluation readiness](docs/real_evaluation_readiness_update_20270101.md): potential exposure links and remaining class-coverage gaps
 - [Current split-group audit](docs/real_split_group_audit_20270101.md): 268 conservative groups; one possible reserved overlap held for review
+- [New 594-message AI-reference comparison](docs/expanded_ai_agreement_results.md): all twelve runs complete; exploratory agreement, not independent human-gold accuracy
 
 ## Current evidence - 1 January 2027
 
@@ -49,6 +50,10 @@ The historical 210 synthetic rows are separate. The 10,800 imported NotifAI rows
 [Simulated receipt-context protocol](docs/simulated_receipt_context_protocol.md): hypothetical timing must be stored separately and disclosed as augmentation, never as verified real metadata. No simulated dates have been added to the real inventory.
 
 ## Latest matched development comparison
+
+A separate larger **AI-reference agreement** analysis now uses 594 fully assistant-labeled development messages in 135 groups (87 urgent / 280 non-urgent / 227 unclear). It excludes the three reviewed members of the group linked to a reserved candidate. All twelve systems reproduced their old control predictions. Mean macro-F1 agreement is **0.226 / 0.199 for TF-IDF** and **0.345 / 0.361 for GLiClass** (general / targeted). GLiClass's targeted effect varies by seed; its 384-token input limit truncates 122 messages. These are historical English, enriched, AI-labeled references; no independent human-gold performance or overall reliable gain is established. [Protocol, every seed and paired intervals](docs/expanded_ai_agreement_results.md).
+
+The historical comparison below remains unchanged and uses a different reference set:
 
 All six full-weight GLiClass runs and six TF-IDF fits completed on 1,200 training rows per arm, evaluated on the same 36 development messages.
 

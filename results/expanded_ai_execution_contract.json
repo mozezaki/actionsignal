@@ -1,0 +1,9 @@
+{
+  "stage": "expanded_development_ai_reference_agreement",
+  "final_test": false,
+  "independent_human_gold": false,
+  "plan_sha256": "f66112cfd22dea5c99f64820bee2b18c7907023f94728327c2f424bb3cbd387c",
+  "runner_sha256": "890fb78ceca1835cf1f3162fe5f85921928f3257eb861306dcd263f664a9bdc1",
+  "reference_sha256": "ea1f3a7f6739f79df92c2b3edba72fad7f89f72d8bcd94e4dc0193c7d04aaf1c",
+  "allow_ai_reference_agreement": true
+}

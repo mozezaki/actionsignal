@@ -1,0 +1,3385 @@
+{
+  "stage": "expanded_development_ai_reference_agreement",
+  "final_test": false,
+  "independent_human_gold": false,
+  "reference_rows": 594,
+  "reference_labels": {
+    "unclear": 227,
+    "non_urgent": 280,
+    "urgent": 87
+  },
+  "reference_sources": {
+    "user_supplied_enron_csv": 366,
+    "NUS English 2015 XML": 228
+  },
+  "comparison_groups": 135,
+  "label_order": [
+    "urgent",
+    "non_urgent",
+    "unclear",
+    "invalid"
+  ],
+  "runs": [
+    {
+      "model": "tfidf",
+      "arm": "general",
+      "seed": 42,
+      "rows": 594,
+      "agreement_macro_f1": 0.2263541383916929,
+      "agreement_accuracy": 0.39225589225589225,
+      "per_class": {
+        "urgent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.5238095238095238,
+          "recall": 0.07857142857142857,
+          "f1-score": 0.13664596273291926,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.38294010889292196,
+          "recall": 0.9295154185022027,
+          "f1-score": 0.5424164524421594,
+          "support": 227.0
+        },
+        "accuracy": 0.39225589225589225,
+        "macro avg": {
+          "precision": 0.30224987756748195,
+          "recall": 0.3360289490245438,
+          "f1-score": 0.2263541383916929,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.3932560124332659,
+          "recall": 0.39225589225589225,
+          "f1-score": 0.27169933378718447,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          4,
+          83,
+          0
+        ],
+        [
+          1,
+          22,
+          257,
+          0
+        ],
+        [
+          0,
+          16,
+          211,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.0006141621236899485,
+      "inference_seconds": 0.3648123014718294,
+      "peak_allocated_bytes": 0,
+      "truncated_rows": 0,
+      "historical_control_reproduced": true,
+      "fit_seconds": 0.36017900006845593,
+      "source_slices": {
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.18412698412698414,
+          "agreement_accuracy": 0.3815789473684211,
+          "per_class": {
+            "urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.3815789473684211,
+              "recall": 1.0,
+              "f1-score": 0.5523809523809524,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              28,
+              0
+            ],
+            [
+              0,
+              0,
+              113,
+              0
+            ],
+            [
+              0,
+              0,
+              87,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.24872115493918381,
+          "agreement_accuracy": 0.3989071038251366,
+          "per_class": {
+            "urgent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.5238095238095238,
+              "recall": 0.1317365269461078,
+              "f1-score": 0.21052631578947367,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.38390092879256965,
+              "recall": 0.8857142857142857,
+              "f1-score": 0.5356371490280778,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              4,
+              55,
+              0
+            ],
+            [
+              1,
+              22,
+              144,
+              0
+            ],
+            [
+              0,
+              16,
+              124,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "truncation_slices": {
+        "False": {
+          "rows": 594,
+          "agreement_macro_f1": 0.2263541383916929,
+          "agreement_accuracy": 0.39225589225589225,
+          "per_class": {
+            "urgent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 87
+            },
+            "non_urgent": {
+              "precision": 0.5238095238095238,
+              "recall": 0.07857142857142857,
+              "f1-score": 0.13664596273291926,
+              "support": 280
+            },
+            "unclear": {
+              "precision": 0.38294010889292196,
+              "recall": 0.9295154185022027,
+              "f1-score": 0.5424164524421594,
+              "support": 227
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              4,
+              83,
+              0
+            ],
+            [
+              1,
+              22,
+              257,
+              0
+            ],
+            [
+              0,
+              16,
+              211,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "manifest_sha256": "1494bc9d1d391b8cabf452da5d119be62c8ee59868db661b41a36ec42a8a909a",
+      "prediction_sha256": "7d7a8c796573e84340dad2a9f3af028b09c696ec68ac98609fd2b2eb0874b637",
+      "metrics_sha256": "6961db6d098a0eb95762be043d892a06edc683d1c140cabec0ed57299e184c00"
+    },
+    {
+      "model": "tfidf",
+      "arm": "general",
+      "seed": 123,
+      "rows": 594,
+      "agreement_macro_f1": 0.2263541383916929,
+      "agreement_accuracy": 0.39225589225589225,
+      "per_class": {
+        "urgent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.5238095238095238,
+          "recall": 0.07857142857142857,
+          "f1-score": 0.13664596273291926,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.38294010889292196,
+          "recall": 0.9295154185022027,
+          "f1-score": 0.5424164524421594,
+          "support": 227.0
+        },
+        "accuracy": 0.39225589225589225,
+        "macro avg": {
+          "precision": 0.30224987756748195,
+          "recall": 0.3360289490245438,
+          "f1-score": 0.2263541383916929,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.3932560124332659,
+          "recall": 0.39225589225589225,
+          "f1-score": 0.27169933378718447,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          4,
+          83,
+          0
+        ],
+        [
+          1,
+          22,
+          257,
+          0
+        ],
+        [
+          0,
+          16,
+          211,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.0006291035344033982,
+      "inference_seconds": 0.3736874994356185,
+      "peak_allocated_bytes": 0,
+      "truncated_rows": 0,
+      "historical_control_reproduced": true,
+      "fit_seconds": 0.329032399924472,
+      "source_slices": {
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.18412698412698414,
+          "agreement_accuracy": 0.3815789473684211,
+          "per_class": {
+            "urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.3815789473684211,
+              "recall": 1.0,
+              "f1-score": 0.5523809523809524,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              28,
+              0
+            ],
+            [
+              0,
+              0,
+              113,
+              0
+            ],
+            [
+              0,
+              0,
+              87,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.24872115493918381,
+          "agreement_accuracy": 0.3989071038251366,
+          "per_class": {
+            "urgent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.5238095238095238,
+              "recall": 0.1317365269461078,
+              "f1-score": 0.21052631578947367,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.38390092879256965,
+              "recall": 0.8857142857142857,
+              "f1-score": 0.5356371490280778,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              4,
+              55,
+              0
+            ],
+            [
+              1,
+              22,
+              144,
+              0
+            ],
+            [
+              0,
+              16,
+              124,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "truncation_slices": {
+        "False": {
+          "rows": 594,
+          "agreement_macro_f1": 0.2263541383916929,
+          "agreement_accuracy": 0.39225589225589225,
+          "per_class": {
+            "urgent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 87
+            },
+            "non_urgent": {
+              "precision": 0.5238095238095238,
+              "recall": 0.07857142857142857,
+              "f1-score": 0.13664596273291926,
+              "support": 280
+            },
+            "unclear": {
+              "precision": 0.38294010889292196,
+              "recall": 0.9295154185022027,
+              "f1-score": 0.5424164524421594,
+              "support": 227
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              4,
+              83,
+              0
+            ],
+            [
+              1,
+              22,
+              257,
+              0
+            ],
+            [
+              0,
+              16,
+              211,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "manifest_sha256": "6059f9a70c8c9f7b650ba4ff9581655a6ed0a4c9b475a32fd865c0df9adfc4c0",
+      "prediction_sha256": "c34e550cd2e57fa7ee399345b2aee70ad3bae2d6710c57ce56a23338fc59f42e",
+      "metrics_sha256": "873647d147cecf70440f5fa2433db08a2bc26d28cc633e3dc9d2b81b12950381"
+    },
+    {
+      "model": "tfidf",
+      "arm": "general",
+      "seed": 2026,
+      "rows": 594,
+      "agreement_macro_f1": 0.2263541383916929,
+      "agreement_accuracy": 0.39225589225589225,
+      "per_class": {
+        "urgent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.5238095238095238,
+          "recall": 0.07857142857142857,
+          "f1-score": 0.13664596273291926,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.38294010889292196,
+          "recall": 0.9295154185022027,
+          "f1-score": 0.5424164524421594,
+          "support": 227.0
+        },
+        "accuracy": 0.39225589225589225,
+        "macro avg": {
+          "precision": 0.30224987756748195,
+          "recall": 0.3360289490245438,
+          "f1-score": 0.2263541383916929,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.3932560124332659,
+          "recall": 0.39225589225589225,
+          "f1-score": 0.27169933378718447,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          4,
+          83,
+          0
+        ],
+        [
+          1,
+          22,
+          257,
+          0
+        ],
+        [
+          0,
+          16,
+          211,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.0006375973079955638,
+      "inference_seconds": 0.3787328009493649,
+      "peak_allocated_bytes": 0,
+      "truncated_rows": 0,
+      "historical_control_reproduced": true,
+      "fit_seconds": 0.33325639995746315,
+      "source_slices": {
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.18412698412698414,
+          "agreement_accuracy": 0.3815789473684211,
+          "per_class": {
+            "urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.3815789473684211,
+              "recall": 1.0,
+              "f1-score": 0.5523809523809524,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              28,
+              0
+            ],
+            [
+              0,
+              0,
+              113,
+              0
+            ],
+            [
+              0,
+              0,
+              87,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.24872115493918381,
+          "agreement_accuracy": 0.3989071038251366,
+          "per_class": {
+            "urgent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.5238095238095238,
+              "recall": 0.1317365269461078,
+              "f1-score": 0.21052631578947367,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.38390092879256965,
+              "recall": 0.8857142857142857,
+              "f1-score": 0.5356371490280778,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              4,
+              55,
+              0
+            ],
+            [
+              1,
+              22,
+              144,
+              0
+            ],
+            [
+              0,
+              16,
+              124,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "truncation_slices": {
+        "False": {
+          "rows": 594,
+          "agreement_macro_f1": 0.2263541383916929,
+          "agreement_accuracy": 0.39225589225589225,
+          "per_class": {
+            "urgent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 87
+            },
+            "non_urgent": {
+              "precision": 0.5238095238095238,
+              "recall": 0.07857142857142857,
+              "f1-score": 0.13664596273291926,
+              "support": 280
+            },
+            "unclear": {
+              "precision": 0.38294010889292196,
+              "recall": 0.9295154185022027,
+              "f1-score": 0.5424164524421594,
+              "support": 227
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              4,
+              83,
+              0
+            ],
+            [
+              1,
+              22,
+              257,
+              0
+            ],
+            [
+              0,
+              16,
+              211,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "manifest_sha256": "d1da7b9ecca0703c9bda65cc6a8d4d27ebd8f223842c442e6310a7d759668fd6",
+      "prediction_sha256": "13a308b38abec8cecf06cd24f8bfa1bac05bbd870f2a4f8f5a4959c2bf204efc",
+      "metrics_sha256": "e6dcf3f298d261d55986dd1accb8ce037bac8c55462f72689eb1ea479c692425"
+    },
+    {
+      "model": "tfidf",
+      "arm": "targeted",
+      "seed": 42,
+      "rows": 594,
+      "agreement_macro_f1": 0.19944203782366712,
+      "agreement_accuracy": 0.38552188552188554,
+      "per_class": {
+        "urgent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.4666666666666667,
+          "recall": 0.025,
+          "f1-score": 0.04745762711864407,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.38341968911917096,
+          "recall": 0.9779735682819384,
+          "f1-score": 0.5508684863523573,
+          "support": 227.0
+        },
+        "accuracy": 0.38552188552188554,
+        "macro avg": {
+          "precision": 0.2833621185952792,
+          "recall": 0.3343245227606461,
+          "f1-score": 0.19944203782366712,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.36650325942208495,
+          "recall": 0.38552188552188554,
+          "f1-score": 0.2328876801266085,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          3,
+          84,
+          0
+        ],
+        [
+          0,
+          7,
+          273,
+          0
+        ],
+        [
+          0,
+          5,
+          222,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.0006235533673002664,
+      "inference_seconds": 0.3703907001763582,
+      "peak_allocated_bytes": 0,
+      "truncated_rows": 0,
+      "historical_control_reproduced": true,
+      "fit_seconds": 0.3369467998854816,
+      "source_slices": {
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.18412698412698414,
+          "agreement_accuracy": 0.3815789473684211,
+          "per_class": {
+            "urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.3815789473684211,
+              "recall": 1.0,
+              "f1-score": 0.5523809523809524,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              28,
+              0
+            ],
+            [
+              0,
+              0,
+              113,
+              0
+            ],
+            [
+              0,
+              0,
+              87,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.20894041464306232,
+          "agreement_accuracy": 0.3879781420765027,
+          "per_class": {
+            "urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.4666666666666667,
+              "recall": 0.041916167664670656,
+              "f1-score": 0.07692307692307693,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.38461538461538464,
+              "recall": 0.9642857142857143,
+              "f1-score": 0.5498981670061099,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              56,
+              0
+            ],
+            [
+              0,
+              7,
+              160,
+              0
+            ],
+            [
+              0,
+              5,
+              135,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "truncation_slices": {
+        "False": {
+          "rows": 594,
+          "agreement_macro_f1": 0.19944203782366712,
+          "agreement_accuracy": 0.38552188552188554,
+          "per_class": {
+            "urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 87
+            },
+            "non_urgent": {
+              "precision": 0.4666666666666667,
+              "recall": 0.025,
+              "f1-score": 0.04745762711864407,
+              "support": 280
+            },
+            "unclear": {
+              "precision": 0.38341968911917096,
+              "recall": 0.9779735682819384,
+              "f1-score": 0.5508684863523573,
+              "support": 227
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              84,
+              0
+            ],
+            [
+              0,
+              7,
+              273,
+              0
+            ],
+            [
+              0,
+              5,
+              222,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "manifest_sha256": "f08d9ca86d4999a182359fb3ee903c825f531ca7053113de0120d6c37f164d45",
+      "prediction_sha256": "e0e567666f35876916a5353c5482ce307dcf6aecdc77da6d6d045d611e73e636",
+      "metrics_sha256": "71bdb0128d3c4089414a08fe3a32cb9691d787d01bd4b215302fbbba20e9a44f"
+    },
+    {
+      "model": "tfidf",
+      "arm": "targeted",
+      "seed": 123,
+      "rows": 594,
+      "agreement_macro_f1": 0.19944203782366712,
+      "agreement_accuracy": 0.38552188552188554,
+      "per_class": {
+        "urgent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.4666666666666667,
+          "recall": 0.025,
+          "f1-score": 0.04745762711864407,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.38341968911917096,
+          "recall": 0.9779735682819384,
+          "f1-score": 0.5508684863523573,
+          "support": 227.0
+        },
+        "accuracy": 0.38552188552188554,
+        "macro avg": {
+          "precision": 0.2833621185952792,
+          "recall": 0.3343245227606461,
+          "f1-score": 0.19944203782366712,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.36650325942208495,
+          "recall": 0.38552188552188554,
+          "f1-score": 0.2328876801266085,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          3,
+          84,
+          0
+        ],
+        [
+          0,
+          7,
+          273,
+          0
+        ],
+        [
+          0,
+          5,
+          222,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.0006271287883547219,
+      "inference_seconds": 0.37251450028270483,
+      "peak_allocated_bytes": 0,
+      "truncated_rows": 0,
+      "historical_control_reproduced": true,
+      "fit_seconds": 0.33609430002979934,
+      "source_slices": {
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.18412698412698414,
+          "agreement_accuracy": 0.3815789473684211,
+          "per_class": {
+            "urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.3815789473684211,
+              "recall": 1.0,
+              "f1-score": 0.5523809523809524,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              28,
+              0
+            ],
+            [
+              0,
+              0,
+              113,
+              0
+            ],
+            [
+              0,
+              0,
+              87,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.20894041464306232,
+          "agreement_accuracy": 0.3879781420765027,
+          "per_class": {
+            "urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.4666666666666667,
+              "recall": 0.041916167664670656,
+              "f1-score": 0.07692307692307693,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.38461538461538464,
+              "recall": 0.9642857142857143,
+              "f1-score": 0.5498981670061099,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              56,
+              0
+            ],
+            [
+              0,
+              7,
+              160,
+              0
+            ],
+            [
+              0,
+              5,
+              135,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "truncation_slices": {
+        "False": {
+          "rows": 594,
+          "agreement_macro_f1": 0.19944203782366712,
+          "agreement_accuracy": 0.38552188552188554,
+          "per_class": {
+            "urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 87
+            },
+            "non_urgent": {
+              "precision": 0.4666666666666667,
+              "recall": 0.025,
+              "f1-score": 0.04745762711864407,
+              "support": 280
+            },
+            "unclear": {
+              "precision": 0.38341968911917096,
+              "recall": 0.9779735682819384,
+              "f1-score": 0.5508684863523573,
+              "support": 227
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              84,
+              0
+            ],
+            [
+              0,
+              7,
+              273,
+              0
+            ],
+            [
+              0,
+              5,
+              222,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "manifest_sha256": "cdf58c9a619af9ce10d7a35611d7735733172440153a92b25485573543b6be6c",
+      "prediction_sha256": "397e1e94332e3cd437a37ca5048c261c388659f124b9c6c3672f3fb95c284a45",
+      "metrics_sha256": "d4b9e507f5f648a7339155ebfbff0661f9537a89fbaae50ae7116dd43766f005"
+    },
+    {
+      "model": "tfidf",
+      "arm": "targeted",
+      "seed": 2026,
+      "rows": 594,
+      "agreement_macro_f1": 0.19944203782366712,
+      "agreement_accuracy": 0.38552188552188554,
+      "per_class": {
+        "urgent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.4666666666666667,
+          "recall": 0.025,
+          "f1-score": 0.04745762711864407,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.38341968911917096,
+          "recall": 0.9779735682819384,
+          "f1-score": 0.5508684863523573,
+          "support": 227.0
+        },
+        "accuracy": 0.38552188552188554,
+        "macro avg": {
+          "precision": 0.2833621185952792,
+          "recall": 0.3343245227606461,
+          "f1-score": 0.19944203782366712,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.36650325942208495,
+          "recall": 0.38552188552188554,
+          "f1-score": 0.2328876801266085,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          3,
+          84,
+          0
+        ],
+        [
+          0,
+          7,
+          273,
+          0
+        ],
+        [
+          0,
+          5,
+          222,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.0006236329910687174,
+      "inference_seconds": 0.37043799669481814,
+      "peak_allocated_bytes": 0,
+      "truncated_rows": 0,
+      "historical_control_reproduced": true,
+      "fit_seconds": 0.34225689992308617,
+      "source_slices": {
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.18412698412698414,
+          "agreement_accuracy": 0.3815789473684211,
+          "per_class": {
+            "urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.3815789473684211,
+              "recall": 1.0,
+              "f1-score": 0.5523809523809524,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              28,
+              0
+            ],
+            [
+              0,
+              0,
+              113,
+              0
+            ],
+            [
+              0,
+              0,
+              87,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.20894041464306232,
+          "agreement_accuracy": 0.3879781420765027,
+          "per_class": {
+            "urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.4666666666666667,
+              "recall": 0.041916167664670656,
+              "f1-score": 0.07692307692307693,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.38461538461538464,
+              "recall": 0.9642857142857143,
+              "f1-score": 0.5498981670061099,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              56,
+              0
+            ],
+            [
+              0,
+              7,
+              160,
+              0
+            ],
+            [
+              0,
+              5,
+              135,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "truncation_slices": {
+        "False": {
+          "rows": 594,
+          "agreement_macro_f1": 0.19944203782366712,
+          "agreement_accuracy": 0.38552188552188554,
+          "per_class": {
+            "urgent": {
+              "precision": 0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 87
+            },
+            "non_urgent": {
+              "precision": 0.4666666666666667,
+              "recall": 0.025,
+              "f1-score": 0.04745762711864407,
+              "support": 280
+            },
+            "unclear": {
+              "precision": 0.38341968911917096,
+              "recall": 0.9779735682819384,
+              "f1-score": 0.5508684863523573,
+              "support": 227
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              84,
+              0
+            ],
+            [
+              0,
+              7,
+              273,
+              0
+            ],
+            [
+              0,
+              5,
+              222,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "manifest_sha256": "43cb6f450702a380c50ccd52af9706a7b35b71b20581d4cc1594aba49d222e43",
+      "prediction_sha256": "de79f97d06c0a4c453622359e0509dab4497f89f8b5abec02c2f65061f566835",
+      "metrics_sha256": "c996384cc5220db1e3ac8f7ce5330d43fa2c4b7637a624d782715080772e68f3"
+    },
+    {
+      "model": "gliclass",
+      "arm": "general",
+      "seed": 42,
+      "rows": 594,
+      "agreement_macro_f1": 0.3440762066254613,
+      "agreement_accuracy": 0.39730639730639733,
+      "per_class": {
+        "urgent": {
+          "precision": 0.22535211267605634,
+          "recall": 0.367816091954023,
+          "f1-score": 0.2794759825327511,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.6923076923076923,
+          "recall": 0.12857142857142856,
+          "f1-score": 0.21686746987951808,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.42,
+          "recall": 0.7400881057268722,
+          "f1-score": 0.5358851674641149,
+          "support": 227.0
+        },
+        "accuracy": 0.39730639730639733,
+        "macro avg": {
+          "precision": 0.44588660166124955,
+          "recall": 0.4121585420841079,
+          "f1-score": 0.3440762066254613,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.5198514943585366,
+          "recall": 0.39730639730639733,
+          "f1-score": 0.3479515741767146,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          32,
+          0,
+          55,
+          0
+        ],
+        [
+          67,
+          36,
+          177,
+          0
+        ],
+        [
+          43,
+          16,
+          168,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.014582853873263454,
+      "inference_seconds": 8.662215200718492,
+      "peak_allocated_bytes": 1202812928,
+      "truncated_rows": 122,
+      "historical_control_reproduced": true,
+      "fit_seconds": null,
+      "source_slices": {
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.2796713329275715,
+          "agreement_accuracy": 0.40789473684210525,
+          "per_class": {
+            "urgent": {
+              "precision": 0.12,
+              "recall": 0.10714285714285714,
+              "f1-score": 0.11320754716981132,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0.8181818181818182,
+              "recall": 0.07964601769911504,
+              "f1-score": 0.14516129032258066,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.421875,
+              "recall": 0.9310344827586207,
+              "f1-score": 0.5806451612903226,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              3,
+              0,
+              25,
+              0
+            ],
+            [
+              18,
+              9,
+              86,
+              0
+            ],
+            [
+              4,
+              2,
+              81,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.36305361305361306,
+          "agreement_accuracy": 0.3907103825136612,
+          "per_class": {
+            "urgent": {
+              "precision": 0.24786324786324787,
+              "recall": 0.4915254237288136,
+              "f1-score": 0.32954545454545453,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.6585365853658537,
+              "recall": 0.16167664670658682,
+              "f1-score": 0.25961538461538464,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.4182692307692308,
+              "recall": 0.6214285714285714,
+              "f1-score": 0.5,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              29,
+              0,
+              30,
+              0
+            ],
+            [
+              49,
+              27,
+              91,
+              0
+            ],
+            [
+              39,
+              14,
+              87,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "truncation_slices": {
+        "False": {
+          "rows": 472,
+          "agreement_macro_f1": 0.3527600943061569,
+          "agreement_accuracy": 0.4088983050847458,
+          "per_class": {
+            "urgent": {
+              "precision": 0.25925925925925924,
+              "recall": 0.37333333333333335,
+              "f1-score": 0.30601092896174864,
+              "support": 75
+            },
+            "non_urgent": {
+              "precision": 0.7428571428571429,
+              "recall": 0.12037037037037036,
+              "f1-score": 0.20717131474103587,
+              "support": 216
+            },
+            "unclear": {
+              "precision": 0.42249240121580545,
+              "recall": 0.7679558011049724,
+              "f1-score": 0.5450980392156862,
+              "support": 181
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              28,
+              0,
+              47,
+              0
+            ],
+            [
+              47,
+              26,
+              143,
+              0
+            ],
+            [
+              33,
+              9,
+              139,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "True": {
+          "rows": 122,
+          "agreement_macro_f1": 0.30551770648389004,
+          "agreement_accuracy": 0.3524590163934426,
+          "per_class": {
+            "urgent": {
+              "precision": 0.11764705882352941,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.17391304347826086,
+              "support": 12
+            },
+            "non_urgent": {
+              "precision": 0.5882352941176471,
+              "recall": 0.15625,
+              "f1-score": 0.24691358024691357,
+              "support": 64
+            },
+            "unclear": {
+              "precision": 0.4084507042253521,
+              "recall": 0.6304347826086957,
+              "f1-score": 0.49572649572649574,
+              "support": 46
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              4,
+              0,
+              8,
+              0
+            ],
+            [
+              20,
+              10,
+              34,
+              0
+            ],
+            [
+              10,
+              7,
+              29,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "manifest_sha256": "9209305bf407070e8b7a71ec8c845737ab5414ff441c06dce0bd0dc4461b807b",
+      "prediction_sha256": "47a9cb1fe570d3c20e986681088b8bcbc2d557a497bca350d64feeffcc151e9e",
+      "metrics_sha256": "088fd6dfc3acb2eb1e723c579a58cf5769f51ffb31983e75a2873b8b9190e16a"
+    },
+    {
+      "model": "gliclass",
+      "arm": "general",
+      "seed": 123,
+      "rows": 594,
+      "agreement_macro_f1": 0.3844693827272225,
+      "agreement_accuracy": 0.41245791245791247,
+      "per_class": {
+        "urgent": {
+          "precision": 0.2708333333333333,
+          "recall": 0.4482758620689655,
+          "f1-score": 0.33766233766233766,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.6404494382022472,
+          "recall": 0.20357142857142857,
+          "f1-score": 0.3089430894308943,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.41274238227146814,
+          "recall": 0.6563876651982379,
+          "f1-score": 0.5068027210884354,
+          "support": 227.0
+        },
+        "accuracy": 0.41245791245791247,
+        "macro avg": {
+          "precision": 0.4413417179356829,
+          "recall": 0.4360783186128773,
+          "f1-score": 0.3844693827272225,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.49929438294992,
+          "recall": 0.41245791245791247,
+          "f1-score": 0.3887624681891391,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          39,
+          1,
+          47,
+          0
+        ],
+        [
+          58,
+          57,
+          165,
+          0
+        ],
+        [
+          47,
+          31,
+          149,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.014328053872953937,
+      "inference_seconds": 8.510864000534639,
+      "peak_allocated_bytes": 1204647936,
+      "truncated_rows": 122,
+      "historical_control_reproduced": true,
+      "fit_seconds": null,
+      "source_slices": {
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.3644335558598653,
+          "agreement_accuracy": 0.42543859649122806,
+          "per_class": {
+            "urgent": {
+              "precision": 0.25,
+              "recall": 0.32142857142857145,
+              "f1-score": 0.28125,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0.72,
+              "recall": 0.1592920353982301,
+              "f1-score": 0.2608695652173913,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.41916167664670656,
+              "recall": 0.8045977011494253,
+              "f1-score": 0.5511811023622047,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              9,
+              0,
+              19,
+              0
+            ],
+            [
+              17,
+              18,
+              78,
+              0
+            ],
+            [
+              10,
+              7,
+              70,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.38999922233455164,
+          "agreement_accuracy": 0.40437158469945356,
+          "per_class": {
+            "urgent": {
+              "precision": 0.2777777777777778,
+              "recall": 0.5084745762711864,
+              "f1-score": 0.3592814371257485,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.609375,
+              "recall": 0.23353293413173654,
+              "f1-score": 0.33766233766233766,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.4072164948453608,
+              "recall": 0.5642857142857143,
+              "f1-score": 0.47305389221556887,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              30,
+              1,
+              28,
+              0
+            ],
+            [
+              41,
+              39,
+              87,
+              0
+            ],
+            [
+              37,
+              24,
+              79,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "truncation_slices": {
+        "False": {
+          "rows": 472,
+          "agreement_macro_f1": 0.38827470422976135,
+          "agreement_accuracy": 0.4173728813559322,
+          "per_class": {
+            "urgent": {
+              "precision": 0.3017241379310345,
+              "recall": 0.4666666666666667,
+              "f1-score": 0.36649214659685864,
+              "support": 75
+            },
+            "non_urgent": {
+              "precision": 0.65,
+              "recall": 0.18055555555555555,
+              "f1-score": 0.2826086956521739,
+              "support": 216
+            },
+            "unclear": {
+              "precision": 0.4155405405405405,
+              "recall": 0.6795580110497238,
+              "f1-score": 0.5157232704402516,
+              "support": 181
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              35,
+              1,
+              39,
+              0
+            ],
+            [
+              43,
+              39,
+              134,
+              0
+            ],
+            [
+              38,
+              20,
+              123,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "True": {
+          "rows": 122,
+          "agreement_macro_f1": 0.3518550808873389,
+          "agreement_accuracy": 0.39344262295081966,
+          "per_class": {
+            "urgent": {
+              "precision": 0.14285714285714285,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.2,
+              "support": 12
+            },
+            "non_urgent": {
+              "precision": 0.6206896551724138,
+              "recall": 0.28125,
+              "f1-score": 0.3870967741935484,
+              "support": 64
+            },
+            "unclear": {
+              "precision": 0.4,
+              "recall": 0.5652173913043478,
+              "f1-score": 0.46846846846846846,
+              "support": 46
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              4,
+              0,
+              8,
+              0
+            ],
+            [
+              15,
+              18,
+              31,
+              0
+            ],
+            [
+              9,
+              11,
+              26,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "manifest_sha256": "ac9afdfc9fd176a1a870fba52663f81a482f240a0a9fc031a01f2bb9d5116806",
+      "prediction_sha256": "7dc6affa581fa7132c79074d5fdbfeee85a6aafb90d57127dc1c603afb38061b",
+      "metrics_sha256": "5df7ddcbd97ab4e63c63b05a573007b869ffc87c6ba412d5e284d2d759713620"
+    },
+    {
+      "model": "gliclass",
+      "arm": "general",
+      "seed": 2026,
+      "rows": 594,
+      "agreement_macro_f1": 0.3075364067968915,
+      "agreement_accuracy": 0.4225589225589226,
+      "per_class": {
+        "urgent": {
+          "precision": 0.43478260869565216,
+          "recall": 0.11494252873563218,
+          "f1-score": 0.18181818181818182,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.7073170731707317,
+          "recall": 0.10357142857142858,
+          "f1-score": 0.1806853582554517,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.4,
+          "recall": 0.933920704845815,
+          "f1-score": 0.560105680317041,
+          "support": 227.0
+        },
+        "accuracy": 0.4225589225589226,
+        "macro avg": {
+          "precision": 0.5140332272887945,
+          "recall": 0.3841448873842919,
+          "f1-score": 0.3075364067968915,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.5499576893002132,
+          "recall": 0.4225589225589226,
+          "f1-score": 0.3258486053226879,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          10,
+          1,
+          76,
+          0
+        ],
+        [
+          9,
+          29,
+          242,
+          0
+        ],
+        [
+          4,
+          11,
+          212,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.014367678107831764,
+      "inference_seconds": 8.534400796052068,
+      "peak_allocated_bytes": 1204647936,
+      "truncated_rows": 122,
+      "historical_control_reproduced": true,
+      "fit_seconds": null,
+      "source_slices": {
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.2486744526061759,
+          "agreement_accuracy": 0.4166666666666667,
+          "per_class": {
+            "urgent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0.8571428571428571,
+              "recall": 0.10619469026548672,
+              "f1-score": 0.1889763779527559,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.3933649289099526,
+              "recall": 0.9540229885057471,
+              "f1-score": 0.5570469798657718,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              28,
+              0
+            ],
+            [
+              1,
+              12,
+              100,
+              0
+            ],
+            [
+              2,
+              2,
+              83,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.3301712640629207,
+          "agreement_accuracy": 0.4262295081967213,
+          "per_class": {
+            "urgent": {
+              "precision": 0.5,
+              "recall": 0.1694915254237288,
+              "f1-score": 0.25316455696202533,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.6296296296296297,
+              "recall": 0.10179640718562874,
+              "f1-score": 0.17525773195876287,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.4043887147335423,
+              "recall": 0.9214285714285714,
+              "f1-score": 0.5620915032679739,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              10,
+              1,
+              48,
+              0
+            ],
+            [
+              8,
+              17,
+              142,
+              0
+            ],
+            [
+              2,
+              9,
+              129,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "truncation_slices": {
+        "False": {
+          "rows": 472,
+          "agreement_macro_f1": 0.3169237164351334,
+          "agreement_accuracy": 0.4279661016949153,
+          "per_class": {
+            "urgent": {
+              "precision": 0.45454545454545453,
+              "recall": 0.13333333333333333,
+              "f1-score": 0.20618556701030927,
+              "support": 75
+            },
+            "non_urgent": {
+              "precision": 0.7333333333333333,
+              "recall": 0.10185185185185185,
+              "f1-score": 0.17886178861788618,
+              "support": 216
+            },
+            "unclear": {
+              "precision": 0.40476190476190477,
+              "recall": 0.9392265193370166,
+              "f1-score": 0.5657237936772047,
+              "support": 181
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              10,
+              1,
+              64,
+              0
+            ],
+            [
+              8,
+              22,
+              186,
+              0
+            ],
+            [
+              4,
+              7,
+              170,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "True": {
+          "rows": 122,
+          "agreement_macro_f1": 0.2417094017094017,
+          "agreement_accuracy": 0.4016393442622951,
+          "per_class": {
+            "urgent": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1-score": 0.0,
+              "support": 12
+            },
+            "non_urgent": {
+              "precision": 0.6363636363636364,
+              "recall": 0.109375,
+              "f1-score": 0.18666666666666668,
+              "support": 64
+            },
+            "unclear": {
+              "precision": 0.38181818181818183,
+              "recall": 0.9130434782608695,
+              "f1-score": 0.5384615384615384,
+              "support": 46
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              1,
+              7,
+              56,
+              0
+            ],
+            [
+              0,
+              4,
+              42,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "manifest_sha256": "238afeb62eb868f45b21382d4467a336dd62e4615f2bae71816c20de834148bb",
+      "prediction_sha256": "c30a1740957b44700743d30166192b4d1aad0c514198dabfaa5fb1e752346b72",
+      "metrics_sha256": "669b4ac76e1eb88c518d4e9bdfa975d411a5c007349f38c4c6d485bff2a9be32"
+    },
+    {
+      "model": "gliclass",
+      "arm": "targeted",
+      "seed": 42,
+      "rows": 594,
+      "agreement_macro_f1": 0.343703389170789,
+      "agreement_accuracy": 0.4057239057239057,
+      "per_class": {
+        "urgent": {
+          "precision": 0.38095238095238093,
+          "recall": 0.27586206896551724,
+          "f1-score": 0.32,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.5454545454545454,
+          "recall": 0.10714285714285714,
+          "f1-score": 0.1791044776119403,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.39285714285714285,
+          "recall": 0.8237885462555066,
+          "f1-score": 0.5320056899004267,
+          "support": 227.0
+        },
+        "accuracy": 0.4057239057239057,
+        "macro avg": {
+          "precision": 0.43975468975468973,
+          "recall": 0.4022644907879603,
+          "f1-score": 0.343703389170789,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.4630449516813153,
+          "recall": 0.4057239057239057,
+          "f1-score": 0.33460361168138075,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          24,
+          2,
+          61,
+          0
+        ],
+        [
+          22,
+          30,
+          228,
+          0
+        ],
+        [
+          17,
+          23,
+          187,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.014225006398669623,
+      "inference_seconds": 8.449653800809756,
+      "peak_allocated_bytes": 1204647936,
+      "truncated_rows": 122,
+      "historical_control_reproduced": true,
+      "fit_seconds": null,
+      "source_slices": {
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.22697399373185967,
+          "agreement_accuracy": 0.39035087719298245,
+          "per_class": {
+            "urgent": {
+              "precision": 0.125,
+              "recall": 0.03571428571428571,
+              "f1-score": 0.05555555555555555,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0.6666666666666666,
+              "recall": 0.035398230088495575,
+              "f1-score": 0.06722689075630252,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.3925233644859813,
+              "recall": 0.9655172413793104,
+              "f1-score": 0.5581395348837209,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              27,
+              0
+            ],
+            [
+              6,
+              4,
+              103,
+              0
+            ],
+            [
+              1,
+              2,
+              84,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.3855624412052796,
+          "agreement_accuracy": 0.41530054644808745,
+          "per_class": {
+            "urgent": {
+              "precision": 0.41818181818181815,
+              "recall": 0.3898305084745763,
+              "f1-score": 0.40350877192982454,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.5306122448979592,
+              "recall": 0.15568862275449102,
+              "f1-score": 0.24074074074074073,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.3931297709923664,
+              "recall": 0.7357142857142858,
+              "f1-score": 0.5124378109452736,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              23,
+              2,
+              34,
+              0
+            ],
+            [
+              16,
+              26,
+              125,
+              0
+            ],
+            [
+              16,
+              21,
+              103,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "truncation_slices": {
+        "False": {
+          "rows": 472,
+          "agreement_macro_f1": 0.34455552315219856,
+          "agreement_accuracy": 0.4110169491525424,
+          "per_class": {
+            "urgent": {
+              "precision": 0.4230769230769231,
+              "recall": 0.29333333333333333,
+              "f1-score": 0.3464566929133858,
+              "support": 75
+            },
+            "non_urgent": {
+              "precision": 0.5294117647058824,
+              "recall": 0.08333333333333333,
+              "f1-score": 0.144,
+              "support": 216
+            },
+            "unclear": {
+              "precision": 0.39896373056994816,
+              "recall": 0.850828729281768,
+              "f1-score": 0.5432098765432098,
+              "support": 181
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              22,
+              2,
+              51,
+              0
+            ],
+            [
+              17,
+              18,
+              181,
+              0
+            ],
+            [
+              13,
+              14,
+              154,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "True": {
+          "rows": 122,
+          "agreement_macro_f1": 0.3138533674339301,
+          "agreement_accuracy": 0.38524590163934425,
+          "per_class": {
+            "urgent": {
+              "precision": 0.18181818181818182,
+              "recall": 0.16666666666666666,
+              "f1-score": 0.17391304347826086,
+              "support": 12
+            },
+            "non_urgent": {
+              "precision": 0.5714285714285714,
+              "recall": 0.1875,
+              "f1-score": 0.2823529411764706,
+              "support": 64
+            },
+            "unclear": {
+              "precision": 0.36666666666666664,
+              "recall": 0.717391304347826,
+              "f1-score": 0.4852941176470588,
+              "support": 46
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              2,
+              0,
+              10,
+              0
+            ],
+            [
+              5,
+              12,
+              47,
+              0
+            ],
+            [
+              4,
+              9,
+              33,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "manifest_sha256": "8e945400f991355cc0bed744ed16b16c607f6b57cc094b97475c23e3e0b6d8e3",
+      "prediction_sha256": "75c29cce7c47c24556666ceb5dc43e5df474c2f07460079479564ab479a7d260",
+      "metrics_sha256": "2eebb57bb2b80f983c61252b249adb22018fd13284e846e43df1ee3b9703cb35"
+    },
+    {
+      "model": "gliclass",
+      "arm": "targeted",
+      "seed": 123,
+      "rows": 594,
+      "agreement_macro_f1": 0.3518102991638201,
+      "agreement_accuracy": 0.3888888888888889,
+      "per_class": {
+        "urgent": {
+          "precision": 0.3023255813953488,
+          "recall": 0.4482758620689655,
+          "f1-score": 0.3611111111111111,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.5423728813559322,
+          "recall": 0.11428571428571428,
+          "f1-score": 0.1887905604719764,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.39408866995073893,
+          "recall": 0.7048458149779736,
+          "f1-score": 0.5055292259083728,
+          "support": 227.0
+        },
+        "accuracy": 0.3888888888888889,
+        "macro avg": {
+          "precision": 0.4129290442340066,
+          "recall": 0.4224691304442178,
+          "f1-score": 0.3518102991638201,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.45054690309743106,
+          "recall": 0.3888888888888889,
+          "f1-score": 0.3350726563636712,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          39,
+          3,
+          45,
+          0
+        ],
+        [
+          47,
+          32,
+          201,
+          0
+        ],
+        [
+          43,
+          24,
+          160,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.01417774007215105,
+      "inference_seconds": 8.421577602857724,
+      "peak_allocated_bytes": 1204647936,
+      "truncated_rows": 122,
+      "historical_control_reproduced": true,
+      "fit_seconds": null,
+      "source_slices": {
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.25216385033690797,
+          "agreement_accuracy": 0.38596491228070173,
+          "per_class": {
+            "urgent": {
+              "precision": 0.1875,
+              "recall": 0.10714285714285714,
+              "f1-score": 0.13636363636363635,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0.6666666666666666,
+              "recall": 0.035398230088495575,
+              "f1-score": 0.06722689075630252,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.3932038834951456,
+              "recall": 0.9310344827586207,
+              "f1-score": 0.552901023890785,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              3,
+              0,
+              25,
+              0
+            ],
+            [
+              9,
+              4,
+              100,
+              0
+            ],
+            [
+              4,
+              2,
+              81,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.37928532935372883,
+          "agreement_accuracy": 0.3907103825136612,
+          "per_class": {
+            "urgent": {
+              "precision": 0.3185840707964602,
+              "recall": 0.6101694915254238,
+              "f1-score": 0.4186046511627907,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.5283018867924528,
+              "recall": 0.16766467065868262,
+              "f1-score": 0.2545454545454545,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.395,
+              "recall": 0.5642857142857143,
+              "f1-score": 0.4647058823529412,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              36,
+              3,
+              20,
+              0
+            ],
+            [
+              38,
+              28,
+              101,
+              0
+            ],
+            [
+              39,
+              22,
+              79,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "truncation_slices": {
+        "False": {
+          "rows": 472,
+          "agreement_macro_f1": 0.35861242547289063,
+          "agreement_accuracy": 0.4004237288135593,
+          "per_class": {
+            "urgent": {
+              "precision": 0.3465346534653465,
+              "recall": 0.4666666666666667,
+              "f1-score": 0.3977272727272727,
+              "support": 75
+            },
+            "non_urgent": {
+              "precision": 0.5555555555555556,
+              "recall": 0.09259259259259259,
+              "f1-score": 0.15873015873015872,
+              "support": 216
+            },
+            "unclear": {
+              "precision": 0.4,
+              "recall": 0.7403314917127072,
+              "f1-score": 0.5193798449612403,
+              "support": 181
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              35,
+              3,
+              37,
+              0
+            ],
+            [
+              32,
+              20,
+              164,
+              0
+            ],
+            [
+              34,
+              13,
+              134,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "True": {
+          "rows": 122,
+          "agreement_macro_f1": 0.3067688378033206,
+          "agreement_accuracy": 0.3442622950819672,
+          "per_class": {
+            "urgent": {
+              "precision": 0.14285714285714285,
+              "recall": 0.3333333333333333,
+              "f1-score": 0.2,
+              "support": 12
+            },
+            "non_urgent": {
+              "precision": 0.5217391304347826,
+              "recall": 0.1875,
+              "f1-score": 0.27586206896551724,
+              "support": 64
+            },
+            "unclear": {
+              "precision": 0.36619718309859156,
+              "recall": 0.5652173913043478,
+              "f1-score": 0.4444444444444444,
+              "support": 46
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              4,
+              0,
+              8,
+              0
+            ],
+            [
+              15,
+              12,
+              37,
+              0
+            ],
+            [
+              9,
+              11,
+              26,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "manifest_sha256": "b1c2439f4e04032c83f5b54038ba48996331717316b0013a6aee2eb5553ec562",
+      "prediction_sha256": "582a386ebfc20455b261691ad0b55a20bd6258a54b0d7621cb4c06ff41582bb1",
+      "metrics_sha256": "4c533b3483c0f2ffe5b7169a116975806f3f4e463fd3dd22849473d45c65bbdd"
+    },
+    {
+      "model": "gliclass",
+      "arm": "targeted",
+      "seed": 2026,
+      "rows": 594,
+      "agreement_macro_f1": 0.3863133053678028,
+      "agreement_accuracy": 0.4208754208754209,
+      "per_class": {
+        "urgent": {
+          "precision": 0.308411214953271,
+          "recall": 0.3793103448275862,
+          "f1-score": 0.3402061855670103,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.6436781609195402,
+          "recall": 0.2,
+          "f1-score": 0.30517711171662126,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.4025,
+          "recall": 0.7092511013215859,
+          "f1-score": 0.5135566188197768,
+          "support": 227.0
+        },
+        "accuracy": 0.4208754208754209,
+        "macro avg": {
+          "precision": 0.4515297919576038,
+          "recall": 0.42952048204972404,
+          "f1-score": 0.3863133053678028,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.5024059945427708,
+          "recall": 0.4208754208754209,
+          "f1-score": 0.3899408786146013,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          33,
+          2,
+          52,
+          0
+        ],
+        [
+          37,
+          56,
+          187,
+          0
+        ],
+        [
+          37,
+          29,
+          161,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.014136686192054038,
+      "inference_seconds": 8.397191598080099,
+      "peak_allocated_bytes": 1204647936,
+      "truncated_rows": 122,
+      "historical_control_reproduced": true,
+      "fit_seconds": null,
+      "source_slices": {
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.3333740054398942,
+          "agreement_accuracy": 0.4166666666666667,
+          "per_class": {
+            "urgent": {
+              "precision": 0.3157894736842105,
+              "recall": 0.21428571428571427,
+              "f1-score": 0.2553191489361702,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0.7647058823529411,
+              "recall": 0.11504424778761062,
+              "f1-score": 0.2,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.3958333333333333,
+              "recall": 0.8735632183908046,
+              "f1-score": 0.5448028673835126,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              6,
+              0,
+              22,
+              0
+            ],
+            [
+              6,
+              13,
+              94,
+              0
+            ],
+            [
+              7,
+              4,
+              76,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.40624062807139444,
+          "agreement_accuracy": 0.42349726775956287,
+          "per_class": {
+            "urgent": {
+              "precision": 0.3068181818181818,
+              "recall": 0.4576271186440678,
+              "f1-score": 0.3673469387755102,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.6142857142857143,
+              "recall": 0.25748502994011974,
+              "f1-score": 0.3628691983122363,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.40865384615384615,
+              "recall": 0.6071428571428571,
+              "f1-score": 0.4885057471264368,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              27,
+              2,
+              30,
+              0
+            ],
+            [
+              31,
+              43,
+              93,
+              0
+            ],
+            [
+              30,
+              25,
+              85,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "truncation_slices": {
+        "False": {
+          "rows": 472,
+          "agreement_macro_f1": 0.3881046221314528,
+          "agreement_accuracy": 0.4258474576271186,
+          "per_class": {
+            "urgent": {
+              "precision": 0.3522727272727273,
+              "recall": 0.41333333333333333,
+              "f1-score": 0.3803680981595092,
+              "support": 75
+            },
+            "non_urgent": {
+              "precision": 0.6538461538461539,
+              "recall": 0.1574074074074074,
+              "f1-score": 0.2537313432835821,
+              "support": 216
+            },
+            "unclear": {
+              "precision": 0.40963855421686746,
+              "recall": 0.7513812154696132,
+              "f1-score": 0.530214424951267,
+              "support": 181
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              31,
+              2,
+              42,
+              0
+            ],
+            [
+              28,
+              34,
+              154,
+              0
+            ],
+            [
+              29,
+              16,
+              136,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "True": {
+          "rows": 122,
+          "agreement_macro_f1": 0.33735773124567686,
+          "agreement_accuracy": 0.4016393442622951,
+          "per_class": {
+            "urgent": {
+              "precision": 0.10526315789473684,
+              "recall": 0.16666666666666666,
+              "f1-score": 0.12903225806451613,
+              "support": 12
+            },
+            "non_urgent": {
+              "precision": 0.6285714285714286,
+              "recall": 0.34375,
+              "f1-score": 0.4444444444444444,
+              "support": 64
+            },
+            "unclear": {
+              "precision": 0.36764705882352944,
+              "recall": 0.5434782608695652,
+              "f1-score": 0.43859649122807015,
+              "support": 46
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              2,
+              0,
+              10,
+              0
+            ],
+            [
+              9,
+              22,
+              33,
+              0
+            ],
+            [
+              8,
+              13,
+              25,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "manifest_sha256": "eb83a3b3d64942c6aa5a5d23fd2eb2dd32b0bbcf1faa6e02b174a7c4c0dc1083",
+      "prediction_sha256": "9457d055d80033279659424995805ecb399d73bb958a883cb7c74514ebd45bbe",
+      "metrics_sha256": "462e4262b73dfde8acbb04a6f7e356333c6a8c454d10baad392a5a9435627437"
+    }
+  ],
+  "summaries": {
+    "tfidf": {
+      "general": {
+        "mean_agreement_macro_f1": 0.2263541383916929,
+        "sample_sd": 0.0,
+        "mean_urgent_recall": 0.0,
+        "mean_seconds_per_message": 0.0006269543220296368,
+        "max_peak_allocated_bytes": 0,
+        "truncated_rows_per_run": [
+          0,
+          0,
+          0
+        ]
+      },
+      "targeted": {
+        "mean_agreement_macro_f1": 0.19944203782366712,
+        "sample_sd": 0.0,
+        "mean_urgent_recall": 0.0,
+        "mean_seconds_per_message": 0.0006247717155745686,
+        "max_peak_allocated_bytes": 0,
+        "truncated_rows_per_run": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "gliclass": {
+      "general": {
+        "mean_agreement_macro_f1": 0.34536066538319177,
+        "sample_sd": 0.03848256841869387,
+        "mean_urgent_recall": 0.3103448275862069,
+        "mean_seconds_per_message": 0.014426195284683052,
+        "max_peak_allocated_bytes": 1204647936,
+        "truncated_rows_per_run": [
+          122,
+          122,
+          122
+        ]
+      },
+      "targeted": {
+        "mean_agreement_macro_f1": 0.360608997900804,
+        "sample_sd": 0.02262662290703774,
+        "mean_urgent_recall": 0.367816091954023,
+        "mean_seconds_per_message": 0.014179810887624903,
+        "max_peak_allocated_bytes": 1204647936,
+        "truncated_rows_per_run": [
+          122,
+          122,
+          122
+        ]
+      }
+    }
+  },
+  "paired_targeted_minus_general": [
+    {
+      "model": "tfidf",
+      "seed": 42,
+      "point_difference": -0.026912100568025787,
+      "percentile_95_interval": [
+        -0.050973174177723006,
+        -0.004066331372369721
+      ]
+    },
+    {
+      "model": "tfidf",
+      "seed": 123,
+      "point_difference": -0.026912100568025787,
+      "percentile_95_interval": [
+        -0.050973174177723006,
+        -0.004066331372369721
+      ]
+    },
+    {
+      "model": "tfidf",
+      "seed": 2026,
+      "point_difference": -0.026912100568025787,
+      "percentile_95_interval": [
+        -0.050973174177723006,
+        -0.004066331372369721
+      ]
+    },
+    {
+      "model": "gliclass",
+      "seed": 42,
+      "point_difference": -0.00037281745467226957,
+      "percentile_95_interval": [
+        -0.044393937791543006,
+        0.04340323430301664
+      ]
+    },
+    {
+      "model": "gliclass",
+      "seed": 123,
+      "point_difference": -0.03265908356340236,
+      "percentile_95_interval": [
+        -0.06439625493154125,
+        0.0002531081774144846
+      ]
+    },
+    {
+      "model": "gliclass",
+      "seed": 2026,
+      "point_difference": 0.0787768985709113,
+      "percentile_95_interval": [
+        0.032859053554359044,
+        0.12133568868335842
+      ]
+    }
+  ],
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 42,
+    "unit": "conservative comparison_group",
+    "paired": true,
+    "percentile_interval": 95
+  },
+  "plan_sha256": "f66112cfd22dea5c99f64820bee2b18c7907023f94728327c2f424bb3cbd387c",
+  "execution_contract_sha256": "3d1fa37a1ffae8680100832005bca387cb7fd711d80a4c44ded33130819f8eef",
+  "summarizer_sha256": "6c0ac6692215d643b725eb2a68d7457a716b3952a6170bd00b22f7f219d0a0e5",
+  "all_twelve_historical_controls_reproduced": true,
+  "descriptive_slices_status": "Source and truncation slices added after initial TF-IDF results for diagnosis; not confirmatory tests.",
+  "limitations": [
+    "References are assistant AI annotations from model-screened and targeted review, not human gold.",
+    "Selection is enriched and English-only by source metadata; no population prevalence or native Hebrew claim.",
+    "Historical public source text may occur in model pretraining; current references are development-exposed.",
+    "This is a new exploratory agreement analysis, not satisfaction of the independent final-evaluation gate.",
+    "TF-IDF seeds repeat a deterministic solver; seed variability is not sampling uncertainty.",
+    "Any result-informed fix requires a separately identified follow-up; no checkpoint or threshold selection on these results.",
+    "Agreement metrics evaluate consistency with AI references, not independent human-labeled accuracy.",
+    "Group-bootstrap intervals condition on the selected references and cannot correct annotation or sampling bias.",
+    "Latency is a single local-host observation; no controlled deployment benchmark is claimed."
+  ]
+}

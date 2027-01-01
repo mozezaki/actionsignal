@@ -1,0 +1,171 @@
+{
+  "stage": "expanded_development_ai_reference_agreement",
+  "status": "frozen_before_new_predictions",
+  "final_test": false,
+  "independent_human_gold": false,
+  "reference_rows": 594,
+  "reference_labels": {
+    "unclear": 227,
+    "non_urgent": 280,
+    "urgent": 87
+  },
+  "reference_sources": {
+    "user_supplied_enron_csv": 366,
+    "NUS English 2015 XML": 228
+  },
+  "comparison_groups": 135,
+  "retained_assistant_rows_excluded_by_overlap": 3,
+  "reference_sha256": "ea1f3a7f6739f79df92c2b3edba72fad7f89f72d8bcd94e4dc0193c7d04aaf1c",
+  "inventory_sha256": "390228c3f713c67029813a62b76a738989754e2c1b539c5f0a2a9ddc6fa7f6d1",
+  "group_audit_sha256": "1cfe5c47982d50a497a6cf07b01ee4fbd825f72029551b2ed11cd71925ef0ef2",
+  "group_assignments_sha256": "57d4efd478894464c0dfaaae54942113ac7571628fe36d249a5c4135cb5d7705",
+  "runner_sha256": "de609d160911675c2fd9d78d80fa515946ee2575219871ac5109015862b5a95c",
+  "model_input_code_sha256": "f3ea6af83230a1ee13f4f0de79937a2f836ca778350ede87c8855e745e806462",
+  "arm_sha256": {
+    "general": "60f985ed3dfa32959f66bb75589ee6150c093d6baaaec323ffbd2262ce0ea8a7",
+    "targeted": "2465dce6af665cf2790a31519d7634fcc7553d6448cc2374814fba6c8b640d23"
+  },
+  "training_rows_per_arm": 1200,
+  "label_order": [
+    "urgent",
+    "non_urgent",
+    "unclear"
+  ],
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "planned_runs": 12,
+  "checkpoints": [
+    {
+      "arm": "general",
+      "seed": 42,
+      "model": "knowledgator/gliclass-multilang-mini",
+      "revision": "0bd888b6c3ef9fca5f0a9d407bddfbbc7623486b",
+      "source_manifest_sha256": "28cb77b61ef3323b895c9db8e3483d1551df98e39c02d636189ba5e99c0c4da0",
+      "files": {
+        "config.json": "705ce14a8594170cc0bf7c40ba91242e9a5a96ed9bbde60ac52d1f773724bc7c",
+        "model.safetensors": "081a910ba1d308f7eef706fee47d914492a8e64959f991e0ca1f8a1c1f5afb05",
+        "tokenizer.json": "8c2b100cdf249446acb87dd3b669a680c658b5a82fb21cf914ea362ade9c15f3",
+        "tokenizer_config.json": "5c1b63086a999bea35cb20b3545050b908992a82bbcb50b07988389b944a116b"
+      }
+    },
+    {
+      "arm": "general",
+      "seed": 123,
+      "model": "knowledgator/gliclass-multilang-mini",
+      "revision": "0bd888b6c3ef9fca5f0a9d407bddfbbc7623486b",
+      "source_manifest_sha256": "b81c7665eebd7f093deedadd941eae58281709c0c61835e180453ba04df875be",
+      "files": {
+        "config.json": "705ce14a8594170cc0bf7c40ba91242e9a5a96ed9bbde60ac52d1f773724bc7c",
+        "model.safetensors": "25215b55ebba3a8909a579f0dca8bb1e056ab4f7af0e7d4f818adde416490428",
+        "tokenizer.json": "8c2b100cdf249446acb87dd3b669a680c658b5a82fb21cf914ea362ade9c15f3",
+        "tokenizer_config.json": "5c1b63086a999bea35cb20b3545050b908992a82bbcb50b07988389b944a116b"
+      }
+    },
+    {
+      "arm": "general",
+      "seed": 2026,
+      "model": "knowledgator/gliclass-multilang-mini",
+      "revision": "0bd888b6c3ef9fca5f0a9d407bddfbbc7623486b",
+      "source_manifest_sha256": "3158cc8cda9722b7b0c3d306d74a0d67d8720f96f6384bf09f7d4831dfbdae03",
+      "files": {
+        "config.json": "705ce14a8594170cc0bf7c40ba91242e9a5a96ed9bbde60ac52d1f773724bc7c",
+        "model.safetensors": "3ca15944699308e476eb3456cd2e8bf05692b0c0457356a6f763e11b39cde497",
+        "tokenizer.json": "8c2b100cdf249446acb87dd3b669a680c658b5a82fb21cf914ea362ade9c15f3",
+        "tokenizer_config.json": "5c1b63086a999bea35cb20b3545050b908992a82bbcb50b07988389b944a116b"
+      }
+    },
+    {
+      "arm": "targeted",
+      "seed": 42,
+      "model": "knowledgator/gliclass-multilang-mini",
+      "revision": "0bd888b6c3ef9fca5f0a9d407bddfbbc7623486b",
+      "source_manifest_sha256": "e383d9bb3400e19c4d7e4b516a7f4d31819f77b26905345af8b273e38f387dd5",
+      "files": {
+        "config.json": "705ce14a8594170cc0bf7c40ba91242e9a5a96ed9bbde60ac52d1f773724bc7c",
+        "model.safetensors": "de54c1396bc3ebce0d2753c3ba0300bafe9ee751cf75752142780dd20d5c7141",
+        "tokenizer.json": "8c2b100cdf249446acb87dd3b669a680c658b5a82fb21cf914ea362ade9c15f3",
+        "tokenizer_config.json": "5c1b63086a999bea35cb20b3545050b908992a82bbcb50b07988389b944a116b"
+      }
+    },
+    {
+      "arm": "targeted",
+      "seed": 123,
+      "model": "knowledgator/gliclass-multilang-mini",
+      "revision": "0bd888b6c3ef9fca5f0a9d407bddfbbc7623486b",
+      "source_manifest_sha256": "97c5cdc007ae490d9220a08f2e70db60b1360f44591bac686a8e44470052b10b",
+      "files": {
+        "config.json": "705ce14a8594170cc0bf7c40ba91242e9a5a96ed9bbde60ac52d1f773724bc7c",
+        "model.safetensors": "5b78306d26f035d466b201f4c3834fcf810e5fe660caf50ff2b8f655a7ed31c9",
+        "tokenizer.json": "8c2b100cdf249446acb87dd3b669a680c658b5a82fb21cf914ea362ade9c15f3",
+        "tokenizer_config.json": "5c1b63086a999bea35cb20b3545050b908992a82bbcb50b07988389b944a116b"
+      }
+    },
+    {
+      "arm": "targeted",
+      "seed": 2026,
+      "model": "knowledgator/gliclass-multilang-mini",
+      "revision": "0bd888b6c3ef9fca5f0a9d407bddfbbc7623486b",
+      "source_manifest_sha256": "f2d17c99225f739fa57ca16afd78b9cafe5c8805c398bf230812e53103c249bb",
+      "files": {
+        "config.json": "705ce14a8594170cc0bf7c40ba91242e9a5a96ed9bbde60ac52d1f773724bc7c",
+        "model.safetensors": "73bf75594f5905fd6906d69b39d8cfc4efa9d0170fa0cc7beb2dd7c41330bd9e",
+        "tokenizer.json": "8c2b100cdf249446acb87dd3b669a680c658b5a82fb21cf914ea362ade9c15f3",
+        "tokenizer_config.json": "5c1b63086a999bea35cb20b3545050b908992a82bbcb50b07988389b944a116b"
+      }
+    }
+  ],
+  "systems": [
+    "TF-IDF refit on frozen synthetic arms",
+    "Existing GLiClass final checkpoints; no retraining"
+  ],
+  "tfidf": {
+    "analyzer": "char",
+    "ngram_range": [
+      3,
+      5
+    ],
+    "min_df": 1,
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 2000
+  },
+  "gliclass": {
+    "max_length": 384,
+    "precision": "float32 weights; bfloat16 autocast",
+    "batch_size": 1,
+    "selection": "All six fixed last-epoch checkpoints from the completed development comparison"
+  },
+  "timing": {
+    "batch_size": 1,
+    "warmup_rows": 5,
+    "exclude_model_loading": true,
+    "exclude_tfidf_fitting": true
+  },
+  "uncertainty": {
+    "resamples": 5000,
+    "seed": 42,
+    "unit": "conservative comparison_group",
+    "paired": true,
+    "percentile_interval": 95
+  },
+  "reporting": [
+    "Macro-F1 agreement with AI references, per-class support/precision/recall/F1 and confusion matrices.",
+    "Every seed; mean/sample SD; paired targeted-minus-general differences and group-bootstrap intervals.",
+    "Invalid outputs retained as failures; measured input truncation, latency and peak allocated GPU memory.",
+    "No pooling with 36-row historical scores, no claim of independently verified real accuracy."
+  ],
+  "scoring_runner_sha256_required_before_first_prediction": true,
+  "reserved_body_files_opened": false,
+  "training_or_test_flags_changed": false,
+  "limitations": [
+    "References are assistant AI annotations from model-screened and targeted review, not human gold.",
+    "Selection is enriched and English-only by source metadata; no population prevalence or native Hebrew claim.",
+    "Historical public source text may occur in model pretraining; current references are development-exposed.",
+    "This is a new exploratory agreement analysis, not satisfaction of the independent final-evaluation gate.",
+    "TF-IDF seeds repeat a deterministic solver; seed variability is not sampling uncertainty.",
+    "Any result-informed fix requires a separately identified follow-up; no checkpoint or threshold selection on these results."
+  ]
+}
