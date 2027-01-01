@@ -66,6 +66,16 @@ Evidence: [selection](../results/real_scale_pool_selection.json), [model screeni
 
 ## Remaining work
 
+### Follow-up review 001 (1 January 2027)
+
+The frozen export above remains unchanged. A separate working inventory now contains **2,553 real messages: 43 urgent, 1,495 non-urgent and 1,015 unclear**. Its [aggregate evidence](../results/real_inventory_review_followup_001.json) records the input and output hashes.
+
+This pass read 120 complete supplied messages, selected deterministically as 30 per source/model-label stratum (NUS/Enron and unclear/non-urgent). Model reasons were hidden during reading; the selection strata were known. It corrected 29 retained labels, excluded 11 privacy/content cases and held one cancellation case. One previously non-urgent message was urgent because the sender was already waiting and requested the recipient's location. Fifteen unclear labels became non-urgent, while thirteen non-urgent labels became unclear.
+
+The working inventory has **321 retained assistant-reviewed labels and 2,232 local-model suggestions**. All 43 urgent labels have assistant full-text review. These are AI decisions, not independent human gold. This selected follow-up is not a representative accuracy estimate. Previous Library exports and experiment inputs still describe the frozen 2,565-row version; do not silently mix versions.
+
+Urgent examples remain only 1.7% of this working inventory. Prioritize a separate, provenance-preserving search for explicit required-action messages rather than expanding routine conversation. A planning target of 200–300 real urgent examples is aspirational, not a labeling quota or a professor requirement. Keep original deadlines and receipt limitations; do not relabel ambiguous messages to meet it.
+
 - Resolve annotation disagreements and cancellation policy; audit more genuine urgent messages and Hebrew coverage.
 - Complete privacy, licensing, receipt-time and source/family audits.
 - Obtain independent review where feasible; otherwise disclose AI labels and their measured disagreement.

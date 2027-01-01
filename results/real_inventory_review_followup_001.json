@@ -1,0 +1,50 @@
+{
+  "batch_id": "followup_001",
+  "full_text_reviewed": 120,
+  "batch_labels": {
+    "unclear": 54,
+    "non_urgent": 53,
+    "urgent": 1
+  },
+  "batch_decisions": {
+    "keep": 108,
+    "hold": 1,
+    "exclude": 11
+  },
+  "label_changes": 29,
+  "transitions": {
+    "unclear -> unclear": 41,
+    "unclear -> hold": 1,
+    "unclear -> non_urgent": 15,
+    "unclear -> exclude": 3,
+    "non_urgent -> non_urgent": 38,
+    "non_urgent -> unclear": 13,
+    "non_urgent -> urgent": 1,
+    "non_urgent -> exclude": 8
+  },
+  "input_rows": 2565,
+  "retained_rows": 2553,
+  "newly_deferred": 12,
+  "retained_labels": {
+    "unclear": 1015,
+    "non_urgent": 1495,
+    "urgent": 43
+  },
+  "retained_label_origins": {
+    "assistant_full_text_review": 321,
+    "local_model_suggestion": 2232
+  },
+  "human_approved": 0,
+  "training_rows_added": 0,
+  "final_test_rows_added": 0,
+  "selected_sha256": "4b0f8cf8a2b0820b58572c6b4fa571166a479b81c9625a2581a5c675054afca8",
+  "input_sha256": "35abf43da2a4a7ba099fa4f0d297fdc0b6062590f2bc36385fe756af871c1652",
+  "updated_inventory_sha256": "a0fe4581d38a41956985eb2b79286256e73aa1e9135963d00b6d45d5528ffe9d",
+  "reference_sha256": "575ac8d3a455ed9e466362686fa24e18c2dc2a9ce3968d2396284283e3f41e61",
+  "runner_sha256": "0cf535ef342073aa81dd27ea0fc0f7f48d61de128ed8e4b14fa5d7c59aadbcca",
+  "limitations": [
+    "Stratified follow-up review of AI-labeled development data; not a classifier test or representative accuracy estimate.",
+    "Assistant AI decisions are not independent human gold; unchanged suggested labels outside the batch remain provisional.",
+    "Original inventory and previously delivered exports are preserved. No reserved candidate or synthetic generation input is read."
+  ]
+}

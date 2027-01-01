@@ -82,6 +82,7 @@ Qwen extraction-plus-policy achieved development macro-F1 0.642 versus 0.610 for
 - [x] Exceed Daniel's 2,000-real-message volume target with 2,565 provisional representatives from a screened 3,000-row pool. This is our target, not an additional professor requirement.
 - [x] Record 229 explicit assistant decisions within the new pool, including all retained urgent examples; keep the 120-case quality sample separate from targeted review. [Expansion evidence](real_scale_expansion_20270101.md).
 - [ ] Improve the remaining model-only annotations. The 120-case audit showed 76.5% label agreement among jointly retained cases; the volume milestone does not establish benchmark quality.
+- [x] Complete a separate 120-case follow-up review: 29 corrected retained labels and 12 new deferrals. Working inventory: 2,553 rows (43 urgent), with 321 assistant-reviewed labels and 2,232 model suggestions. Frozen exports and old scores remain unchanged. [Review evidence](../results/real_inventory_review_followup_001.json).
 - [ ] Review relevant candidates, redact identifiers, deduplicate and preserve source/template/contributor groups. Avoid Indian content as requested.
 - [ ] Prioritize genuine required-action urgent cases and Hebrew coverage. Aim for 50 validation and 100 test examples, with 25/class in test if feasible; never force labels or conceal enriched sampling.
 - [ ] Resolve the six cancellation-policy holds before label freeze; document changes and affected historical results.
