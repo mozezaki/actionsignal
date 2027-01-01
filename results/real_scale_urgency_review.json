@@ -1,0 +1,28 @@
+{
+  "full_text_rows": 88,
+  "labels": {
+    "non_urgent": 31,
+    "urgent": 27,
+    "unclear": 25
+  },
+  "decisions": {
+    "keep": 83,
+    "exclude": 5
+  },
+  "source_counts": {
+    "NUS English 2015 XML": 38,
+    "user_supplied_enron_csv": 50
+  },
+  "selected_sha256": "e1e8e3277f98bef0401241653a34c7d37317cbb7867a37016986841e55071662",
+  "reference_sha256": "8d1d727576f1dfd5099add4690357fcb2baef55056236cad663d968ba085de4e",
+  "runner_sha256": "b0c10b802092b44056d05f2371e6ac41ea85e2fa73e5b85432a731a20a4545d3",
+  "human_approved": 0,
+  "training_rows_added": 0,
+  "final_test_rows_added": 0,
+  "limitations": [
+    "Targeted immediate-action phrase selection, with one email per selected mailbox; not a representative sample.",
+    "Full bodies were read, including quoted history. Urgency wording alone did not determine labels.",
+    "Assistant AI annotations, not independent human gold. Privacy exclusions are preserved.",
+    "These cases are disjoint from the 120-case quality sample and 40-case pilot."
+  ]
+}

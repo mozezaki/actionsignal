@@ -1,5 +1,7 @@
 # Desktop dataset intake and review
 
+This document records the initial intake and first review pass. The [completed expansion report](real_scale_expansion_20270101.md) supersedes its review-progress counts: the Enron shortlist is fully processed and a separate 3,000-row real-source pool has been screened. The first 60 were never the total available data.
+
 Updated 1 January 2027. The user supplied four files in `Desktop/msg_datasets`, representing three datasets and one duplicate archive. Original files were read without modification. Download URLs and redistribution licenses were not supplied; CSV release attribution remains provisional. No message bodies were published.
 
 | File | Rows | Finding | Disposition |

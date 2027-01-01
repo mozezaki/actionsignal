@@ -1,0 +1,84 @@
+{
+  "real_source_rows": 3000,
+  "source_counts": {
+    "NUS English 2015 XML": 1500,
+    "user_supplied_enron_csv": 1500
+  },
+  "model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "inference_parts": [
+    {
+      "directory": "qwen35_screen_v1",
+      "start_index": 0,
+      "actual_rows": 1512,
+      "original_requested_rows": 3000,
+      "batch_size": 8,
+      "manifest_sha256": "69ba369c9908f64a6b1408cc37eb58d5fe3eb1e0aa72ebf82b3391347215d980",
+      "predictions_sha256": "6f90722d76b51aab6c3838745d768cbf59118d63a8d98125efad7f9dda418cf5",
+      "runner_sha256": "0f1c7a23c514d4046de471e2c7d923e959f0c08439be93fab04d02fc1adafc24"
+    },
+    {
+      "directory": "qwen35_continuation_v1",
+      "start_index": 1512,
+      "actual_rows": 32,
+      "original_requested_rows": 1488,
+      "batch_size": 2,
+      "manifest_sha256": "2283f601db048b860dc5436669a10f397a173c685f4bf05c8813995ab52907ca",
+      "predictions_sha256": "caa1e4d0e533a217b3b0ec765fe596f9e430e43c9cdd4e7493d88895d61d45c3",
+      "runner_sha256": "29d0da4ee375273df7afe30004dd851b94ea0ef1efe87e0619562b9d63a548ce"
+    },
+    {
+      "directory": "qwen35_continuation_v2",
+      "start_index": 1544,
+      "actual_rows": 1456,
+      "original_requested_rows": 1456,
+      "batch_size": 4,
+      "manifest_sha256": "bb3f9ba46dd4d32292997b5ac7285b3d738cb111f01c69a6605df5893e541fa3",
+      "predictions_sha256": "64db436147c4d1e300ab56436c841c5e2299df70d2d3365c168bf0fd6072793b",
+      "runner_sha256": "29d0da4ee375273df7afe30004dd851b94ea0ef1efe87e0619562b9d63a548ce"
+    }
+  ],
+  "model_decisions": {
+    "keep": 2903,
+    "exclude": 44,
+    "invalid": 45,
+    "hold": 8
+  },
+  "provisional_keep_labels": {
+    "non_urgent": 1672,
+    "unclear": 1199,
+    "urgent": 32
+  },
+  "review_queues": {
+    "provisional_unflagged": 2718,
+    "flagged_for_review": 185,
+    "excluded_or_held_by_model": 97
+  },
+  "flag_counts": {
+    "possible_informational_message_mislabeled_unclear": 52,
+    "credential_or_account_privacy_check": 83,
+    "cancellation_or_reschedule_check": 42,
+    "urgent_without_explicit_immediate_phrase": 13,
+    "mixed_language_check": 1,
+    "sensitive_content_check": 3,
+    "duplicate_after_redaction": 7
+  },
+  "exact_unique_redacted_bodies": 2993,
+  "assistant_audit_selected": 111,
+  "assistant_audit_completed": false,
+  "candidate_sha256": "f48d7ce9f732a36824738302749f63a75ac101b77b4a5d10df4fe10964b76ccf",
+  "predictions_sha256": "fb3f462f2d874d6ab8b73e20f64bc0f55d167683dcf3e619ce408dfd37fbe453",
+  "annotated_sha256": "d83a3c993f5bb5a239c47d26d757957956143ef152bf2cebdbe50cff64813e57",
+  "csv_sha256": "79e12b031d42f63f62374f6cbbf0e6e7b219ee2a0ecd085fe25466fa5c18c710",
+  "runner_sha256": "0e1f42d3941b7d42e1f1fa0c28767237ba2e50e91cba62ccf0b024222fced98a",
+  "human_approved": 0,
+  "training_rows_added": 0,
+  "final_test_rows_added": 0,
+  "limitations": [
+    "Keep labels are local-model suggestions, not accepted training labels or independent gold.",
+    "Unflagged does not mean correct or privacy-cleared. Known pilot semantic errors remain possible.",
+    "This is an enriched historical English SMS/email development pool, not a representative modern notification test.",
+    "All bodies and per-row predictions remain private; receipt times are unverified.",
+    "Assistant audit selection is not completion; stratified sampling cannot establish population accuracy without weighting."
+  ]
+}

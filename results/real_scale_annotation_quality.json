@@ -1,0 +1,39 @@
+{
+  "full_text_rows": 120,
+  "labels": {
+    "non_urgent": 68,
+    "unclear": 47,
+    "urgent": 3
+  },
+  "decisions": {
+    "keep": 118,
+    "hold": 1,
+    "exclude": 1
+  },
+  "source_counts": {
+    "NUS English 2015 XML": 60,
+    "user_supplied_enron_csv": 60
+  },
+  "selected_sha256": "b59d6cd1e6fe2c709434ddae2a402d8a9c6cdcecc4fb557c559041872c172107",
+  "reference_sha256": "2476c03078e34f56f9963a6ef8b91f3daa1775cefdefa22fa78984dde86d4039",
+  "model_predictions_shown_during_reference_review": false,
+  "pilot_rows_excluded": 40,
+  "human_approved": 0,
+  "limitation": "Assistant AI reference, not independent human gold. Both the pool and review are development-exposed.",
+  "model_predictions_sha256": "fb3f462f2d874d6ab8b73e20f64bc0f55d167683dcf3e619ce408dfd37fbe453",
+  "decision_matches": 115,
+  "both_keep_rows": 115,
+  "label_matches": 88,
+  "label_agreement_fraction": 0.7652173913043478,
+  "confusion_counts": {
+    "non_urgent -> non_urgent": 51,
+    "unclear -> unclear": 36,
+    "non_urgent -> unclear": 15,
+    "unclear -> non_urgent": 10,
+    "urgent -> unclear": 2,
+    "urgent -> urgent": 1
+  },
+  "differing_cases": 32,
+  "runner_sha256": "e05979ffa707505da7b834673266478c9f783c51a4840a07adc7a9a82adb6929",
+  "interpretation": "Annotation agreement between two AI reviewers, not classifier test accuracy. Only three urgent reference cases; no reliable urgent performance estimate."
+}

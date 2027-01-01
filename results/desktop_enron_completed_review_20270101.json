@@ -1,0 +1,52 @@
+{
+  "additional_fully_read": 206,
+  "additional_labels": {
+    "non_urgent": 114,
+    "unclear": 80,
+    "urgent": 3
+  },
+  "additional_exclusions": 8,
+  "additional_policy_holds": 1,
+  "shortlist_rows": 270,
+  "total_fully_read": 266,
+  "family_screen_exclusions_not_semantically_reviewed": 4,
+  "total_provisional_labels": {
+    "non_urgent": 143,
+    "unclear": 106,
+    "urgent": 6
+  },
+  "total_provisional_label_rows": 255,
+  "total_semantic_exclusions": 10,
+  "remaining_unreviewed_shortlist": 0,
+  "selected_sha256": "d0c088077aee646b4cf228a4c2d841106a32bc9c39633af076558e7f1d337826",
+  "reviewed_sha256": "b48c182003674ff6906f7cdce480bebbb6f9cf7290e9fe8fd4fcdc252a5bb728",
+  "decisions_file_sha256": {
+    "decisions_001_020.txt": "bfeb8d28f87539da6af5891812d111f5887e41d5db8ea439ae70552be9fa8326",
+    "decisions_021_030.txt": "d4a4ab72b4e46768bbec5ff4f6b9463fae50c406104ba49fcc52e08a12d4242e",
+    "decisions_031_045.txt": "a005b1c24a9efe0952d348d85dd7cf2edcea72f0ad2bfb92d3c186eaa09c3920",
+    "decisions_046_060.txt": "28e99d2b14540e82e75c5d03bde7665c0295f01e7b2afe0e34d18945190f2bac",
+    "decisions_061_075.txt": "1f9b934503501bb279c20072ec7141c3b25e12fdbfdecc2cfa407e1c680c225e",
+    "decisions_076_090.txt": "674ba230a5331f34e99e9c5e5920869f998f4d552603cf34dc5301be057121cc",
+    "decisions_091_105.txt": "ee0ae11df1d8b3939e1ade8ebd496172b4e02534c71e2b19d12ec15912db049c",
+    "decisions_106_120.txt": "994f69fb32989774de65243f61e18089455bab3b9b4fed5c1cf7e66fcc522461",
+    "decisions_121_135.txt": "e89355cf1276ab24a557b468c3fcdc99967e5020c1e39ff7faf17c444d4902fb",
+    "decisions_136_150.txt": "266f5ac0e93352895b7c693ce09d96ce529f22a6422224902e64b27de0cfc621",
+    "decisions_151_165.txt": "c9857b9dcfabe8d15198673012a956d2a040a984e84dd44e94b000faed75d8bb",
+    "decisions_166_180.txt": "c59fd2279d1ee2b13502d28fe41d60a6e4b0b322cd945a6b9b5ccee39919f303",
+    "decisions_181_195.txt": "80f08b4905e2db7fa3e7c1a3b79bdff12439b87168819a673cc3d97f81bcdd18",
+    "decisions_196_206.txt": "af5f014639c581fb7eb5490562dda347b9ebd07e39734ed2fa46233d24d4db70"
+  },
+  "runner_sha256": "d827cf44714b2df7a192ddd6404965cf55b12a7a4f595ce40b74f45843400d4a",
+  "human_approved": 0,
+  "training_rows_added": 0,
+  "final_test_rows_added": 0,
+  "reserved_nine_read": false,
+  "reserved_sixty_semantically_read": false,
+  "limitations": [
+    "Assistant AI annotations, not independent human gold.",
+    "Full supplied bodies reviewed; no links or attachments opened.",
+    "Unverified receipt times prevent calendar deadlines establishing 48-hour urgency.",
+    "Private exports retain residual identifiers and cannot be redistributed.",
+    "Keyword-enriched historical corporate email is not representative of modern phone notifications."
+  ]
+}

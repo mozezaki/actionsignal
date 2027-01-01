@@ -12,10 +12,13 @@ jobs:
       - run: python src/expand_synthetic_2400.py
       - run: python src/audit_new_synthetic_inventory.py
       - run: python src/audit_synthetic2400.py
+      - run: python src/build_synthetic_extension_600.py
+      - run: python src/audit_synthetic_extension.py
       - run: python -m unittest discover -s tests -v
       - run: python src/predict_notification.py --input data/examples/demo_notification.json
       - run: python src/check_public_artifacts.py
       - run: python src/check_final_evidence.py
+      - run: python src/check_real_scale_evidence.py
       - run: python -m pip install -r requirements-presentation.txt -c requirements-baseline-lock.txt
       - run: python src/build_final_evidence_draft.py --out runs/presentation_ci
       - run: python -c "import json; from pathlib import Path; m=json.loads(Path('runs/presentation_ci/manifest.json').read_text()); assert (m['main_slides'],m['appendix_slides'],m['target_seconds']) == (16,2,900)"

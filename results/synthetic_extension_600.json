@@ -1,0 +1,37 @@
+{
+  "rows": 600,
+  "labels": {
+    "urgent": 200,
+    "non_urgent": 200,
+    "unclear": 200
+  },
+  "languages": {
+    "en": 300,
+    "he": 300
+  },
+  "domains": {
+    "payments": 120,
+    "appointments": 120,
+    "deliveries_services": 120,
+    "administration": 120,
+    "personal_work": 120
+  },
+  "scenario_families": 50,
+  "conditions_per_family_per_language": 6,
+  "exact_duplicate_bodies": 0,
+  "missing_receipt_condition_rows": 100,
+  "real_messages_read_by_generator": 0,
+  "generation_method": "Assistant-authored bilingual task bank with deterministic six-condition rendering; no local model generation.",
+  "candidate_sha256": "252da0dfe8a1eff447dfd127c8eb5dcf822d4aa87363cb44161739281e0ae094",
+  "runner_sha256": "bcd35804c2a6731c7ecf1dd53d1097c996bfb487fba78825471027005779f526",
+  "human_approved": 0,
+  "training_rows_added": 0,
+  "frozen_experiment_changed": false,
+  "limitations": [
+    "600 rendered examples are 50 scenario families, not 600 independent scenarios.",
+    "Regular wording makes this a controlled extension, not evidence of realistic message diversity.",
+    "Scenario bank and rendering rules received assistant review; individual rows are not independent human gold.",
+    "Keep all conditions and both languages of a family together when splitting.",
+    "Separate from frozen 2400-row experiments; no old score can be attributed to these new candidates."
+  ]
+}

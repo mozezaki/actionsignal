@@ -1,0 +1,39 @@
+{
+  "source_pool_rows": 3000,
+  "provisional_real_representatives": 2565,
+  "target": 2000,
+  "target_count_met": true,
+  "labels": {
+    "non_urgent": 1502,
+    "unclear": 1021,
+    "urgent": 42
+  },
+  "sources": {
+    "NUS English 2015 XML": 1383,
+    "user_supplied_enron_csv": 1182
+  },
+  "label_origins": {
+    "local_model_suggestion": 2352,
+    "assistant_full_text_review": 213
+  },
+  "excluded_or_deferred": {
+    "unresolved_automated_review_flag": 165,
+    "model_or_assistant_exclude_hold_invalid": 97,
+    "reserved_similarity_component": 64,
+    "similarity_family_alternative": 109
+  },
+  "human_approved": 0,
+  "training_rows_added": 0,
+  "final_test_rows_added": 0,
+  "selected_sha256": "35abf43da2a4a7ba099fa4f0d297fdc0b6062590f2bc36385fe756af871c1652",
+  "csv_sha256": "ac3801e5303e2841dce66ec5461cb144e2854f295beace8ba17403e761267132",
+  "runner_sha256": "1ca82198a14855f33a3983a86fdd6fb5484028562008fb01454446cdf45450c2",
+  "limitations": [
+    "The count target concerns real-source provisional development examples, not validated gold labels.",
+    "Labels are predominantly local AI suggestions. Full-text assistant review is explicitly identified per row.",
+    "One representative per detected similarity component does not certify semantic independence.",
+    "Receipt times are unverified; known language, privacy, domain-shift and annotation limitations remain.",
+    "No privacy clearance or redistribution permission is implied; all text stays private.",
+    "Reserved-similarity exclusions and quality filtering enrich the sample; label proportions are not population prevalence."
+  ]
+}

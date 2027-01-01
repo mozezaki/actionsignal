@@ -1,0 +1,28 @@
+{
+  "full_text_rows": 21,
+  "labels": {
+    "urgent": 12,
+    "unclear": 5,
+    "non_urgent": 3
+  },
+  "decisions": {
+    "keep": 20,
+    "hold": 1
+  },
+  "source_counts": {
+    "NUS English 2015 XML": 4,
+    "user_supplied_enron_csv": 17
+  },
+  "selected_sha256": "1c3f7de9c30763d599dbc2463f99dd7488c5023d0ad5ed801c8f7df2fe9aeee3",
+  "reference_sha256": "5c49ea4efb2be96781c2ac826ac03418f6bc1587d9c45a996008c140af2941c0",
+  "runner_sha256": "33ddf8f02728ae28a6d6e778c78435f8b53176f7a0c4da7e5ec5c830deeb3bb9",
+  "human_approved": 0,
+  "training_rows_added": 0,
+  "final_test_rows_added": 0,
+  "limitations": [
+    "Selected on model urgent predictions, not a representative accuracy sample.",
+    "Disjoint from the 120-case quality sample and 88-case focused review; may overlap the development pilot.",
+    "Reserved-linked similarity components are excluded. All supplied bodies are read before decisions.",
+    "Assistant AI corrections are development annotations, not independent human gold."
+  ]
+}

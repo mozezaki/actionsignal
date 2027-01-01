@@ -1,0 +1,21 @@
+{
+  "frozen_rows": 2400,
+  "extension_rows": 600,
+  "combined_distinct_bodies": 3000,
+  "exact_cross_inventory_collisions": 0,
+  "extension_numeric_masked_unique_bodies": 600,
+  "cross_inventory_near_pairs_at_090": 0,
+  "extension_rows_in_near_cross_pairs": 0,
+  "extension_scenario_families": 50,
+  "candidate_sha256": "252da0dfe8a1eff447dfd127c8eb5dcf822d4aa87363cb44161739281e0ae094",
+  "frozen_arm_sha256": {
+    "general": "60f985ed3dfa32959f66bb75589ee6150c093d6baaaec323ffbd2262ce0ea8a7",
+    "targeted": "2465dce6af665cf2790a31519d7634fcc7553d6448cc2374814fba6c8b640d23"
+  },
+  "runner_sha256": "d1e8653ffc5ffd1e5f963fe27b7685797f91813ebc4a7899e23a9b29ea961bca",
+  "limitations": [
+    "Distinct text and low character similarity do not prove independent scenarios or natural language diversity.",
+    "The 600 rows remain deterministic variants of 50 bilingual scenario families.",
+    "No real-source text or evaluation data are read by this audit."
+  ]
+}

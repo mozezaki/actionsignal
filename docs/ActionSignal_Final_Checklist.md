@@ -36,6 +36,9 @@ These entries summarize the guides. Completion requires evidence in the final pa
 | Material | Count | Meaning |
 |---|---:|---|
 | New synthetic training inventory | 2,400 | 1,200/arm; 400/class, 600/language, 240/domain per arm |
+| Separate synthetic extension candidates | 600 | 300/language, 200/class; 50 scenario families; not included in frozen scores |
+| New real-source pool screened locally | 3,000 | 1,500 NUS SMS and 1,500 Enron emails; development-only AI annotations |
+| Filtered real representatives | 2,565 | 42 urgent / 1,502 non-urgent / 1,021 unclear; 213 full-text assistant labels and 2,352 model suggestions |
 | Latest additions within inventory | 2,088 | Template rendering from 50 bilingual task definitions; substantial reuse |
 | Historical synthetic material | 210 | Separate from the controlled comparison |
 | Reused real development set | 36 | 6 urgent, 19 non-urgent, 11 unclear; never an independent final test |
@@ -45,7 +48,7 @@ These entries summarize the guides. Completion requires evidence in the final pa
 | Fresh public reserved candidates | 60 | 20 NUS, 40 Enron; unread semantically; not a final split |
 | Earlier private reserved candidates | 9 | Not evaluated; labels/split need validation |
 | SpamAssassin pilot | 30 reviewed | 6 service-notice cases: 3 non-urgent, 3 unclear; no urgent cases |
-| Desktop Enron review | 60 reviewed | 58 provisional AI labels: 3 urgent, 29 non-urgent, 26 unclear; 2 exclusions |
+| Desktop Enron review | 266 fully read | 255 provisional AI labels: 6 urgent, 143 non-urgent, 106 unclear; 10 exclusions and one hold; four additional family-screen exclusions |
 
 Counts are not additive: collections overlap and frozen copies are not new examples. The imported 10,800 NotifAI rows are synthetic source material, not accepted real notifications. Public-source timestamps are not automatically verified receipt times.
 
@@ -75,6 +78,10 @@ Qwen extraction-plus-policy achieved development macro-F1 0.642 versus 0.610 for
 - [x] Locate and audit all desktop downloads, duplicate archives and overlap with existing sources. [Report](downloaded_datasets_review_20270101.md).
 - [ ] Complete download URL/release/license verification before redistribution; CSV attribution remains provisional.
 - [x] Read and sort the first 60 diverse Enron candidates; preserve AI-label provenance and exposure ledger.
+- [x] Complete the 270-row Enron shortlist: 266 full-text reviews and four family-screen exclusions.
+- [x] Exceed Daniel's 2,000-real-message volume target with 2,565 provisional representatives from a screened 3,000-row pool. This is our target, not an additional professor requirement.
+- [x] Record 229 explicit assistant decisions within the new pool, including all retained urgent examples; keep the 120-case quality sample separate from targeted review. [Expansion evidence](real_scale_expansion_20270101.md).
+- [ ] Improve the remaining model-only annotations. The 120-case audit showed 76.5% label agreement among jointly retained cases; the volume milestone does not establish benchmark quality.
 - [ ] Review relevant candidates, redact identifiers, deduplicate and preserve source/template/contributor groups. Avoid Indian content as requested.
 - [ ] Prioritize genuine required-action urgent cases and Hebrew coverage. Aim for 50 validation and 100 test examples, with 25/class in test if feasible; never force labels or conceal enriched sampling.
 - [ ] Resolve the six cancellation-policy holds before label freeze; document changes and affected historical results.
@@ -83,7 +90,7 @@ Qwen extraction-plus-policy achieved development macro-F1 0.642 versus 0.610 for
 - [ ] Lock labels, group assignments, hashes, model revisions, prompts, hyperparameters and selection rules before scoring.
 - [ ] Execute the [final evaluation protocol](final_evaluation_protocol.md), report all declared systems/seeds, invalid outputs, class support, latency and memory. Do not tune on the test and call the rerun independent.
 
-The real-evaluation gap takes priority over further synthetic volume. No paid cloud services without a budget.
+The real-evaluation gap and annotation quality take priority over further synthetic volume. The newer synthetic inventory now totals 3,000, including the separate 600-row extension. No paid cloud services without a budget. The existing evidence slides predate this expansion and still need an updated data slide after the annotation and final-split decisions.
 
 **Exposure audit update:** an automated comparison of the 38 human decisions against 142 already exposed representations flags five potential family links (4 non-urgent, 1 unclear). The 33 unflagged rows include only one urgent and no unclear messages; they are not cleared as independent test data. Labels remain unchanged. See [the updated readiness assessment](real_evaluation_readiness_update_20270101.md).
 

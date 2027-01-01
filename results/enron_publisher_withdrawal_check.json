@@ -1,0 +1,19 @@
+{
+  "publisher_deletion_list": "https://www.cs.cmu.edu/~enron/DELETIONS.txt",
+  "checked_at": "2027-01-01",
+  "listed_paths": 30,
+  "user_csv_rows": 517401,
+  "user_csv_listed_path_matches": 0,
+  "selected_matches": {
+    "new_pool": 0,
+    "desktop_shortlist": 0
+  },
+  "runner_sha256": "5fe98d3d921a386c488380b120483877e35967a8845e4b000c066e65134a49b6",
+  "release_equivalence_verified": false,
+  "redistribution_approved": false,
+  "limitations": [
+    "Path-only removal-list check does not detect copies under other paths or prove official release equivalence.",
+    "The original download is preserved; any selected matches are deferred from the provisional export.",
+    "CMU requests use of its May 2015 release and attention to participant privacy. No blanket redistribution license was inferred."
+  ]
+}

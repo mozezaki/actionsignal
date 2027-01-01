@@ -1,0 +1,25 @@
+{
+  "rows": 3000,
+  "exact_numeric_masked_bodies": 2977,
+  "similarity_threshold": 0.9,
+  "similarity_components": 2813,
+  "singleton_components": 2753,
+  "repeated_components": 60,
+  "rows_in_repeated_components": 247,
+  "largest_component": 45,
+  "near_duplicate_pairs": 1187,
+  "reserved_links": 74,
+  "direct_reserved_linked_rows": 54,
+  "reserved_linked_component_rows": 64,
+  "components_without_reserved_links": 2810,
+  "candidate_sha256": "f48d7ce9f732a36824738302749f63a75ac101b77b4a5d10df4fe10964b76ccf",
+  "runner_sha256": "e8b4009f9e6b2ff5bd56458366b9ab67461bd576675d6251cd3f924dab3870b6",
+  "reserved_semantic_review": false,
+  "private_nine_read": false,
+  "limitations": [
+    "Numeric masking and character similarity flag candidate families; they are not semantic duplicate certification.",
+    "Keep source contributor/mailbox groups and similarity families together in any future split.",
+    "Linked components remain development-only and are held from future independent evaluation.",
+    "Reserved texts were compared automatically and never displayed for semantic review."
+  ]
+}

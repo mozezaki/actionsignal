@@ -1,0 +1,45 @@
+{
+  "stage": "real_scale_unlabeled_development_pool",
+  "selected": 3000,
+  "target": 3000,
+  "sources": {
+    "NUS English 2015 XML": 1500,
+    "user_supplied_enron_csv": 1500
+  },
+  "groups": 270,
+  "strata": {
+    "service_or_action": 1512,
+    "other_action": 1038,
+    "general": 450
+  },
+  "counters": {
+    "nus_scanned": 55835,
+    "nus_length_excluded": 13903,
+    "nus_duplicate_or_known": 1949,
+    "nus_reserved_group_excluded": 2454,
+    "nus_country_or_content_excluded": 9654,
+    "enron_prior_eligible_scanned": 98936,
+    "enron_length_excluded": 17316,
+    "enron_duplicate_or_known": 202
+  },
+  "eligible_nus": 27875,
+  "eligible_enron": 81418,
+  "candidate_sha256": "f48d7ce9f732a36824738302749f63a75ac101b77b4a5d10df4fe10964b76ccf",
+  "source_sha256": {
+    "nus": "bf73d77fce35c703dab21826cd2c1698205358c2c25b2d43da1f08671b825bdc",
+    "enron_csv": "a605f0a2ca4a4feaa557eb0f2be825914906dca816066d7e58983e7e2e8bd274"
+  },
+  "runner_sha256": "36221f6408badd8a190efd5600edc5551b8eb505d87b731283a8d548ce75e3bd",
+  "labels_assigned": 0,
+  "training_rows_added": 0,
+  "final_test_rows": 0,
+  "reserved_nine_read": false,
+  "reserved_sixty_processing": "automated overlap exclusion only",
+  "limitations": [
+    "Selection is enriched, not representative; country metadata and English language claims are not independently verified.",
+    "Exact deduplication and reserved contributor/mailbox exclusions do not establish independent semantic families.",
+    "No receipt times are verified. All labels will remain AI suggestions until separately validated.",
+    "Automatic redaction is incomplete; all texts remain private. No text may become generation input.",
+    "Only existing public-real sources are used; no synthetic messages are mixed into this pool."
+  ]
+}
