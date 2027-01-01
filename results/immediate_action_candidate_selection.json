@@ -1,0 +1,38 @@
+{
+  "rows": 193,
+  "candidate_sources": {
+    "user_supplied_enron_csv": 177,
+    "NUS English 2015 XML": 16
+  },
+  "source_groups": 63,
+  "counters": {
+    "nus_scanned": 55835,
+    "duplicate_or_previous_body": 5219,
+    "nus_reserved_group_excluded": 2454,
+    "nus_country_or_content_excluded": 9654,
+    "enron_csv_scanned": 517401,
+    "selected_similarity_deferred": 23
+  },
+  "all_keyword_candidates": 3619,
+  "selected_sha256": "fdaba4f451777166250f8b86cb014b99f04a2e46c634c14fa494b5ee68295f3d",
+  "runner_sha256": "ca9a2736361483b3a2b19119529e210c2b287c0565836aabaa5ffbce82649145",
+  "source_sha256": {
+    "nus": "bf73d77fce35c703dab21826cd2c1698205358c2c25b2d43da1f08671b825bdc",
+    "enron_csv": "a605f0a2ca4a4feaa557eb0f2be825914906dca816066d7e58983e7e2e8bd274"
+  },
+  "labels_assigned": 0,
+  "assistant_semantic_review": false,
+  "human_approved": 0,
+  "training_rows_added": 0,
+  "final_test_rows_added": 0,
+  "generation_input_allowed": false,
+  "reserved_nine_read": false,
+  "reserved_sixty_semantic_review": false,
+  "limitations": [
+    "Keyword-enriched candidates only, not urgent labels or representative prevalence.",
+    "Existing bodies, reserved source groups and approximate textual similarities excluded automatically.",
+    "One representative per approximate match does not certify semantic independence.",
+    "Receipt times remain unverified. Residual identifiers require private review.",
+    "No original or hypothetical timestamps invented; no source text used for synthetic generation."
+  ]
+}

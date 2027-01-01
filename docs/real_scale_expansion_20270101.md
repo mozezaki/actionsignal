@@ -80,3 +80,15 @@ Urgent examples remain only 1.7% of this working inventory. Prioritize a separat
 - Complete privacy, licensing, receipt-time and source/family audits.
 - Obtain independent review where feasible; otherwise disclose AI labels and their measured disagreement.
 - Lock a final split and protocol before final scoring. Do not report annotation agreement as model performance.
+
+## Immediate-action source expansion and working v2
+
+A new scan searched the complete 55,835-row NUS source and the 517,401-row downloaded Enron CSV, applying the prior Enron eligibility dispositions. Immediate/action wording produced 3,619 candidates before source caps and further screening. The scan excluded previously selected exact bodies and reserved contributors/mailboxes. Of 216 capped candidates, 23 were deferred by approximate character similarity to earlier/reserved bodies or preceding candidates, leaving **193 new candidates (16 NUS, 177 Enron)**. No urgency label was assigned by this scan. [Selection evidence](../results/immediate_action_candidate_selection.json).
+
+All 193 candidates' source groups occur in the existing 3,000-row development pool or completed Enron shortlist (metadata-only group comparison: zero new groups). They are therefore development expansion, not a new group-independent test. Quoted-history parsing is heuristic: manual reading found missed thread boundaries, boilerplate disclaimer matches, optional offers and completed actions. Keyword selection is not a labeler.
+
+The first **60 full-text reviews** covered all 16 SMS candidates and 44 emails with source-group diversity. They retained **16 urgent, 18 non-urgent and 12 unclear** cases, excluded 13 privacy/content cases, and held one attendance refusal under the unresolved cancellation policy. **133 candidates remain unread by the assistant.** Exclusions for residual contacts or tracking identifiers may be repairable; they are retained privately for later redaction, not silently deleted. [Review evidence](../results/real_candidate_review_immediate_001.json).
+
+Appending the 46 retained cases to the prior 2,553-row working inventory yields **working v2: 2,599 messages, with 59 urgent, 1,513 non-urgent and 1,027 unclear**. There are 367 retained assistant-reviewed labels and 2,232 local-model suggestions. All 59 urgent cases have assistant full-text review. Exact normalized bodies and IDs were checked again at merge. No new training or final-test rows have been approved, and the frozen v1 Library exports remain unchanged. [Working inventory evidence](../results/real_working_inventory_v2.json).
+
+The [simulated receipt-context protocol](simulated_receipt_context_protocol.md) documents the separate proposed experiment. Missing timestamps are not grounds for pretending messages were received on invented dates. Real text with simulated timing must be identified as mixed real/synthetic-context augmentation, not additional verified real notifications.
