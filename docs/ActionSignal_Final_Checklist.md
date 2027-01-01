@@ -101,6 +101,7 @@ Qwen extraction-plus-policy achieved development macro-F1 0.642 versus 0.610 for
 - [ ] Finish privacy, receipt, exposure and family audits. Real/held-out text must never become generation input. Translations are derivatives, not new native Hebrew messages.
 - [x] Audit the current source/family graph: 268 conservative groups; urgent cases span 55 groups. Record one possible reserved-candidate overlap and propagate a hold across 14 linked development rows. Reserved text remains semantically unread; 59 unflagged public candidates are not automatically approved. [Audit](real_split_group_audit_20270101.md).
 - [ ] Seek independent second review where feasible. Otherwise disclose single/AI annotation; never claim inter-human agreement or independent human gold.
+- [x] Prepare a private label-blind page for the 59 unflagged public reserved candidates, excluding the one overlap-held source group. Preserve all original reservations and the nine private candidates. Add an importer that retains overlap holds for older exports. No human labels or final-test approvals have been added. [Review steps](reserved_review_next_step.md).
 - [ ] Lock labels, group assignments, hashes, model revisions, prompts, hyperparameters and selection rules before scoring.
 - [ ] Execute the [final evaluation protocol](final_evaluation_protocol.md), report all declared systems/seeds, invalid outputs, class support, latency and memory. Do not tune on the test and call the rerun independent.
 

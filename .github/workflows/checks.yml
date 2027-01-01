@@ -23,6 +23,7 @@ jobs:
       - run: python src/check_expanded_ai_agreement.py
       - run: python src/check_qwen_expanded_agreement.py
       - run: python src/check_whitespace_ablation.py
+      - run: python src/check_reserved_review_preparation.py
       - run: python -m pip install -r requirements-presentation.txt -c requirements-baseline-lock.txt
       - run: python src/build_final_evidence_draft.py --out runs/presentation_ci
       - run: python src/check_presentation_bundle.py --bundle runs/presentation_ci

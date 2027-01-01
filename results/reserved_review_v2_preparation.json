@@ -1,0 +1,32 @@
+{
+  "stage": "unflagged_reserved_human_review_preparation",
+  "parent_rows": 60,
+  "held_rows_omitted": 1,
+  "review_rows": 59,
+  "sources": {
+    "NUS": 20,
+    "Enron": 39
+  },
+  "labels_embedded": 0,
+  "labels_assigned": 0,
+  "training_rows_added": 0,
+  "final_test_rows_added": 0,
+  "reserved_bodies_semantically_read": false,
+  "private_nine_read": false,
+  "original_inputs_modified": false,
+  "parent_sha256": "1b10bdc07a0862c1f8c5362a5dad87a3834dd81094763b8f43ef27ef09f23753",
+  "hold_sidecar_sha256": "9565f4610a3e00394b9bf71b0325e2f42173dc2aad5b8c4e5bb36770975f5db5",
+  "hold_report_sha256": "518d65d65b46a9bc3a8e6984363b1a3a8c8222cd380abd8b399a42a4d487d8f0",
+  "review_source_sha256": "1e94bc43dbfe8e19d85b1a40093016eff74feae9a19525fb2c73eb2e918310a8",
+  "review_html_sha256": "23c12e7fcb2a936c5f73b245cdc09004dc13e508573ad54c4a301abaa0ca8170",
+  "runner_sha256": "122d904b058c900d4e55122c69572064fbb86d152721047e4d1c89cb4f9b9715",
+  "ui_template_sha256": "6ec0188c76befbb4b32af472aeb0a2743d88e2ef20ec0fd1222c0e6492dd55c1",
+  "limitations": [
+    "Unflagged does not certify source/template independence or human-gold labels.",
+    "Receipt timestamps remain unknown; do not invent dates to complete labels.",
+    "Automatic redaction is incomplete; the reviewer must check privacy and context.",
+    "No real bodies were displayed to the assistant or passed to a model.",
+    "Browser autosave migration works only if the old storage is available on the same origin.",
+    "These are 59 existing reserved messages, not 59 additions to the real inventory."
+  ]
+}
