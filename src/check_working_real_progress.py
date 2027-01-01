@@ -95,6 +95,27 @@ def main():
     assert repair_overlap['links']==0 and not repair_overlap['reserved_semantic_review']
     runner(repair_selection,'repair_real_contact_exclusions.py')
     runner(repair_overlap,'audit_repaired_real_overlap.py')
+    follow2=load('real_inventory_review_followup_002.json')
+    assert follow2['input_sha256']==working4['inventory_sha256']
+    assert follow2['input_rows']==working4['total_rows']
+    assert follow2['input_rows']-follow2['newly_deferred']==follow2['retained_rows']
+    assert sum(follow2['batch_decisions'].values())==follow2['full_text_reviewed']
+    assert sum(follow2['transitions'].values())==follow2['full_text_reviewed']
+    assert sum(follow2['batch_labels'].values())==follow2['batch_decisions']['keep']
+    assert follow2['newly_deferred']==sum(follow2['batch_decisions'].get(k,0) for k in ['hold','exclude'])
+    assert sum(follow2['retained_labels'].values())==follow2['retained_rows']
+    assert sum(follow2['retained_label_origins'].values())==follow2['retained_rows']
+    for label,count in follow2['retained_labels'].items():
+        removed=sum(n for transition,n in follow2['transitions'].items() if transition.split(' -> ')[0]==label)
+        assert count==working4['labels'][label]-removed+follow2['batch_labels'].get(label,0)
+    assert follow2['label_changes']==sum(n for transition,n in follow2['transitions'].items()
+        if transition.split(' -> ')[1] in ['urgent','non_urgent','unclear']
+        and len(set(transition.split(' -> ')))==2)
+    origins=follow2['retained_label_origins'];old=working4['label_origins']
+    assert origins['assistant_full_text_review']==old['assistant_full_text_review']+follow2['batch_decisions']['keep']
+    assert origins['local_model_suggestion']==old['local_model_suggestion']-follow2['full_text_reviewed']
+    assert follow2['human_approved']==0 and follow2['training_rows_added']==0 and follow2['final_test_rows_added']==0
+    runner(follow2,'review_real_inventory_batch.py')
     print('Validated frozen-to-working real inventory lineage, counts, review provenance, and no gold/training/test promotion.')
 
 

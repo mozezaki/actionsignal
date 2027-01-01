@@ -38,7 +38,8 @@ These entries summarize the guides. Completion requires evidence in the final pa
 | New synthetic training inventory | 2,400 | 1,200/arm; 400/class, 600/language, 240/domain per arm |
 | Separate synthetic extension candidates | 600 | 300/language, 200/class; 50 scenario families; not included in frozen scores |
 | New real-source pool screened locally | 3,000 | 1,500 NUS SMS and 1,500 Enron emails; development-only AI annotations |
-| Filtered real representatives | 2,565 | 42 urgent / 1,502 non-urgent / 1,021 unclear; 213 full-text assistant labels and 2,352 model suggestions |
+| Frozen filtered real representatives v1 | 2,565 | Historical snapshot; not additional messages |
+| Current real inventory after follow-up 002 | 2,709 | 88 urgent / 1,566 non-urgent / 1,055 unclear; 597 full-text assistant labels and 2,112 model suggestions |
 | Latest additions within inventory | 2,088 | Template rendering from 50 bilingual task definitions; substantial reuse |
 | Historical synthetic material | 210 | Separate from the controlled comparison |
 | Reused real development set | 36 | 6 urgent, 19 non-urgent, 11 unclear; never an independent final test |
@@ -88,6 +89,7 @@ Qwen extraction-plus-policy achieved development macro-F1 0.642 versus 0.610 for
 - [ ] Repair eligible privacy exclusions before considering their inclusion. These source groups overlap development and cannot be called a group-independent test.
 - [x] Review 21 targeted redaction repairs and recover 19 messages (3 urgent), while retaining one exclusion and one policy hold. Working v4 contains 2,722 messages, 86 urgent, 490 assistant-reviewed labels and 2,232 model suggestions. [Evidence](../results/real_working_inventory_v4.json).
 - [x] Refresh private offline review page and CSV to working v4, preserving compatible prior browser decisions without treating AI labels as human reviews.
+- [x] Complete a second 120-case follow-up review: 24 corrected retained labels, 10 exclusions and three policy holds. Current inventory: 2,709 messages, including 88 urgent; 597 assistant-reviewed and 2,112 model-suggested labels. [Evidence](../results/real_inventory_review_followup_002.json).
 - [x] Document [simulated receipt context](simulated_receipt_context_protocol.md) separately from original real timestamps and genuine real-data counts. No simulated dates or new training results claimed.
 - [ ] Review relevant candidates, redact identifiers, deduplicate and preserve source/template/contributor groups. Avoid Indian content as requested.
 - [ ] Prioritize genuine required-action urgent cases and Hebrew coverage. Aim for 50 validation and 100 test examples, with 25/class in test if feasible; never force labels or conceal enriched sampling.
