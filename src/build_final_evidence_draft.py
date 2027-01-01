@@ -30,6 +30,9 @@ def main():
     files=['gliclass_reviewed_pilot_multiseed','reviewed_pilot_model_comparison','receipt_masking_development_ablation',
            'extraction_development_ablation','real_evaluation_readiness','public_real_review_progress','briefed_generation_pilot_review',
            'new_synthetic_inventory','matched156_model_comparison','fixed30_update_comparison','temporal_v1_156','temporal_extraction_v1']
+    files += ['synthetic2400_manifest','synthetic2400_quality','real_email_ai_review_20270101']
+    for optional in ['matched1200_model_comparison','temporal_v1_1200']:
+        if (ROOT/f'results/{optional}.json').exists():files.append(optional)
     reports={n:json.loads((ROOT/f'results/{n}.json').read_text()) for n in files}
     g=reports[files[0]];t=reports[files[1]];receipt=reports[files[2]];q=reports[files[3]]
     assert g['development_rows']==36 and not g['final_test'] and not q['final_test']
@@ -162,7 +165,7 @@ def main():
         caption='Guide: apartsin.com/teaching/guides/final-presentation.html · Related work: empushy.github.io/momm22/')
     # Refresh current evidence while retaining the original 16-slide / 15-minute structure.
     inventory=reports['new_synthetic_inventory'];expanded=reports['matched156_model_comparison'];fixed=reports['fixed30_update_comparison']
-    assert inventory['new_accepted_training_rows']==312 and len(fixed['runs'])==6
+    assert inventory['new_accepted_training_rows']==2400 and len(fixed['runs'])==6
     slides[3]['table'][1]=['New synthetic','312','AI self-reviewed;156/arm; no human gold']
     slides[3]['notes']='יש לנו כעת 312 הודעות סינתטיות חדשות, 156 בכל זרוע. כולן נבדקו בידי עוזר AI ולא בידי מעריך אנושי עצמאי. סט הפיתוח מכיל רק 36 הודעות אמיתיות שכבר שימשו לניסויים. ההחלטות האנושיות הנוספות והמועמדים לבדיקה אינם מבחן סופי נעול.'
     slides[7].update(title='Matched expansion: fixed settings',kicker='156 SYNTHETIC MESSAGES PER ARM',
@@ -197,6 +200,61 @@ def main():
         ['Review workflow;60 fresh candidates','Human labels, privacy and group audit']]
     slides[14]['body'][1]='Observed: expansion and fixed-update controls did not recover pilot performance.'
     slides[14]['notes']='התרומה כרגע היא פרוטוקול דו-לשוני וניסויים שמפרידים פעולה, זמן וחוסר מידע. ההרחבה לא שיפרה ביצועים, וגם הגבלת מספר העדכונים לא פתרה את הבעיה. חילוץ עם כלל החלטה נראה מבטיח בבדיקת הזמנים הסינתטית, אבל אין עדיין הוכחת יתרון על מבחן אמיתי עצמאי. התוצאות השליליות הן חלק מהסיפור המדעי ולא משהו שמסתירים.'
+    # January1 update: preserve completed earlier evidence while reflecting the actual inventory.
+    slides[3]['table']=[['Collection','Count','Permitted interpretation'],
+        ['Synthetic training','2,400','1,200/arm; bank/rule QA; no human gold'],
+        ['Seen real development','36','Repeatedly used; not a final test'],
+        ['Supplied email AI review','99','7 urgent /43 non-urgent /43 unclear /6 holds'],
+        ['Public real AI labels','157','Provisional; overlaps tracked'],
+        ['Fresh public candidates','60','Reserved; no model evaluation']]
+    slides[3]['notes']='יש כעת 2,400 דוגמאות אימון סינתטיות, בחלוקה מאוזנת לשתי זרועות. מתוך התוספת, 2,088 נוצרו בצורה תבניתית מבוקרת. אין כאן טענה שכל שורה היא מצב עצמאי. עברתי גם על 99 הודעות אמיתיות: שבע דחופות, 43 לא דחופות, 43 לא ברורות ושש שממתינות להכרעת מדיניות. אלו תוויות של AI, לא אישור אנושי עצמאי.'
+    slides[5].update(title='Expansion is reproducible, but repetitive',kicker='GENERATION AND QUALITY AUDIT',
+        body=['312 earlier rows +2,088 controlled template instantiations =2,400.',
+            '50 bilingual task definitions; every row checked against authored policy facts.',
+            'Zero exact duplicate bodies;1,754 rows repeat after numeric masking.',
+            'Bank/rules reviewed by AI; individual outputs are not independently reviewed.'],
+        notes='הרחבנו את המאגר בעזרת חמישים הגדרות משימה בשתי שפות וכללי יצירה מבוקרים. הבדיקות האוטומטיות מכסות כל שורה, אבל זה אינו תחליף לבדיקה סמנטית עצמאית. אין כפילויות מדויקות; עם זאת, אחרי הסרת הבדלים מספריים יש חזרתיות רבה. לכן מדווחים גם על משפחות תבנית ולא רק על מספר ההודעות.',
+        caption='Real messages and evaluation cases were not generation inputs. Repeated families are training-only.')
+    slides[13]['table']=[['Completed evidence','Still required before final claims'],
+        ['2,400 synthetic training rows','Independent semantic/annotation audit'],
+        ['99 real email AI reviews','Resolve6 policy holds; verify provenance'],
+        ['Three model families; development runs','Real validation and locked evaluation'],
+        ['Temporal and fixed-update diagnostics','Conclusions supported beyond36 seen rows']]
+    slides[14]['body'][1]='Dataset size is not independent diversity; real-message evaluation remains essential.'
+    slides[6]['caption']='Same 36 development messages. Qwen prompt experiments are separate from the matched synthetic training comparisons.'
+    slides[15]['body'][2]='Next: new real-source review, policy/group freeze, locked evaluation, final rehearsal.'
+    slides[13]['notes']='יעד הכמות הסינתטית הושג: 2,400 הודעות, אבל רבות מהתוספות הן וריאציות של תבניות. העוזר בדק גם את 99 הודעות הדואר, עם שש החלטות מדיניות שעדיין פתוחות. קיימים אימון אמיתי, השוואת מודלים ואבלציות. מה שחסר הוא הערכה אמיתית נעולה עם תוויות ומקורות מתועדים. בדיקת AI אינה הופכת את הדאטה לזהב אנושי עצמאי.'
+    slides[15]['notes']='הקוד והתוצאות המסכמות נמצאים בגיטהאב. הודעות פרטיות ותחזיות פרטניות נשארות פרטיות. הצעדים הבאים הם לבדוק את המקורות החדשים, להכריע במקרי המדיניות, להקפיא את קבוצות ההערכה ולהריץ את ההשוואה הסופית. יעד הכמות הושג, אבל אין עדיין מבחן אמיתי עצמאי. לפני ההצגה צריך לתרגל הסבר של התהליך ושל המגבלות, ולא רק להקריא את המספרים.'
+    if 'matched1200_model_comparison' in reports:
+        latest=reports['matched1200_model_comparison'];s=latest['summaries']
+        assert len(latest['runs'])==12 and latest['final_test'] is False
+        slides[7].update(title='Matched training:1,200 rows per arm',kicker='FROZEN DEVELOPMENT EXPERIMENT',
+            body=['Each arm:400/class;600 Hebrew +600 English;240/domain.',
+                'Same GLiClass settings;5 epochs;1,200 updates and6,000 presentations/run.',
+                'Seeds42 /123 /2026; all six saved checkpoints reloaded.',
+                'Same36 seen real messages; content, method and compute change with size.'],
+            notes='כל זרוע מכילה 1,200 דוגמאות, מאוזנות לפי שפה, תחום ותווית. הגדרות האימון נשמרו, כולל חמישה סבבים ושלושה זרעים. מספר העדכונים גדל עם המאגר, ולכן זה אינו ניסוי שמבודד רק את השפעת הגודל. כל המודלים נשמרו ונטענו מחדש לבדיקה.')
+        slides[8].update(title='Expansion effects vary by model',kicker='MEAN MACRO-F1 ON36 SEEN REAL MESSAGES',plot=None,
+            table=[['Condition','General','Targeted'],
+                ['GLiClass:30/arm',f"{s['gliclass']['general']['previous30_mean_macro_f1']:.3f}",f"{s['gliclass']['targeted']['previous30_mean_macro_f1']:.3f}"],
+                ['GLiClass:156/arm',f"{s['gliclass']['general']['previous156_mean_macro_f1']:.3f}",f"{s['gliclass']['targeted']['previous156_mean_macro_f1']:.3f}"],
+                ['GLiClass:1,200/arm',f"{s['gliclass']['general']['mean_macro_f1']:.3f}",f"{s['gliclass']['targeted']['mean_macro_f1']:.3f}"],
+                ['TF-IDF:1,200/arm',f"{s['tfidf']['general']['mean_macro_f1']:.3f}",f"{s['tfidf']['targeted']['mean_macro_f1']:.3f}"]],
+            notes='הטבלה מציגה את כל שלבי ההרחבה באותו סט פיתוח. אלה ממוצעים של שלושה זרעים, בלי לבחור את התוצאה הטובה ביותר. צריך להשוות גם לבסיס הפשוט ולא להניח שמודל גדול יותר או יותר דוגמאות מבטיחים שיפור. התוצאות עדיין אינן מבחן סופי בלתי תלוי.',
+            caption=f"Three seeds; latest GLiClass SD:{s['gliclass']['general']['sample_sd_macro_f1']:.3f} general /{s['gliclass']['targeted']['sample_sd_macro_f1']:.3f} targeted. More rows also mean more updates.")
+        slides[12]['body'][0]=f"Latest targeted GLiClass: mean macro-F1 {s['gliclass']['targeted']['mean_macro_f1']:.3f}; seed SD {s['gliclass']['targeted']['sample_sd_macro_f1']:.3f}."
+    if 'temporal_v1_1200' in reports:
+        temporal=reports['temporal_v1_1200']
+        assert len(temporal['runs'])==6
+        def range4(key):
+            values=[r['contrasts'][key] for r in temporal['runs']]
+            return f'{min(values)}-{max(values)}/4 across runs' if min(values)!=max(values) else f'{min(values)}/4 in every run'
+        slides[10]['table']=[['Check','GLiClass:1,200/arm','Qwen extraction + policy'],
+            ['49h to48h label transition',range4('expected_49_to_48_transition_correct'),'4/4'],
+            ['Missing receipt handled',range4('missing_receipt_correct'),'4/4'],
+            ['Optional urgency decoys',range4('optional_urgency_decoy_correct'),'3/4'],
+            ['All six variants correct',range4('all_six_correct'),'3/4 families']]
+        slides[10]['notes']='זהו אבחון סינתטי קטן, באותן ארבע משפחות ששימשו קודם. אנו בודקים מעבר מדויק בין 49 ל-48 שעות, מידע חסר והצעות שאינן מחייבות פעולה. הטבלה מציגה את הטווח בכל ששת המודלים לאחר ההרחבה. אין להסיק מציון באבחון הזה על דיוק בעולם האמיתי.'
     prs=Presentation();prs.slide_width=Inches(W);prs.slide_height=Inches(H)
     def rgb(c):return RGBColor.from_string(c.lstrip('#'))
     with PdfPages(out/'ActionSignal_Final_Evidence_Draft.pdf') as pdf:
@@ -231,7 +289,7 @@ def main():
                 y=1.85
                 for line in s['body']:text('• '+line,.8,y,11.8,22);y+=1.12
             if s['caption']:text(s['caption'],.7,6.55,11.9,12,MUTED)
-            text('DEVELOPMENT EVIDENCE · DRAFT · 30 DEC 2026',.65,7.15,10.5,10,MUTED);text(str(number),12.1,7.15,.5,10,MUTED)
+            text('DEVELOPMENT EVIDENCE · DRAFT · 1 JAN 2027',.65,7.15,10.5,10,MUTED);text(str(number),12.1,7.15,.5,10,MUTED)
             slide.notes_slide.notes_text_frame.text=s['notes']
             pdf.savefig(fig,facecolor=BG);fig.savefig(out/f'slide_{number:02}.png',dpi=110,facecolor=BG);plt.close(fig)
     prs.save(out/'ActionSignal_Final_Evidence_Draft.pptx')
@@ -239,6 +297,7 @@ def main():
     for i,s in enumerate(slides,1):notes.append(f'<section><h2>{i}. <span dir="ltr">{html.escape(s["title"])}</span></h2><small>זמן יעד: {s["seconds"]} שניות</small><p>{html.escape(s["notes"])}</p></section>')
     notes.append('<h2>תשובות קצרות לשאלות צפויות</h2><p><b>מה החידוש?</b> בדיקה מבוקרת של פעולה, מועד והקשר חסר, בדאטה דו-לשוני. לא טענת ראשוניות.</p><p><b>למה רק36 דוגמאות בהערכה?</b> זהו סט פיתוח קיים. עדיין צריך להשלים הערכה עצמאית עם יותר דוגמאות נדירות.</p><p><b>למה AI בודק את הדאטה שלו?</b> זו מגבלה מפורשת. בדיקת מבנה וביקורת של העוזר אינן תחליף לאימות אנושי עצמאי.</p><p><b>האם היעד2400 הושג?</b> לא. יש72 הודעות חדשות שאושרו לביקורת AI; כל יתר התכנון אינו דאטה שהופק.</p><p><b>האם timestamps עוזרים?</b> בממוצע בפיילוט כן, אבל האפקט לא אחיד ואינו מוכיח חישוב תאריכים תקין.</p></html>')
     notes=[n.replace('יש72 הודעות','יש312 הודעות') for n in notes]
+    notes[-1]='<h2>תשובות קצרות לשאלות צפויות</h2><p><b>מה התרומה?</b> השוואה מבוקרת של דרישת פעולה, זמן ומידע חסר בשתי שפות, לצד חילוץ עובדות וכלל החלטה מפורש. אין טענת ראשוניות.</p><p><b>האם יש 2,400 דוגמאות?</b> כן. מתוכן 2,088 הן מופעים של תבניות מבוקרות. מספר השורות אינו מספר המצבים העצמאיים.</p><p><b>מי בדק את ההודעות?</b> ה-AI בדק את 99 ייצוגי האימיילים ואת הגדרות היצירה. בדיקות אוטומטיות מכסות את כל התוספת הסינתטית. אין טענה לבדיקה אנושית עצמאית.</p><p><b>האם זה מבחן סופי?</b> לא. תוצאות המודלים משתמשות ב-36 הודעות פיתוח שכבר נצפו. נדרשים סט הערכה מתועד ומגבלות ברורות.</p><p><b>האם זמני הקבלה אמינים?</b> זמני המקורות האמיתיים לא אומתו באופן עצמאי. זמני הדוגמאות הסינתטיות נכתבו כחלק מהתרחיש.</p></html>'
     (out/'ActionSignal_Hebrew_Speaking_Notes_Draft.html').write_text('\n'.join(notes),encoding='utf-8')
     manifest=dict(status='evidence_draft_not_final_submission',slides=len(slides),target_seconds=sum(s['seconds'] for s in slides),
                   runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),

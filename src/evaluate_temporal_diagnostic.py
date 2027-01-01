@@ -67,7 +67,7 @@ def contrast_metrics(rows, predictions):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--build-only',action='store_true')
-    parser.add_argument('--training-count',type=int,choices=[30,156],default=30)
+    parser.add_argument('--training-count',type=int,choices=[30,156,1200],default=30)
     args=parser.parse_args()
     rows=build_rows()
     path=ROOT/'data/diagnostics/temporal_v1.jsonl'
@@ -81,7 +81,7 @@ def main():
     path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(raw)
     if args.build_only:
         print(json.dumps(dict(rows=len(rows),groups=4,labels=dict(Counter(r['label'] for r in rows)),sha256=hashlib.sha256(raw).hexdigest())));return
-    run_name='temporal_v1' if args.training_count==30 else 'temporal_v1_156'
+    run_name='temporal_v1' if args.training_count==30 else f'temporal_v1_{args.training_count}'
     out=ROOT/f'runs/diagnostics/{run_name}'
     if out.exists():raise FileExistsError('Preserve first diagnostic run')
     import torch

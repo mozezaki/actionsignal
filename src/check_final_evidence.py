@@ -28,19 +28,20 @@ def check_run(run, support):
 
 
 def main():
-    names=['matched156_model_comparison','fixed30_update_comparison','temporal_v1_156']
+    names=['matched156_model_comparison','fixed30_update_comparison','temporal_v1_156',
+           'matched1200_model_comparison','temporal_v1_1200']
     checked=0
     for name in names:
         result=json.loads((ROOT/f'results/{name}.json').read_text())
         if result['final_test'] is not False or result['label_order']!=LABELS: raise ValueError('Evidence scope changed')
-        expected=12 if name=='matched156_model_comparison' else 6
+        expected=12 if name.startswith('matched') else 6
         if len(result['runs'])!=expected: raise ValueError('Incomplete runs')
         identities={(r.get('model','gliclass'),r['arm'],r['seed']) for r in result['runs']}
         models=['gliclass','tfidf'] if expected==12 else ['gliclass']
         if identities!={(m,a,s) for m in models for a in ['general','targeted'] for s in [42,123,2026]}:
             raise ValueError('Missing or duplicate seed/arm')
         for run in result['runs']:
-            check_run(run,[8,12,4] if name=='temporal_v1_156' else [6,19,11]);checked+=1
+            check_run(run,[8,12,4] if name.startswith('temporal') else [6,19,11]);checked+=1
     print(f'Validated{checked} expanded/fixed-update/temporal runs: support, per-class metrics, accuracy, macro-F1 and complete seed coverage.')
 
 

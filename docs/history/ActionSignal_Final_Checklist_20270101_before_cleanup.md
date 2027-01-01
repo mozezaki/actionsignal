@@ -1,3 +1,5 @@
+> Historical snapshot. The active checklist is [here](../ActionSignal_Final_Checklist.md). Relative links were relocated for this archive folder.
+
 # ActionSignal — final completion checklist
 
 **Finish by: 9 January 2027, 18:00 Israel time.** Working freeze: 8 January. Owner: Daniel, with assistant implementation/research support. Updated30 December2026. The professor has not reviewed this notification project; feedback about old models and small data came from the separate package project.
@@ -40,10 +42,10 @@ The requirement column condenses the professor's guides. Evidence and targets ar
 
 **1 January 2027 update (supersedes older progress notes below):** the controlled synthetic inventory is now 2,400 unique exact-text rows, 1,200 per arm. The additional 2,088 rows use 50 bilingual task definitions and substantial template reuse; they are not 2,088 independent scenarios or individually human-reviewed messages. All 99 Dot email candidates have received assistant review: 7 urgent, 43 non-urgent, 43 unclear, and 6 unresolved policy holds. These remain AI annotations, with no promotion to human gold or an independent test set. Six TF-IDF fits on the 1,200-per-arm bundles are complete; the six GLiClass development runs are in progress. The older 312-row results below remain historical evidence.
 
-The SpamAssassin service-notice pilot reviewed 30 emails and found only 6 relevant cases (3 non-urgent, 3 unclear). No urgent cases or final-test rows were added. See [source audit](real_dataset_shortlist_20270101.md). Daniel is downloading three additional datasets; their identities and locations have not yet been supplied.
+The SpamAssassin service-notice pilot reviewed 30 emails and found only 6 relevant cases (3 non-urgent, 3 unclear). No urgent cases or final-test rows were added. See [source audit](../real_dataset_shortlist_20270101.md). Daniel is downloading three additional datasets; their identities and locations have not yet been supplied.
 
-- **Fixed-update ablation complete:** six expanded-pool GLiClass runs capped at30 updates achieved mean macro-F1 0.456 general / 0.402 targeted. All checkpoints reloaded and actual exposure counts were verified. The cap did not recover pilot performance; see [fixed-update evidence](fixed_update_ablation.md). This is development evidence, not completion of final evaluation.
-- **312 accepted new synthetic rows, 156/arm:** all now used in six GLiClass fine-tunes and six TF-IDF fits. Expanded mean development macro-F1: GLiClass0.478/0.468 and TF-IDF0.333/0.310 (general/targeted), lower than the earlier30/arm pilot. All six neural checkpoints failed the expected49-to-48-hour transition on the synthetic diagnostic. See [expanded comparison](matched156_model_comparison.md). Final real evaluation remains pending; do not mark its gates complete.
+- **Fixed-update ablation complete:** six expanded-pool GLiClass runs capped at30 updates achieved mean macro-F1 0.456 general / 0.402 targeted. All checkpoints reloaded and actual exposure counts were verified. The cap did not recover pilot performance; see [fixed-update evidence](../fixed_update_ablation.md). This is development evidence, not completion of final evaluation.
+- **312 accepted new synthetic rows, 156/arm:** all now used in six GLiClass fine-tunes and six TF-IDF fits. Expanded mean development macro-F1: GLiClass0.478/0.468 and TF-IDF0.333/0.310 (general/targeted), lower than the earlier30/arm pilot. All six neural checkpoints failed the expected49-to-48-hour transition on the synthetic diagnostic. See [expanded comparison](../matched156_model_comparison.md). Final real evaluation remains pending; do not mark its gates complete.
 - **210 historical synthetic messages:**180 AI-reviewed training examples plus30 reviewed/adjudicated pilot examples. Preserve prior experiments separately.
 - **36 seen real development messages:**6urgent,19non-urgent,11unclear. These are not independent test data.
 - **9 reserved real candidates:**still need human labels and split checks. No model evaluation on them during this work.
@@ -76,7 +78,7 @@ Fallback by2January: if GLiClass training integration fails, fine-tune a Qwen3 s
 
 ## Experiments and evaluation lock
 
-The [prospective final evaluation protocol](final_evaluation_protocol.md) makes the procedure below concrete. It is written after development results, before final evaluation; no test lock is complete. Final training seeds remain13/42/73. Completed development runs used42/123/2026 and must not be relabeled as final experiments.
+The [prospective final evaluation protocol](../final_evaluation_protocol.md) makes the procedure below concrete. It is written after development results, before final evaluation; no test lock is complete. Final training seeds remain13/42/73. Completed development runs used42/123/2026 and must not be relabeled as final experiments.
 
 - E1:TF-IDF and fine-tuned GLiClass, general1,200 vs targeted1,200, same validation/test, seeds13/42/73. Use validation macro-F1 for selection. Balance class/language/domain and match compute/search budgets.
 - E2:Qwen zero-shot vs fixed few-shot (examples only from training/development). Freeze prompts before test. Invalid outputs count as failures and are reported; do not silently drop them.

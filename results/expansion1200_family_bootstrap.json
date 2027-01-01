@@ -1,0 +1,201 @@
+{
+  "stage": "posthoc_historical_development_uncertainty",
+  "final_test": false,
+  "development_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+  "expanded_training_rows_per_arm": 1200,
+  "prediction_sha256": {
+    "gliclass_reviewed30_general_seed42": "03d0cabbd0935f1308df04164c0665965d3e1030a93b62c17aae5f7de660e7ba",
+    "gliclass_reviewed30_general_seed123": "3d7163ccdc739dff4f75f012437742f07dd033a07ed0172bae4da59b0a3e916d",
+    "gliclass_reviewed30_general_seed2026": "b710c1f2c49c5e62401a8a813738ec656a648baf309fb015b1384c88bef999ab",
+    "gliclass_reviewed30_targeted_seed42": "599ada5f19d4c22b36b632a5bb5b9d6ccf35a79e8c3a826bbe1131787c8e8872",
+    "gliclass_reviewed30_targeted_seed123": "0e99ece67afcd4f1b27e200fc2c33d6881a5663dc81f21c8c7116f3e67ae0eb5",
+    "gliclass_reviewed30_targeted_seed2026": "433f1894665eb10c09337e5a3899d0fc85cef660b61f383103ef885d34835774",
+    "gliclass_reviewed1200_general_seed42": "1c57cb733297aee0864dbd1915c4a43bbd475ee177512a4dc6ec7f1cbd577de7",
+    "gliclass_reviewed1200_general_seed123": "e0b829ed9c7950231b466de362be64804572ba4cfa3df60f7cd7f432c89b2c38",
+    "gliclass_reviewed1200_general_seed2026": "4b366167327ae5e80d6be181713cce73597701dd6a36cad68688e438a81e8bb7",
+    "gliclass_reviewed1200_targeted_seed42": "17eda52355fe315afb6235e17984682c2993147424197756082dcb3435a37104",
+    "gliclass_reviewed1200_targeted_seed123": "abd701438e073b740e9c5fe234af15e329148c86c5790da6c2a93239c59e1d65",
+    "gliclass_reviewed1200_targeted_seed2026": "e57613939b6055946f21cbc7322305571ba84590e40a048588d813cc8178ae9c"
+  },
+  "comparisons": [
+    {
+      "comparison": "expanded_minus_pilot_general",
+      "training_seed": 42,
+      "metric": "macro_f1",
+      "difference": "right_minus_left",
+      "observed_delta": -0.08230134158926722,
+      "percentile_95_interval": [
+        -0.2180570351295438,
+        0.053112271612271486
+      ],
+      "draws": 5000,
+      "seed": 42,
+      "rows": 36,
+      "families": 35,
+      "draws_missing_at_least_one_class": 4,
+      "resampling": "families with replacement; same sampled rows for both models",
+      "absent_class_policy": "fixed three-class macro-F1; absent class with no predictions contributes zero",
+      "limitation": "Conditional on observed families and their grouping; not training-seed variability or proof of test independence."
+    },
+    {
+      "comparison": "expanded_minus_pilot_targeted",
+      "training_seed": 42,
+      "metric": "macro_f1",
+      "difference": "right_minus_left",
+      "observed_delta": -0.07718643012760662,
+      "percentile_95_interval": [
+        -0.2566190096453254,
+        0.12204240727825619
+      ],
+      "draws": 5000,
+      "seed": 42,
+      "rows": 36,
+      "families": 35,
+      "draws_missing_at_least_one_class": 4,
+      "resampling": "families with replacement; same sampled rows for both models",
+      "absent_class_policy": "fixed three-class macro-F1; absent class with no predictions contributes zero",
+      "limitation": "Conditional on observed families and their grouping; not training-seed variability or proof of test independence."
+    },
+    {
+      "comparison": "expanded_targeted_minus_general",
+      "training_seed": 42,
+      "metric": "macro_f1",
+      "difference": "right_minus_left",
+      "observed_delta": 0.047852474323062555,
+      "percentile_95_interval": [
+        -0.11326368272876398,
+        0.21368719861929894
+      ],
+      "draws": 5000,
+      "seed": 42,
+      "rows": 36,
+      "families": 35,
+      "draws_missing_at_least_one_class": 4,
+      "resampling": "families with replacement; same sampled rows for both models",
+      "absent_class_policy": "fixed three-class macro-F1; absent class with no predictions contributes zero",
+      "limitation": "Conditional on observed families and their grouping; not training-seed variability or proof of test independence."
+    },
+    {
+      "comparison": "expanded_minus_pilot_general",
+      "training_seed": 123,
+      "metric": "macro_f1",
+      "difference": "right_minus_left",
+      "observed_delta": -0.1024127832951362,
+      "percentile_95_interval": [
+        -0.2771870512186151,
+        0.07026003319641416
+      ],
+      "draws": 5000,
+      "seed": 42,
+      "rows": 36,
+      "families": 35,
+      "draws_missing_at_least_one_class": 4,
+      "resampling": "families with replacement; same sampled rows for both models",
+      "absent_class_policy": "fixed three-class macro-F1; absent class with no predictions contributes zero",
+      "limitation": "Conditional on observed families and their grouping; not training-seed variability or proof of test independence."
+    },
+    {
+      "comparison": "expanded_minus_pilot_targeted",
+      "training_seed": 123,
+      "metric": "macro_f1",
+      "difference": "right_minus_left",
+      "observed_delta": -0.17754728312082613,
+      "percentile_95_interval": [
+        -0.41000151138544,
+        0.0698789883999128
+      ],
+      "draws": 5000,
+      "seed": 42,
+      "rows": 36,
+      "families": 35,
+      "draws_missing_at_least_one_class": 4,
+      "resampling": "families with replacement; same sampled rows for both models",
+      "absent_class_policy": "fixed three-class macro-F1; absent class with no predictions contributes zero",
+      "limitation": "Conditional on observed families and their grouping; not training-seed variability or proof of test independence."
+    },
+    {
+      "comparison": "expanded_targeted_minus_general",
+      "training_seed": 123,
+      "metric": "macro_f1",
+      "difference": "right_minus_left",
+      "observed_delta": -0.013968420042588858,
+      "percentile_95_interval": [
+        -0.15779471095274586,
+        0.12719289730034222
+      ],
+      "draws": 5000,
+      "seed": 42,
+      "rows": 36,
+      "families": 35,
+      "draws_missing_at_least_one_class": 4,
+      "resampling": "families with replacement; same sampled rows for both models",
+      "absent_class_policy": "fixed three-class macro-F1; absent class with no predictions contributes zero",
+      "limitation": "Conditional on observed families and their grouping; not training-seed variability or proof of test independence."
+    },
+    {
+      "comparison": "expanded_minus_pilot_general",
+      "training_seed": 2026,
+      "metric": "macro_f1",
+      "difference": "right_minus_left",
+      "observed_delta": -0.03535400913449699,
+      "percentile_95_interval": [
+        -0.23848797417653633,
+        0.1653506384935933
+      ],
+      "draws": 5000,
+      "seed": 42,
+      "rows": 36,
+      "families": 35,
+      "draws_missing_at_least_one_class": 4,
+      "resampling": "families with replacement; same sampled rows for both models",
+      "absent_class_policy": "fixed three-class macro-F1; absent class with no predictions contributes zero",
+      "limitation": "Conditional on observed families and their grouping; not training-seed variability or proof of test independence."
+    },
+    {
+      "comparison": "expanded_minus_pilot_targeted",
+      "training_seed": 2026,
+      "metric": "macro_f1",
+      "difference": "right_minus_left",
+      "observed_delta": -0.11755236877359648,
+      "percentile_95_interval": [
+        -0.28539213701120714,
+        0.052979736742855076
+      ],
+      "draws": 5000,
+      "seed": 42,
+      "rows": 36,
+      "families": 35,
+      "draws_missing_at_least_one_class": 4,
+      "resampling": "families with replacement; same sampled rows for both models",
+      "absent_class_policy": "fixed three-class macro-F1; absent class with no predictions contributes zero",
+      "limitation": "Conditional on observed families and their grouping; not training-seed variability or proof of test independence."
+    },
+    {
+      "comparison": "expanded_targeted_minus_general",
+      "training_seed": 2026,
+      "metric": "macro_f1",
+      "difference": "right_minus_left",
+      "observed_delta": -0.0708723820936098,
+      "percentile_95_interval": [
+        -0.19848030537980405,
+        0.05905784928871566
+      ],
+      "draws": 5000,
+      "seed": 42,
+      "rows": 36,
+      "families": 35,
+      "draws_missing_at_least_one_class": 4,
+      "resampling": "families with replacement; same sampled rows for both models",
+      "absent_class_policy": "fixed three-class macro-F1; absent class with no predictions contributes zero",
+      "limitation": "Conditional on observed families and their grouping; not training-seed variability or proof of test independence."
+    }
+  ],
+  "runner_sha256": "1d092371fbd6acadbdc326ff12df0013ba07cd8c388fdae3c64ffb09ce138648",
+  "limitations": [
+    "Nine descriptive intervals; no multiplicity-adjusted inference or confirmatory significance claim.",
+    "Existing template_group fields are provisional families, not independently adjudicated source groups.",
+    "Per-seed intervals condition on a fixed trained model; do not combine rows across seeds as independent observations.",
+    "Repeated development reuse and posthoc comparison choice prevent an independent final-test interpretation.",
+    "Training size, update count and content mix changed together."
+  ]
+}

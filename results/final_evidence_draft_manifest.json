@@ -2,7 +2,7 @@
   "status": "evidence_draft_not_final_submission",
   "slides": 16,
   "target_seconds": 900,
-  "runner_sha256": "7ba2c49a08e38823eb11b71f6bf74af877fa034f18c85122061fbc2022ea4aac",
+  "runner_sha256": "8e7ee96edfe6439c77eb25eb1989f9e4f1b0ea6aaa94ec1db546c3d7a7b88ca8",
   "source_hashes": {
     "gliclass_reviewed_pilot_multiseed": "4b168cb17ca65fb1288730dd8f323aa294b9b4d36f1d24f5d76548193db35e2a",
     "reviewed_pilot_model_comparison": "84da72acda89b1305c0da41e2fcc86379dd54939d81a46385597a8e646e96df8",
@@ -11,19 +11,22 @@
     "real_evaluation_readiness": "856b36775847d705570dbc36d9c7e44c0e5b80d5cf5dab3482c00120e25f96a3",
     "public_real_review_progress": "15b99a1829d775171f0d1abfd5e516e17f6eebb00a5210e70e7cdb8c4e363fef",
     "briefed_generation_pilot_review": "8c55ae2abde0f126057696260bacf0b8d2f19794213403e4f3206e2e7b2593ff",
-    "new_synthetic_inventory": "ff70618cc8142b2586431b7fb277564406852d36f7e91fe471e4bd3f37c72e87",
+    "new_synthetic_inventory": "1ae4e27e5b919e54c988490ee2b463bc06a27f8a8ba6346ca59896d4f16a0218",
     "matched156_model_comparison": "eeedb5db87f5cec65c892b93c52b8241143980b0378efcb4cff7245af528fecd",
     "fixed30_update_comparison": "fca07b1256ef6fcd9014b0aba4567642f700512461475d5ad48e041c5f2eb8cb",
     "temporal_v1_156": "3f8db9a494e7d3414cd73aa35f0d979710921dce92a09cbe2d20a558bb80b8bc",
-    "temporal_extraction_v1": "81ddd2b80af2d158ea58ccf6e868469fc6cd1de8faa4d1f347543b9ba271dfcd"
+    "temporal_extraction_v1": "81ddd2b80af2d158ea58ccf6e868469fc6cd1de8faa4d1f347543b9ba271dfcd",
+    "synthetic2400_manifest": "45aec17ad40313ce4798a0067ba86aa700572d2bcefff732c44e4ba2551f452d",
+    "synthetic2400_quality": "4fbd537a0e975e3f6bc0e30bb558f0f9db82954c0dc798e732fc31ada275bba3",
+    "real_email_ai_review_20270101": "aea38251a2a052d9b7dc55be8e1ae7c14ef7cf497673ccb2cb676fd32bea36b6",
+    "matched1200_model_comparison": "a9302598e08a45e5cfb0628a7fcaf7be1e37f14325e6d9a4eb1c91fdf561c5ea",
+    "temporal_v1_1200": "b5d585d2ca3d00f9fea0b7881dec16c3aab0bd617985ff0386573db1e3e5ca76"
   },
   "private_message_bodies_read": false,
   "final_test_results": false,
   "artifacts": {
-    "ActionSignal_Final_Evidence_Draft.pdf": "1065a54ae9c934a806804e333a841ada8280bb6452f504831ad55b44ea4659e1",
-    "ActionSignal_Final_Evidence_Draft.pptx": "67b773f78073a5fa67c91eafda8a1b785b6567c7f1f9a8b904017c1d6527c0e2",
-    "ActionSignal_Hebrew_Speaking_Notes_Draft.html": "bd36b00a1955b5a364d5722ab685b682ea3656913deaf0bcaf9c3ccffb8a401a"
-  },
-  "postbuild_correction": "Corrected Hebrew Q&A count72 to312; slides unchanged",
-  "corrected_builder_sha256": "99092922c18a363e2c23769b85a8ad152d16b97d68f982767edcf7b4057f94f7"
+    "ActionSignal_Final_Evidence_Draft.pdf": "8b5752ec474cd9d63ba9c69eaef2cf0089b45527a044e6d2bd76d7401a36fb30",
+    "ActionSignal_Final_Evidence_Draft.pptx": "bc2be8344c515375f5db257060168e6468dd038cf2238b8a325e5ce6d58e3022",
+    "ActionSignal_Hebrew_Speaking_Notes_Draft.html": "2f89b27fac2c5d27f18970a67813e4dd22e049417fe1c682fefa806826ae15d9"
+  }
 }

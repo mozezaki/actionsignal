@@ -24,7 +24,7 @@ def main():
     report=dict(new_accepted_training_rows=len(rows),target=2400,remaining=2400-len(rows),
                 human_approved=0,batches=batches,arms=arms,
                 historical210_included=False,public_synthetic_imports_included=False,
-                final_test_used=False,latest_completed_model_pilot_training_rows=312,
+                final_test_used=False,latest_completed_model_pilot_training_rows=2400,
                 limitations=['AI self-review, not independent human gold.',
                              'Matched arm distributions do not establish scenario independence.',
                              'Generation methods differ by batch; retain matched method strata.',

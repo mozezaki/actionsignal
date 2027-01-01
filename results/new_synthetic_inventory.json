@@ -76,7 +76,7 @@
   "historical210_included": false,
   "public_synthetic_imports_included": false,
   "final_test_used": false,
-  "latest_completed_model_pilot_training_rows": 312,
+  "latest_completed_model_pilot_training_rows": 2400,
   "limitations": [
     "AI self-review, not independent human gold.",
     "Matched arm distributions do not establish scenario independence.",

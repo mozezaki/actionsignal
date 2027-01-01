@@ -10,7 +10,7 @@ Input: subject, message and a genuine receipt timestamp where available. Output:
 
 - [Working final checklist](docs/ActionSignal_Final_Checklist.md)
 - [Current synthetic inventory](results/new_synthetic_inventory.json)
-- [Expanded matched model comparison](docs/matched156_model_comparison.md) and [earlier pilot](docs/reviewed_pilot_model_comparison.md)
+- [Latest 1,200-per-arm comparison](docs/matched1200_model_comparison.md), [156-per-arm comparison](docs/matched156_model_comparison.md), and [earlier pilot](docs/reviewed_pilot_model_comparison.md)
 - [Fixed-update ablation](docs/fixed_update_ablation.md) and [class error analysis](docs/expansion_error_analysis.md)
 - [Extraction + policy comparison](docs/extraction_development_ablation.md)
 - [Receipt-time ablation](docs/receipt_masking_development_ablation.md)
@@ -31,9 +31,20 @@ Input: subject, message and a genuine receipt timestamp where available. Output:
 
 The historical 210 synthetic rows are separate. The 10,800 imported NotifAI rows are synthetic source material, not real data or approved urgency labels. All2,400 specifications are now filled; frozen copies are not counted twice. See [generation method and repetition audit](docs/dataset_expansion_2400.md). Public-source dates are not silently treated as receipt times.
 
-## Matched training pilot
+## Latest matched development comparison
 
-**Earlier expanded experiment:** the312-row bundle was used in matched156-per-arm runs. The new2,400-row bundle has not yet been trained. Three-seed GLiClass mean macro-F1 was **0.478 general / 0.468 targeted**; TF-IDF was **0.333 / 0.310**. Both models' means declined relative to the earlier pilot below. All six GLiClass checkpoints reloaded successfully, but all missed the expected 49-to-48-hour transition in the separate synthetic diagnostic. These are negative development findings, not final-test results. See [settings, limitations and reproduction](docs/matched156_model_comparison.md).
+All six full-weight GLiClass runs and six TF-IDF fits completed on 1,200 training rows per arm, evaluated on the same 36 development messages.
+
+| Model | General macro-F1 | Targeted macro-F1 |
+|---|---:|---:|
+| TF-IDF + logistic regression | 0.391 | 0.411 |
+| Fine-tuned GLiClass | 0.423 | 0.411 |
+
+GLiClass sample seed SD is 0.064 / 0.008. Every checkpoint reloaded successfully. GLiClass means declined from the 156-per-arm comparison; TF-IDF means increased. Targeted training did not establish an overall advantage. The temporal diagnostic still found zero correct missing-receipt cases in all six runs; only two general-arm runs handled one of four deadline transitions. These are development findings, not final-test scores. [Full comparison and reproduction](docs/matched1200_model_comparison.md).
+
+## Historical matched training pilot
+
+**Earlier expanded experiment:** the312-row bundle was used in matched156-per-arm runs. The new2,400-row bundle has now also completed its development comparison (below). Three-seed GLiClass mean macro-F1 was **0.478 general / 0.468 targeted**; TF-IDF was **0.333 / 0.310**. Both models' means declined relative to the earlier pilot below. All six GLiClass checkpoints reloaded successfully, but all missed the expected 49-to-48-hour transition in the separate synthetic diagnostic. These are negative development findings, not final-test results. See [settings, limitations and reproduction](docs/matched156_model_comparison.md).
 
 The earlier runs below used **only the first 60 new synthetic messages: 30 per arm**, evaluated on the same 36 previously seen real messages. Their results are preserved separately from the expanded experiment.
 
@@ -50,7 +61,7 @@ Hiding receipt time in the three targeted GLiClass checkpoints reduced mean macr
 
 ## Data quality and reproducibility
 
-Each accepted new row records its source method, review decision, literal evidence and AI attribution. Authoring and review are not independent. The new batches have matched class/language/domain counts between arms; cumulative domains are not yet equally represented. The local-generation trial and its repairs are preserved separately from assistant-authored batches.
+Each accepted new row records its source method, review decision, literal evidence and AI attribution. Authoring and review are not independent. The new batches have matched class/language/domain counts between arms; the full 2,400-row inventory now has equal domain counts. The local-generation trial and its repairs are preserved separately from assistant-authored batches.
 
 ```bash
 python -m unittest discover -s tests -v
@@ -66,7 +77,7 @@ A separate24-row synthetic diagnostic exposes a pilot failure: all six GLiClass 
 
 ## Before final submission
 
-Complete the reviewed training expansion, obtain more human-labeled urgent/unclear real examples, resolve the policy edge case, audit source/template groups, freeze a final test and run the predeclared comparisons. The current 16-slide English/PDF draft and Hebrew notes explicitly show these gaps; they are not the final submission package.
+Audit the expanded training data, obtain more independently reviewed urgent/unclear real examples, resolve the policy edge case, audit source/template groups, freeze a final test and run the predeclared comparisons. The current 16-slide English/PDF draft and Hebrew notes explicitly show these gaps; they are not the final submission package.
 
 ## Historical midterm
 

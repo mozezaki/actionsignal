@@ -1,5 +1,6 @@
 """Compare class errors from published aggregates without reading real texts."""
 import hashlib
+import argparse
 import json
 import statistics
 from pathlib import Path
@@ -9,10 +10,18 @@ LABELS = ['urgent', 'non_urgent', 'unclear']
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--include1200',action='store_true')
+    args=parser.parse_args()
     paths = [ROOT/'results/gliclass_reviewed_pilot_multiseed.json', ROOT/'results/matched156_model_comparison.json']
     old, new = [json.loads(path.read_text()) for path in paths]
+    conditions=[(30, old['runs']), (156, [r for r in new['runs'] if r['model'] == 'gliclass'])]
+    if args.include1200:
+        paths.append(ROOT/'results/matched1200_model_comparison.json')
+        expanded=json.loads(paths[-1].read_text())
+        conditions.append((1200, [r for r in expanded['runs'] if r['model']=='gliclass']))
     rows = []
-    for size, runs in [(30, old['runs']), (156, [r for r in new['runs'] if r['model'] == 'gliclass'])]:
+    for size, runs in conditions:
         for arm in ['general', 'targeted']:
             selected = sorted([r for r in runs if r['arm'] == arm], key=lambda r: r['seed'])
             if sorted(r['seed'] for r in selected) != [42, 123, 2026]: raise ValueError('Unexpected seeds')
@@ -36,7 +45,8 @@ def main():
                      'Class-level aggregates cannot establish message-level causes or paired significance.',
                      'Training volume, update count and content mix changed together.',
                      'No private text or identifiers were read by this analysis.'])
-    (ROOT/'results/expansion_error_comparison.json').write_text(json.dumps(result,indent=2)+'\n')
+    filename='expansion1200_error_comparison.json' if args.include1200 else 'expansion_error_comparison.json'
+    (ROOT/'results'/filename).write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(rows,indent=2))
 
 
