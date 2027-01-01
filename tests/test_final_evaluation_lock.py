@@ -82,6 +82,10 @@ class FinalGateTests(unittest.TestCase):
         with patch('check_final_evaluation_lock.checked_artifact',side_effect=lambda root,d:payload[d['path']]):
             result=validate_lock(manifest,Path.cwd());self.assertEqual(result['models_executed'],0)
             self.assertFalse(result['semantic_independence_certified_by_this_script'])
+            manifest.update(evaluation_scope='independent_final',independence_audit_ref='family_audit')
+            with self.assertRaisesRegex(ValueError,'sample_targets_unmet'):
+                validate_lock(manifest,Path.cwd())
+            manifest['evaluation_scope']='exploratory_human_reviewed'
             payload['validation']=json.dumps(self.row(id='second-fixture',split='validation')).encode()
             manifest['evaluation_splits']['validation']=dict(path='validation',rows=1)
             with self.assertRaisesRegex(ValueError,'group_overlap'):

@@ -92,6 +92,10 @@ def validate_lock(manifest, root):
     if manifest['evaluation_scope']=='independent_final':
         if not manifest.get('independence_audit_ref'):raise ValueError('independence_evidence_required')
         if manifest['independence_audit_ref'] not in artifacts:raise ValueError('independence_artifact_missing')
+        if summary.get('validation',{}).get('rows',0)<50 or summary['test']['rows']<100:
+            raise ValueError('original_sample_targets_unmet_use_exploratory_scope')
+        if min(summary['test']['labels'].values())<25:
+            raise ValueError('original_class_targets_unmet_use_exploratory_scope')
     return dict(status='recorded_lock_checks_passed',evaluation_scope=manifest['evaluation_scope'],splits=summary,
                 semantic_independence_certified_by_this_script=False,models_executed=0)
 

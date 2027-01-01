@@ -38,6 +38,8 @@ The group ledger contains `training_groups` and `development_groups`. An `indepe
 
 `evaluation_splits` contains `test` and, when available, `validation`. Each descriptor records `path`, `sha256` and `rows`. Paths must resolve inside the project. Empty splits, wrong hashes/counts, duplicate IDs and overlapping source/family groups are rejected. The two alternative training arms may share matched scenario families; evaluation groups must not overlap either arm, development, or the other evaluation split.
 
+The `independent_final` scope also checks this project's original 50-validation/100-test and 25-per-test-class targets. A smaller sample must use the declared exploratory scope. These counts are project choices, not professor requirements or a mathematical guarantee of independence; size alone never certifies a test set.
+
 ## Audited evaluation rows
 
 Rows retain the original message and provenance fields and must provide the following checked metadata:
