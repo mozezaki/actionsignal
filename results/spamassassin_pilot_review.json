@@ -1,0 +1,22 @@
+{
+  "rows_read": 30,
+  "scope_excluded": 24,
+  "provisional_labels": {
+    "unclear": 3,
+    "non_urgent": 3
+  },
+  "urgent_rows": 0,
+  "human_approved": 0,
+  "final_test_approved": 0,
+  "training_rows_added": 0,
+  "selection_sha256": "8c54bcda6213d377896dac782499b869a4af0939f5354a24990d19553f128bbe",
+  "reviewed_sha256": "5cee35ea3c03b5a8796b11b7744cb0a448434f263beb5016e39c776507dc8ba8",
+  "scope": "Narrow service-notice fit pilot; exclusions are not claims that technical or promotional emails have no urgency label.",
+  "conclusion": "Low yield for service notices and no urgent example in this selected pilot; do not bulk-add the corpus to meet a size target.",
+  "limitations": [
+    "Small keyword/length-enriched sample; not a corpus prevalence estimate.",
+    "Three non-urgent and three unclear labels are AI annotations with unverified receipt times.",
+    "Automatic redaction leaves names, addresses, domains and signatures; no publication approval.",
+    "Existing reserved60 and private9 were not displayed or semantically reviewed."
+  ]
+}

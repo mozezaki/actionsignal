@@ -1,6 +1,8 @@
 # Real-message dataset search:1January2027
 
-Purpose: expand genuine English/Hebrew notification evaluation material. Public corpus size is not an accepted urgency dataset size. No new rows are counted as reviewed or accepted from this search.
+Purpose: expand genuine English/Hebrew notification evaluation material. Public corpus size is not an accepted urgency dataset size.
+
+**Subsequent pilot result:** the official SpamAssassin ham archives were downloaded and30 selected messages reviewed by the assistant. Only6 fit the narrow service-notice pilot scope (3non-urgent,3unclear); none was clearly urgent. This changes the initial recommendation below: retain it as a possible source of routine controls, but do not prioritize bulk annotation to fill the urgent-message gap. No human gold, training rows or final-test rows were added.
 
 ## Recommended sources
 
@@ -24,13 +26,23 @@ The [Enron Intent verified subset](https://github.com/vseledkin/enron_intent_dat
 
 ## Practical next intake
 
-1. Pilot the legitimate-mail partitions of SpamAssassin and unreviewed Enron groups; screen for actual recipient action, deadline evidence and relevant routine controls.
+1. Prioritize unreviewed Enron groups and the user's forthcoming dataset downloads. The SpamAssassin service-notice pilot is complete and had low yield; additional bulk annotation is not the current priority.
 2. Preserve full original representations privately. Extract text without opening links, attachments or active content. Keep source-sent and receipt timestamps separate; headers are not automatically verified mailbox receipt times.
 3. Compare exact bodies, masked templates, quoted threads and source groups against reviewed and reserved collections. Keep related messages in the same eventual partition.
 4. Review semantics and redact identifiers before accepting rows. An initial target of100–150 additional accepted examples is a goal, not a guaranteed yield. Seek urgent examples without forcing labels or hiding enriched sampling.
 5. Keep native Hebrew coverage from redacted real Hebrew messages. Translations are derivatives and must not be counted as naturally received Hebrew notifications.
 
 SpamAssassin's official terms retain message copyright with original senders and prohibit sending corpus mail through live systems. Use private offline analysis; do not publish the email bodies in this repository. Neither old English corpus should be presented as representative of modern Israeli phone notifications. Public corpora may also occur in model pretraining.
+
+## Executed SpamAssassin pilot
+
+`src/intake_spamassassin_real.py` read4,150 email members without extracting attachments or rendering HTML. Format/length/content filters excluded316 and one oversized message; exact-body deduplication removed48. This left3,785 eligible representations. A sender-capped screen selected158 candidates:58 action-and-time matches,75 action-only matches and25 others. These keyword strata are retrieval flags, not labels.
+
+`src/prepare_spamassassin_pilot.py` compared those158 candidates with380 earlier/reserved representations automatically, rejecting11 possible family overlaps. It selected30 full bodies of at most2,500characters:20 action-and-time,5 action-only,5 other. The existing60 reserved candidates were used only for automated comparison, not shown to the assistant; the nine private holdouts were not read.
+
+The assistant read all30 and recorded explicit decisions using `src/record_spamassassin_pilot.py`. Twenty-four were excluded from this narrow service-notice pilot because they were articles, jokes, newsletters or technical discussions. This does not claim those emails lack an urgency label under a broader task. Six received provisional AI labels. All30 are now development-exposed and prohibited as generation input. Residual identifiers remain, so bodies are not cleared for publication.
+
+Aggregates: `results/spamassassin_real_intake.json` and `results/spamassassin_pilot_review.json`. The small, enriched sample does not establish the corpus's urgency prevalence. No required-action urgent example was found; no labels were forced to meet quotas.
 
 ## Current local availability check
 

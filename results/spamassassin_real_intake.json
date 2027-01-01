@@ -1,0 +1,57 @@
+{
+  "status": "unlabeled_private_intake",
+  "sources": [
+    {
+      "url": "https://spamassassin.apache.org/old/publiccorpus/20030228_easy_ham.tar.bz2",
+      "bytes": 1612216,
+      "sha256": "2b7b65904bcfcc31d2b5f51946f2d261370b257402cbbd62930b46ab83367438"
+    },
+    {
+      "url": "https://spamassassin.apache.org/old/publiccorpus/20030228_easy_ham_2.tar.bz2",
+      "bytes": 1077892,
+      "sha256": "b4bd3dc5ae5b40f38e99a0e41ad7d16b428b56e818e3a6ffa07330d62004dd38"
+    },
+    {
+      "url": "https://spamassassin.apache.org/old/publiccorpus/20030228_hard_ham.tar.bz2",
+      "bytes": 1029898,
+      "sha256": "ce2ce67880643dbde65ea7f85bffbfe4417349c4bd80b6b0de56262ae6b0a9c9"
+    }
+  ],
+  "counters": {
+    "mail_members": 4150,
+    "format_length_or_content_excluded": 316,
+    "exact_body_duplicates": 48,
+    "oversize": 1
+  },
+  "unique_eligible_rows": 3785,
+  "eligible_strata": {
+    "other": 3423,
+    "action_only": 288,
+    "action_and_time": 74
+  },
+  "screened_rows": 158,
+  "screened_strata": {
+    "action_and_time": 58,
+    "action_only": 75,
+    "other": 25
+  },
+  "screened_sender_groups": 128,
+  "screened_subject_families": 158,
+  "normalized_sha256": "d8434dcca95819c155ccd7bb5d2aa2e7d5f7bb3da64dadba5a8236508ae33652",
+  "screen_sha256": "bf8edf2faeadb3184e9ddfbf7fbcf44075d5cebb35d771a0509533b72b5e9240",
+  "accepted_urgency_labels": 0,
+  "assistant_semantically_reviewed": 0,
+  "verified_receipt_times": 0,
+  "generator_input_rows": 0,
+  "final_test_locked": false,
+  "runner_sha256": "0bea4f5af7c9f50107740852efc02056e131d3ce90f0bb3d3acfa1c22c5dd6f0",
+  "limitations": [
+    "Ham is a source spam-filter label, not an urgency label.",
+    "Historical English email; task/domain fit and urgent yield are not yet established.",
+    "Keywords enrich retrieval but do not establish required action or timing.",
+    "No extraction of attachments or HTML; no links opened; no messages sent.",
+    "Identifier patterns are incomplete; source-country unknown and Indian-content regex is not a verified country filter.",
+    "Cross-corpus family/duplicate audit not yet applied.",
+    "Original message copyrights remain with senders; bodies kept private."
+  ]
+}
