@@ -139,7 +139,32 @@ def main():
     for report,name in [(groups,'audit_working_real_groups.py'),(holds,'propagate_reserved_group_holds.py')]:
         assert not report['reserved_semantic_review'] and not report['private_nine_read']
         runner(report,name)
-    print('Validated frozen-to-working real inventory lineage, counts, review provenance, and no gold/training/test promotion.')
+    follow3=load('real_inventory_review_followup_003.json')
+    inherited=load('real_inherited_groups_followup003.json')
+    assert follow3['input_sha256']==follow2['updated_inventory_sha256']==inherited['previous_sha256']
+    assert follow3['updated_inventory_sha256']==inherited['current_sha256']
+    assert follow3['input_rows']==follow2['retained_rows']
+    assert follow3['input_rows']-follow3['newly_deferred']==follow3['retained_rows']==inherited['rows']
+    assert sum(follow3['batch_decisions'].values())==sum(follow3['transitions'].values())==follow3['full_text_reviewed']
+    assert sum(follow3['batch_labels'].values())==follow3['batch_decisions']['keep']
+    assert follow3['newly_deferred']==sum(follow3['batch_decisions'].get(k,0) for k in ['hold','exclude'])
+    assert sum(follow3['retained_labels'].values())==sum(follow3['retained_label_origins'].values())==follow3['retained_rows']
+    assert follow3['retained_labels']==inherited['labels']
+    for label,count in follow3['retained_labels'].items():
+        removed=sum(n for transition,n in follow3['transitions'].items() if transition.split(' -> ')[0]==label)
+        assert count==follow2['retained_labels'][label]-removed+follow3['batch_labels'].get(label,0)
+    assert follow3['label_changes']==sum(n for transition,n in follow3['transitions'].items()
+        if transition.split(' -> ')[1] in ['urgent','non_urgent','unclear'] and len(set(transition.split(' -> ')))==2)
+    origins=follow3['retained_label_origins'];old=follow2['retained_label_origins']
+    assert origins['assistant_full_text_review']==old['assistant_full_text_review']+follow3['batch_decisions']['keep']
+    assert origins['local_model_suggestion']==old['local_model_suggestion']-follow3['full_text_reviewed']
+    assert follow3['human_approved']==follow3['training_rows_added']==follow3['final_test_rows_added']==0
+    assert inherited['conservative_split_groups']<=groups['conservative_split_groups']
+    assert inherited['inherited_reserved_hold_rows']<=groups['propagated_reserved_hold_rows']
+    assert inherited['source_context_unchanged'] and not inherited['reserved_bodies_read']
+    assert not inherited['new_similarity_scan'] and not inherited['split_assigned'] and inherited['final_test_rows_added']==0
+    runner(follow3,'review_real_inventory_batch.py');runner(inherited,'audit_reviewed_subset.py')
+    print('Validated frozen-to-working real inventory lineage, counts, review provenance, inherited holds and no gold/training/test promotion.')
 
 
 if __name__=='__main__':

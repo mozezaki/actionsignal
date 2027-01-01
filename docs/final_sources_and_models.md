@@ -1,5 +1,7 @@
 # Current source and model status - 30 December 2026
 
+**1 January 2027 update:** the working real inventory now has 2,698 messages (706 assistant-reviewed labels and 1,992 model suggestions). Synthetic material consists of 2,400 frozen training rows plus 600 separate extension candidates. Twelve fixed TF-IDF/GLiClass runs completed on 594 assistant-labeled references; a four-variant Qwen extension is in progress. These are development agreement results, not independent final-test scores. See the [current checklist](ActionSignal_Final_Checklist.md), [594-message results](expanded_ai_agreement_results.md), [Qwen plan](qwen_expanded_agreement_protocol.md), and [source distribution check](source_distribution_check_20270101.md). The dated status below is retained as history.
+
 This status supersedes the historical planning snapshot below. Full evidence is in the linked reports; downloaded rows, provisional labels and human gold are separate counts.
 
 - Real public pool:488 NUS SMS and500 Enron candidates screened.180 messages have assistant semantic reviews, yielding157 provisional AI labels. These are development-exposed, not human gold.60 additional candidates remain reserved for Daniel's label-blind review.

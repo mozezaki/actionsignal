@@ -48,3 +48,7 @@ python src/propagate_reserved_group_holds.py --audit <private-audit-folder> --ou
 ```
 
 Both preserve existing outputs and input bytes. The public lineage check, `python src/check_working_real_progress.py`, verifies counts and hashes without reading real or reserved bodies. Five fictional-fixture tests cover transitive joins, ordering stability, namespace separation, hold propagation, missing metadata and prevention of automatic test approval. These checks reduce split mistakes; they do not certify semantic or model-pretraining independence.
+# Latest review-only subset
+
+Follow-up 003 removes 11 unsuitable or unresolved messages from the audited 2,709-row snapshot below. The resulting 2,698 rows retain 267 nonempty conservative groups, including all 14 development rows with overlap holds. Source text and context are unchanged. The [inheritance report](../results/real_inherited_groups_followup003.json) preserves connected groups and holds without rereading reserved bodies; it does not redo similarity screening or certify independence. The frozen 594-reference comparison still uses its original 135 groups.
+

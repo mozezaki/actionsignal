@@ -1,0 +1,25 @@
+{
+  "rows": 2698,
+  "labels": {
+    "unclear": 1045,
+    "non_urgent": 1563,
+    "urgent": 90
+  },
+  "conservative_split_groups": 267,
+  "largest_group": 79,
+  "inherited_reserved_hold_rows": 14,
+  "previous_sha256": "390228c3f713c67029813a62b76a738989754e2c1b539c5f0a2a9ddc6fa7f6d1",
+  "current_sha256": "4e07e118f098654b051e4deec1139ff591cc1bde9a167953feb925ca452980d0",
+  "previous_assignments_sha256": "57d4efd478894464c0dfaaae54942113ac7571628fe36d249a5c4135cb5d7705",
+  "assignments_sha256": "179c311c191f883b157e5ff14977cb205a5b5e57ca73dae9281ad436145a610e",
+  "runner_sha256": "6a3f7a5137d532e5074686e0f81a15ac6fcdb05c16befb9047c85598d4a2c9a1",
+  "reserved_bodies_read": false,
+  "new_similarity_scan": false,
+  "source_context_unchanged": true,
+  "split_assigned": false,
+  "final_test_rows_added": 0,
+  "limitations": [
+    "Inherited conservative groups and holds; removed intermediaries never split a prior group.",
+    "Review-only subset of exposed development data; no independence or human-gold approval."
+  ]
+}

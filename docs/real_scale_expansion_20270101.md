@@ -2,6 +2,8 @@
 
 Updated 1 January 2027. This report supersedes the first 60-case desktop review as the current expansion status. It does not replace frozen experiments or certify an independent final test.
 
+**Latest working inventory: 2,698 messages, 90 urgent / 1,563 non-urgent / 1,045 unclear.** There are 706 retained assistant-reviewed labels and 1,992 model suggestions. The sections below preserve earlier snapshots; see follow-up 003 at the end for the latest changes. The figure and initial table describe the frozen first expansion, not today's count.
+
 ![Provisional real message counts and source coverage](../visuals/real_scale_inventory.svg)
 
 ## What was completed
@@ -117,7 +119,7 @@ The saved private HTML review page and CSV were replaced with working v4 while r
 
 This delivery refresh does not alter frozen source inventories, prior model inputs or any reported experiment score. Source licensing, privacy, native Hebrew coverage, urgent support and an independent final evaluation remain open gates.
 
-## Follow-up review 002: current working inventory
+## Follow-up review 002: preserved working snapshot
 
 A second deterministic 120-case follow-up reviewed another 30 messages per source/model-label stratum. Each complete supplied text was read with model labels and explanations omitted from the reading output; the selection strata were known. Previously assistant-reviewed messages were ineligible. This is a stratified annotation pass, not a representative accuracy estimate or independent human evaluation.
 
@@ -130,3 +132,15 @@ Observed annotation pitfalls include treating quoted requests as current tasks, 
 The aggregate lineage checker validates the input hash against v4, all label transitions, retained/deferred arithmetic and review origins. The local inventory was also checked for exact normalized-body and ID duplicates, urgent-review coverage, and absence of human/training/test/generation approvals. No reserved source bodies were read. The reviewed output hash is `390228c3f713c67029813a62b76a738989754e2c1b539c5f0a2a9ddc6fa7f6d1`.
 
 The existing private review page and CSV are now updated to this inventory at saved version 2. The page supports compatible explicit decisions from v4 (2,709 unchanged messages) and frozen v1 (2,540 unchanged messages), subject to browser storage availability. Both export formats contain 2,709 rows; human decisions remain blank in the generated CSV. All 177 local tests pass. These delivery versions do not modify any frozen model experiment.
+
+## Follow-up review 003: latest working inventory
+
+A third 120-message pass read complete supplied text from 30 messages per source/model-label stratum. Model labels and explanations were hidden during reading, although the strata were known. All selected rows previously had model-only labels. The pass retained 109 messages: two urgent, 57 non-urgent and 50 unclear. Twenty retained labels changed: 11 unclear to non-urgent, two unclear to urgent, and seven non-urgent to unclear. Nine messages were excluded for privacy, missing content or language/content scope; two cancellation cases remain unresolved. [Aggregate review](../results/real_inventory_review_followup_003.json).
+
+The current inventory has **2,698 rows: 90 urgent, 1,563 non-urgent and 1,045 unclear**, comprising 1,386 NUS messages and 1,312 Enron emails. **706 retained labels have full-text assistant review; 1,992 remain model suggestions.** All urgent labels are assistant-reviewed. No label is newly human-approved, no receipt date was invented, and no training or final-test flag was enabled. This review is not an accuracy estimate. Its two urgent additions have explicit immediate-action wording.
+
+The [inherited group snapshot](../results/real_inherited_groups_followup003.json) verifies that this is a subset with unchanged source text, subject, receipt context and family metadata. It preserves prior connected groups even if an intermediate row was removed. There are now 267 nonempty conservative groups, largest size 79; all 14 development rows with reserved-overlap holds remain held. No reserved bodies were read and no new similarity scan was performed. Two messages identified as a reply/original pair during review were already in the same conservative group.
+
+The 594-reference comparison and its 135 groups remain frozen at the earlier snapshot. None of this pass's 120 model-only candidates was in that assistant-reviewed comparison. Consequently its model scores are unchanged; the additional labels must not be added retroactively to its denominator.
+
+The private review HTML and CSV retain their Library identities at version 3. Both contain 2,698 unique IDs and normalized bodies; generated human-decision fields are empty and all approval flags are false. Browser decisions can carry forward for 2,698 unchanged pairs from follow-up 002 and v4, and 2,529 from frozen v1, subject to the same browser storage limits. Prior files and decisions remain preserved. All 193 local tests pass, including conservative group/hold inheritance and refusal to inherit groups after source-context changes.
