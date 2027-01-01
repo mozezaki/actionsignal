@@ -84,7 +84,7 @@ A separate24-row synthetic diagnostic exposes a pilot failure: all six GLiClass 
 
 ## Before final submission
 
-Audit the expanded training data, obtain more independently reviewed urgent/unclear real examples, resolve the policy edge case, audit source/template groups, freeze a final test and run the predeclared comparisons. The current 16-slide English/PDF draft and Hebrew notes explicitly show these gaps; they are not the final submission package.
+Audit the expanded training data, obtain more independently reviewed urgent/unclear real examples, resolve the policy edge case, audit source/template groups, freeze a final test and run the predeclared comparisons. The current 16-slide main talk with two optional appendices and Hebrew notes explicitly show these gaps; they are not the final submission package.
 
 ## Historical midterm
 

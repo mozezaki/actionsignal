@@ -62,7 +62,7 @@ NUS ID collisions were resolved by source ID plus body hash: no contributor over
 - [x] Six TF-IDF fits on the 1,200-per-arm bundles.
 - [x] All six 1,200-per-arm GLiClass runs completed; checkpoints and aggregate arithmetic validated. Mean macro-F1: 0.423 general / 0.411 targeted.
 - [x] Unchanged timing diagnostic, class errors and paired family bootstrap completed for all six checkpoints.
-- [x] Refresh and verify the 16-slide English PPTX/PDF and Hebrew notes using these results; saved as evidence drafts, not final submission.
+- [x] Refresh and verify the English PPTX/PDF and Hebrew notes (16 main slides plus two optional appendices) using these results; saved as evidence drafts, not final submission.
 - [ ] Complete the prospective final comparison after a real-data lock. Final seeds are 13/42/73; never rename development runs as final.
 
 Historical GLiClass mean macro-F1: 0.496/0.535 at 30 rows per arm; 0.478/0.468 at 156 (general/targeted). The larger historical sample did not improve those means. Size, content and optimizer steps changed together; this is not a causal size-only learning curve. [Expanded comparison](matched156_model_comparison.md).

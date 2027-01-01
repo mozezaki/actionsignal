@@ -6,6 +6,7 @@ import json
 import statistics
 import sys
 import textwrap
+from collections import Counter
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'.deps'))
@@ -31,9 +32,9 @@ def main():
            'extraction_development_ablation','real_evaluation_readiness','public_real_review_progress','briefed_generation_pilot_review',
            'new_synthetic_inventory','matched156_model_comparison','fixed30_update_comparison','temporal_v1_156','temporal_extraction_v1']
     files += ['synthetic2400_manifest','synthetic2400_quality','real_email_ai_review_20270101']
-    for optional in ['matched1200_model_comparison','temporal_v1_1200']:
+    for optional in ['matched1200_model_comparison','temporal_v1_1200','temporal_prediction_examples']:
         if (ROOT/f'results/{optional}.json').exists():files.append(optional)
-    reports={n:json.loads((ROOT/f'results/{n}.json').read_text()) for n in files}
+    reports={n:json.loads((ROOT/f'results/{n}.json').read_text(encoding='utf-8')) for n in files}
     g=reports[files[0]];t=reports[files[1]];receipt=reports[files[2]];q=reports[files[3]]
     assert g['development_rows']==36 and not g['final_test'] and not q['final_test']
     assert reports['briefed_generation_pilot_review']['cumulative_new_accepted_training_rows']==72
@@ -255,6 +256,40 @@ def main():
             ['Optional urgency decoys',range4('optional_urgency_decoy_correct'),'3/4'],
             ['All six variants correct',range4('all_six_correct'),'3/4 families']]
         slides[10]['notes']='זהו אבחון סינתטי קטן, באותן ארבע משפחות ששימשו קודם. אנו בודקים מעבר מדויק בין 49 ל-48 שעות, מידע חסר והצעות שאינן מחייבות פעולה. הטבלה מציגה את הטווח בכל ששת המודלים לאחר ההרחבה. אין להסיק מציון באבחון הזה על דיוק בעולם האמיתי.'
+    main_slide_count=len(slides)
+    if 'temporal_prediction_examples' in reports:
+        examples={r['id']:r for r in reports['temporal_prediction_examples']['examples']}
+        selected=[('Required:49h','audio_licence_49h'),('Required:48h','audio_licence_48h'),
+                  ('Receipt unknown','audio_licence_missing_receipt'),('Hebrew optional survey','mosaic_catalogue_optional_decoy')]
+        short={'urgent':'U','non_urgent':'N','unclear':'C','invalid':'invalid'}
+        table=[['Input variant','Policy','GLiClass:6 runs','Qwen + policy']]
+        for title,key in selected:
+            row=examples['temporal_v1_'+key]
+            counts=Counter(v for k,v in row['predictions'].items() if k.startswith('gliclass'))
+            table.append([title,short[row['policy_label']],
+                          ' / '.join(f'{counts[k]} {short[k]}' for k in ['urgent','non_urgent','unclear'] if counts[k]),
+                          short[row['predictions']['qwen_extraction_policy']]])
+        add('Recorded successes and failure modes','APPENDIX A - OPTIONAL Q&A',[],
+            'זה נספח לשאלות ולא חלק מחמש עשרה הדקות. אלה תחזיות שנשמרו בפועל על הודעות סינתטיות. בשלוש השורות הראשונות גוף ההודעה זהה: נדרש להחזיר רישיון חתום למדריך קולי במוזיאון עד שנים עשר בינואר, בשעה שש עשרה ושלושים. רק זמן הקבלה משתנה או חסר. הספירות מסכמות שישה מודלים מאומנים, ולא שש הודעות עצמאיות. בשורה האחרונה ההודעה העברית מתארת שאלון רשות, אבל Qwen חילץ בטעות שהפעולה חובה. הכלל החישובי פעל על העובדות השגויות. הטקסטים המלאים וכל התחזיות זמינים בקובץ הדוגמאות בגיטהאב.',
+            seconds=0,table=table,
+            caption='U=urgent; N=non-urgent; C=unclear. Short case descriptions; exact inputs and all24 cases: docs/recorded_prediction_examples.md.')
+        slides[-1]['widths']=[4.2,1.6,3.1,3.1]
+        fig,ax,p=chart('pipeline_slide.png');ax.set(xlim=(0,11.6),ylim=(0,4.35));ax.axis('off')
+        def node(x,y,w,h,label):
+            ax.add_patch(Rectangle((x,y),w,h,facecolor='#24415b',edgecolor=MUTED,linewidth=1))
+            ax.text(x+w/2,y+h/2,label,ha='center',va='center',color=FG,fontsize=15)
+        node(.1,1.55,2.6,1.2,'Subject + text\nReceipt if known')
+        ys=[3.4,2.35,1.3,.25]
+        for y,label in zip(ys,['TF-IDF baseline','Fine-tuned GLiClass','Qwen direct','Qwen extraction + rule']):node(3.8,y,4,.7,label)
+        node(9,1.45,2.5,1.4,'urgent\nnon_urgent\nunclear')
+        def arrow(a,b):ax.annotate('',xy=b,xytext=a,arrowprops=dict(arrowstyle='->',color=ACCENT,lw=1.8))
+        arrow((2.7,2.15),(3.2,2.15));ax.plot([3.2,3.2],[.6,3.75],color=ACCENT,lw=1.8)
+        ax.plot([8.4,8.4],[.6,3.75],color=ACCENT,lw=1.8)
+        for y in ys:arrow((3.2,y+.35),(3.8,y+.35));arrow((7.8,y+.35),(8.4,y+.35))
+        arrow((8.4,2.15),(9,2.15));fig.savefig(p,dpi=170);plt.close(fig)
+        add('Three model families, separate predictions','APPENDIX B - PIPELINE',[],
+            'זה תרשים ההשוואה, ולא אנסמבל. כל ענף מחזיר תחזית נפרדת לאותם שדות קלט. הבסיס ו-GLiClass אומנו על שתי זרועות סינתטיות תואמות. שתי האפשרויות של Qwen הן אותה משפחת מודלים: סיווג ישיר, או חילוץ עובדות עם כלל החלטה. זמן קבלה שאינו ידוע נשאר חסר. אי אפשר להסיק שהמערכת מוכנה לפריסה רק מהתרשים או מתוצאות הפיתוח.',
+            seconds=0,plot='pipeline_slide.png',caption='Branches are alternatives, not an ensemble. Qwen variants share one family. Independent real evaluation remains pending.')
     prs=Presentation();prs.slide_width=Inches(W);prs.slide_height=Inches(H)
     def rgb(c):return RGBColor.from_string(c.lstrip('#'))
     with PdfPages(out/'ActionSignal_Final_Evidence_Draft.pdf') as pdf:
@@ -294,12 +329,15 @@ def main():
             pdf.savefig(fig,facecolor=BG);fig.savefig(out/f'slide_{number:02}.png',dpi=110,facecolor=BG);plt.close(fig)
     prs.save(out/'ActionSignal_Final_Evidence_Draft.pptx')
     notes=['<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>ActionSignal — הערות דובר</title><style>body{font:19px Arial;max-width:900px;margin:40px auto;padding:20px;line-height:1.7}section{border-bottom:1px solid #ccc;padding:15px 0}h2{color:#175f55}small{color:#666}</style><h1>ActionSignal — הערות דובר לטיוטת הראיות</h1><p>טיוטה, לא גרסת הגשה סופית. אין תוצאות על מבחן עצמאי. הקצבת הזמן כוללת הסבר של הגרפים והטבלאות; ההערות הן עוגני דיבור ולא טקסט שצריך להקריא מילה במילה.</p>']
-    for i,s in enumerate(slides,1):notes.append(f'<section><h2>{i}. <span dir="ltr">{html.escape(s["title"])}</span></h2><small>זמן יעד: {s["seconds"]} שניות</small><p>{html.escape(s["notes"])}</p></section>')
+    for i,s in enumerate(slides,1):
+        timing=f'זמן יעד: {s["seconds"]} שניות' if s['seconds'] else 'נספח לשאלות — מחוץ להקצבת 15 הדקות'
+        notes.append(f'<section><h2>{i}. <span dir="ltr">{html.escape(s["title"])}</span></h2><small>{timing}</small><p>{html.escape(s["notes"])}</p></section>')
     notes.append('<h2>תשובות קצרות לשאלות צפויות</h2><p><b>מה החידוש?</b> בדיקה מבוקרת של פעולה, מועד והקשר חסר, בדאטה דו-לשוני. לא טענת ראשוניות.</p><p><b>למה רק36 דוגמאות בהערכה?</b> זהו סט פיתוח קיים. עדיין צריך להשלים הערכה עצמאית עם יותר דוגמאות נדירות.</p><p><b>למה AI בודק את הדאטה שלו?</b> זו מגבלה מפורשת. בדיקת מבנה וביקורת של העוזר אינן תחליף לאימות אנושי עצמאי.</p><p><b>האם היעד2400 הושג?</b> לא. יש72 הודעות חדשות שאושרו לביקורת AI; כל יתר התכנון אינו דאטה שהופק.</p><p><b>האם timestamps עוזרים?</b> בממוצע בפיילוט כן, אבל האפקט לא אחיד ואינו מוכיח חישוב תאריכים תקין.</p></html>')
     notes=[n.replace('יש72 הודעות','יש312 הודעות') for n in notes]
     notes[-1]='<h2>תשובות קצרות לשאלות צפויות</h2><p><b>מה התרומה?</b> השוואה מבוקרת של דרישת פעולה, זמן ומידע חסר בשתי שפות, לצד חילוץ עובדות וכלל החלטה מפורש. אין טענת ראשוניות.</p><p><b>האם יש 2,400 דוגמאות?</b> כן. מתוכן 2,088 הן מופעים של תבניות מבוקרות. מספר השורות אינו מספר המצבים העצמאיים.</p><p><b>מי בדק את ההודעות?</b> ה-AI בדק את 99 ייצוגי האימיילים ואת הגדרות היצירה. בדיקות אוטומטיות מכסות את כל התוספת הסינתטית. אין טענה לבדיקה אנושית עצמאית.</p><p><b>האם זה מבחן סופי?</b> לא. תוצאות המודלים משתמשות ב-36 הודעות פיתוח שכבר נצפו. נדרשים סט הערכה מתועד ומגבלות ברורות.</p><p><b>האם זמני הקבלה אמינים?</b> זמני המקורות האמיתיים לא אומתו באופן עצמאי. זמני הדוגמאות הסינתטיות נכתבו כחלק מהתרחיש.</p></html>'
     (out/'ActionSignal_Hebrew_Speaking_Notes_Draft.html').write_text('\n'.join(notes),encoding='utf-8')
     manifest=dict(status='evidence_draft_not_final_submission',slides=len(slides),target_seconds=sum(s['seconds'] for s in slides),
+                  main_slides=main_slide_count,appendix_slides=len(slides)-main_slide_count,
                   runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                   source_hashes={n:hashlib.sha256((ROOT/f'results/{n}.json').read_bytes()).hexdigest() for n in files},
                   private_message_bodies_read=False,final_test_results=False,
