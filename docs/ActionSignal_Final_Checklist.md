@@ -112,7 +112,7 @@ The real-evaluation gap and annotation quality take priority over further synthe
 - [x] Refresh the evidence draft with 2,709 real messages, 597 full-text assistant labels, 2,112 model suggestions, and the separate synthetic extension. Keep 16 main slides / 900 seconds plus two appendices; final evaluation remains open.
 - [ ] Show generation steps, model inputs/outputs and success/failure cases. Mark illustrative examples separately from measured predictions.
 - [x] Publish a pipeline figure and all 24 recorded synthetic diagnostic cases, including six GLiClass checkpoints and Qwen extraction outputs. Keep their synthetic, post-development provenance explicit; integrate selected examples into the final talk.
-- [ ] Verify public setup, synthetic preparation, tests, aggregate checks and inference in a clean checkout. Explain limits to reproducing private scores.
+- [x] Verify public setup, synthetic preparation, tests, aggregate checks, CPU inference and presentation generation in a clean checkout. [Successful workflow for the follow-up 003 snapshot](https://github.com/mozezaki/actionsignal/actions/runs/53159989036). Private message scores still require authorized local data and pinned model/checkpoint access; public CI verifies execution and arithmetic, not independent annotation correctness.
 - [ ] Check licenses, dependencies, model revisions, sample/access instructions, visual abstract, pipeline and contributions.
 - [ ] Keep private bodies, per-message predictions, secrets and unnecessary checkpoints off GitHub; publish an explicit reviewed file list.
 - [ ] Retain proposal/midterm artifacts; publish final English PPTX/PDF and Hebrew notes; verify links and readability.

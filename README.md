@@ -21,6 +21,7 @@ The branches are separate experimental systems, not an ensemble. TF-IDF and GLiC
 - [Receipt-time ablation](docs/receipt_masking_development_ablation.md)
 - [Real-source audit](docs/real_dataset_search.md) and [human-review preparation](docs/fresh_public_human_review.md)
 - [Final-presentation evidence draft](docs/final_evidence_draft.md)
+- [45-minute rehearsal plan and Hebrew practice answers](docs/presentation_rehearsal.md)
 - [Recorded synthetic input/output and failure cases](docs/recorded_prediction_examples.md): all 24 cases and seven system/checkpoint outputs, with no private messages
 - [Updated real-evaluation readiness](docs/real_evaluation_readiness_update_20270101.md): potential exposure links and remaining class-coverage gaps
 - [Split-group audit](docs/real_split_group_audit_20270101.md): 267 inherited groups after the latest review; one possible reserved overlap remains held
@@ -110,3 +111,9 @@ Audit the expanded training data, obtain more independently reviewed urgent/uncl
 Earlier results and files are retained, not replaced by newer scores: [public PDF](presentation/Public_Midterm.pdf), [PPTX](presentation/Public_Midterm.pptx), [historical results](results/README.md), [original reproduction guide](docs/reproduction.md), [related work](docs/related_work.md), and [changelog](CHANGELOG.md). Historical experiment freezes do not apply to the active final phase.
 
 Real-message bodies stay private. Only explicitly reviewed synthetic material, public-source annotation metadata and aggregate evidence are published. Do not upload the entire local research workspace.
+
+## Project ownership and assistance
+
+Daniel is the sole student project owner: task and scope decisions, supplied data sources and local computing environment, review decisions where explicitly recorded, and responsibility for the presentation and submission. AI assistance was used for code and synthetic-data authoring, provisional message annotation, experiment orchestration, analysis and documentation. AI review is not a second human annotator; every dataset report keeps those origins separate.
+
+The local workflows require no API keys or environment variables; [.env.example](.env.example) records that setup. Dataset distribution terms and unresolved release attribution are documented in the [source check](docs/source_distribution_check_20270101.md). A repository-wide code license has not yet been selected; source and model licenses do not automatically license all repository contents.

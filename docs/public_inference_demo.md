@@ -30,3 +30,5 @@ For another notification, make a local JSON file with `text`, optional `subject`
 The script does not echo or save the message, create a prediction file, access a mailbox, or read private evaluation data. It fits only the hash-checked public synthetic bundles. Keep any personal input JSON outside files intended for GitHub. A scikit-learn deprecation warning about `C` may appear; the frozen baseline setting is retained to match the experiments.
 
 The complete GLiClass/Qwen results remain in the experiment documents. Their private evaluation messages and local checkpoints are not distributed through this demo. Public CI runs the example from a clean checkout; it verifies execution, not independent model quality.
+
+Verified clean-checkout evidence: [workflow run 53159989036](https://github.com/mozezaki/actionsignal/actions/runs/53159989036), commit `3462642233d4efae101e58b4c989a3b2ec2fe2d7`. The workflow completed dependency installation, synthetic preparation/audits, tests, the authored CPU example, public aggregate checks and slide generation. This identifies the tested snapshot rather than implying that unseen future edits have already passed.
