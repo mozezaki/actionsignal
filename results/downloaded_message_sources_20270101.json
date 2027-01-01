@@ -1,0 +1,77 @@
+{
+  "stage": "downloaded_sources_automated_intake",
+  "sources": {
+    "archive (1).zip": {
+      "bytes": 375294957,
+      "sha256": "ccd26396c2dd927416aae38eabb3de493dd377e3bb78811210ba2aebec942526"
+    },
+    "emails.csv": {
+      "bytes": 1426122219,
+      "sha256": "a605f0a2ca4a4feaa557eb0f2be825914906dca816066d7e58983e7e2e8bd274"
+    },
+    "smsCorpus_en_2015.03.09_all.sql": {
+      "bytes": 16787292,
+      "sha256": "d2741690ca20142a1f3804db4088c1ad64a72996314980e819a64fd4326116f7"
+    },
+    "spam_assassin.csv": {
+      "bytes": 24533864,
+      "sha256": "95fd04f7f8cf0ecdabc4a72cfca174e820e7c319415bc6a720a08537e435e085"
+    }
+  },
+  "zip_is_duplicate": true,
+  "nus_sql": {
+    "rows": 55835,
+    "body_present_in_existing_xml": 55829,
+    "duplicate_body_rows": 7448,
+    "india_or_unknown_country": 9638,
+    "country_eligible": 46197
+  },
+  "spam_assassin_csv": {
+    "rows": 5796,
+    "target_0": 3900,
+    "duplicate_text_rows": 467,
+    "exact_flattened_match_to_official_ham": 3900,
+    "target0_exact_official_ham_matches": 3900,
+    "target_1": 1896
+  },
+  "enron": {
+    "raw_rows": 517401,
+    "format_or_body_length_excluded": 60830,
+    "eligible_action_only": 18051,
+    "eligible_unreviewed": 98936,
+    "eligible_other": 47151,
+    "eligible_action_and_time": 33734,
+    "exact_body_duplicate": 241723,
+    "known_exposure_or_reserved_body": 9,
+    "raw_length_excluded": 843,
+    "india_content_flag": 492,
+    "seen_or_reserved_mailbox_group": 114568
+  },
+  "enron_mailboxes_in_length_eligible_rows": 150,
+  "blocked_seen_or_reserved_mailboxes": 76,
+  "selected_candidates": 270,
+  "selected_strata": {
+    "action_and_time": 180,
+    "action_only": 60,
+    "other": 30
+  },
+  "selected_mailboxes": 74,
+  "candidate_sha256": "6ce9f84a13a9308b004cdf452907424e241bf577ba0c24de93191a5ac5572501",
+  "accepted_urgency_labels": 0,
+  "new_semantic_review": false,
+  "verified_receipt_times": 0,
+  "final_test_rows": 0,
+  "reserved_nine_read": false,
+  "reserved_sixty_processing": "automated body/group comparison only",
+  "runner_sha256": "7106bc0b0d7439573bb75cfdd3128b2943c60d76bf3e89967ec7cec89d911de0",
+  "limitations": [
+    "All original user files are unchanged; ZIP content is checked without extracting paths.",
+    "Spam labels are never mapped to urgency labels; source label meaning requires provenance.",
+    "NUS SQL was parsed as literals only, not executed.",
+    "Seen/reserved mailbox exclusions are conservative and do not prove semantic independence.",
+    "Selection is enriched by action/time keywords, not an estimate of natural prevalence.",
+    "India-content matching is not verified country metadata for email.",
+    "CSV release/license attribution remains provisional; text stays private.",
+    "Automatic redaction is incomplete; selected candidates still need semantic and privacy review."
+  ]
+}

@@ -40,11 +40,12 @@ These entries summarize the guides. Completion requires evidence in the final pa
 | Historical synthetic material | 210 | Separate from the controlled comparison |
 | Reused real development set | 36 | 6 urgent, 19 non-urgent, 11 unclear; never an independent final test |
 | Dot email candidates reviewed by assistant | 99 | 7 urgent, 43 non-urgent, 43 unclear, 6 policy holds; AI labels |
-| Earlier human decisions | 38 | 36 non-urgent, 1 urgent, 1 unclear; audit pending |
+| Earlier human decisions | 38 | 5 potential links to seen material; 33 unflagged are not certified independent |
 | Earlier public real provisional labels | 157 | AI annotations, development-exposed |
 | Fresh public reserved candidates | 60 | 20 NUS, 40 Enron; unread semantically; not a final split |
 | Earlier private reserved candidates | 9 | Not evaluated; labels/split need validation |
 | SpamAssassin pilot | 30 reviewed | 6 service-notice cases: 3 non-urgent, 3 unclear; no urgent cases |
+| Desktop Enron review | 60 reviewed | 58 provisional AI labels: 3 urgent, 29 non-urgent, 26 unclear; 2 exclusions |
 
 Counts are not additive: collections overlap and frozen copies are not new examples. The imported 10,800 NotifAI rows are synthetic source material, not accepted real notifications. Public-source timestamps are not automatically verified receipt times.
 
@@ -71,7 +72,9 @@ Qwen extraction-plus-policy achieved development macro-F1 0.642 versus 0.610 for
 
 ## Data and final-evaluation gates
 
-- [ ] Identify Daniel's three downloads from their folder path and filenames; verify source, license, format and real/synthetic provenance.
+- [x] Locate and audit all desktop downloads, duplicate archives and overlap with existing sources. [Report](downloaded_datasets_review_20270101.md).
+- [ ] Complete download URL/release/license verification before redistribution; CSV attribution remains provisional.
+- [x] Read and sort the first 60 diverse Enron candidates; preserve AI-label provenance and exposure ledger.
 - [ ] Review relevant candidates, redact identifiers, deduplicate and preserve source/template/contributor groups. Avoid Indian content as requested.
 - [ ] Prioritize genuine required-action urgent cases and Hebrew coverage. Aim for 50 validation and 100 test examples, with 25/class in test if feasible; never force labels or conceal enriched sampling.
 - [ ] Resolve the six cancellation-policy holds before label freeze; document changes and affected historical results.

@@ -1,0 +1,40 @@
+{
+  "rows_fully_read": 60,
+  "provisional_labels": {
+    "unclear": 26,
+    "non_urgent": 29,
+    "urgent": 3
+  },
+  "excluded": 2,
+  "domains": {
+    "work": 28,
+    "personal": 12,
+    "services": 3,
+    "accounts": 5,
+    "marketing": 3,
+    "administrative": 4,
+    "payments": 3
+  },
+  "source_mailboxes": 44,
+  "credentials_removed_from_export_rows": 3,
+  "selected_sha256": "1591ad738a3fd46512797a8ee713d1d093fbbf46e4e425d6273cf474bf0bcaee",
+  "reviewed_sha256": "49df30ef721ebd05c0ffe13696dc5185ea7e20c760d5142ed74ab381b0c02f1e",
+  "decisions_sha256": "7f670a30c3b23c5c7573e2d466896f1649d5a5ba55f7874df75a6bcf1ec34689",
+  "runner_sha256": "bde8dc4ef4995fc4348b7104bd2cf7ed2b8881fa26783d2f40b309996daad572",
+  "human_approved": 0,
+  "training_rows_added": 0,
+  "final_test_rows_added": 0,
+  "verified_receipt_times": 0,
+  "unreviewed_intake_candidates": 210,
+  "reserved_nine_read": false,
+  "reserved_sixty_semantically_read": false,
+  "limitations": [
+    "AI labels are development annotations, not independent human gold.",
+    "Relative/calendar deadlines with no verified receipt anchor remain unclear.",
+    "General personal/work tasks are included; this scope is broader than the earlier SpamAssassin service-notice pilot.",
+    "Full supplied plain-text bodies were reviewed; attachments and links were not opened.",
+    "Residual names, addresses and identifiers remain; exports are private and not publication-cleared.",
+    "Keyword/length-enriched selection cannot estimate natural urgency prevalence.",
+    "All 60 selected cases were registered as development exposure, including excluded cases."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "rows": 55835,
+  "exact_body_matches": 55829,
+  "control_character_only_matches_same_source_id": 6,
+  "unresolved": 0,
+  "new_messages_established": 0,
+  "method": "Replace XML-forbidden C0 control characters with spaces; require matching source ID and normalized full body.",
+  "source_sql_sha256": "d2741690ca20142a1f3804db4088c1ad64a72996314980e819a64fd4326116f7",
+  "runner_sha256": "1e905a0a07c08e76d2c679cbe1e1ffa8c068d00480072970e5c64cc72a964ba4",
+  "semantic_review": false
+}
