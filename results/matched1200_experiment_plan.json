@@ -1,0 +1,39 @@
+{
+  "stage": "matched1200_historical_development_not_final",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "training_rows_per_arm": 1200,
+  "development_rows": 36,
+  "development_sha256": "93ea0b1c520166b971d73f617d02a33440b29f955df34ec3a84a4bb069efa118",
+  "arm_sha256": {
+    "general": "60f985ed3dfa32959f66bb75589ee6150c093d6baaaec323ffbd2262ce0ea8a7",
+    "targeted": "2465dce6af665cf2790a31519d7634fcc7553d6448cc2374814fba6c8b640d23"
+  },
+  "training_manifest_sha256": "45aec17ad40313ce4798a0067ba86aa700572d2bcefff732c44e4ba2551f452d",
+  "epochs": 5,
+  "expected_optimizer_updates": 1200,
+  "expected_examples_seen": 6000,
+  "checkpoint_selection": "last_epoch_fixed_in_advance",
+  "max_updates": null,
+  "trainer_sha256": {
+    "train_gliclass.py": "f3ea6af83230a1ee13f4f0de79937a2f836ca778350ede87c8855e745e806462",
+    "train_urgency.py": "08f892fa90bde611549fc6686fd1bfb4214e29a5591c5ec60ec8965a67564231"
+  },
+  "models": [
+    "gliclass",
+    "tfidf"
+  ],
+  "planned_runs": 12,
+  "final_test": false,
+  "limitations": [
+    "Repeatedly used36-row development set; no independent final-test claim.",
+    "2088 additions use controlled template rendering; substantial family/phrase reuse.",
+    "Same five epochs imply1200 optimizer steps, versus160 at156/arm and30 at30/arm.",
+    "Data content, generation method and compute all change; not a causal dataset-size estimate.",
+    "All seeds reported; no best-seed or checkpoint selection from these results.",
+    "The99 newly AI-reviewed emails are not used in this comparison."
+  ]
+}
