@@ -1,0 +1,17 @@
+{
+  "repaired_kept_rows": 19,
+  "base_rows": 2703,
+  "reserved_rows_automatically_compared": 60,
+  "similarity_threshold": 0.9,
+  "links": 0,
+  "linked_candidate_count": 0,
+  "base_sha256": "26b4f4151734fff22e9b0d586ced23dcec132094ef28f58ebc08a7c6a1ce25d8",
+  "review_sha256": "509f10fb46b3e1c62a55f0b9929c6fd180c15d5df3bb3ffb161464a2cbfcc573",
+  "runner_sha256": "854b3cb7d832ef0cb435b0b5a87b418ec0a2251416ae337ffe355b3023eb2291",
+  "reserved_semantic_review": false,
+  "private_nine_read": false,
+  "limitations": [
+    "Character similarity with numeric masking is not semantic independence certification.",
+    "No private or reserved text is displayed or published. Source-group overlap remains."
+  ]
+}

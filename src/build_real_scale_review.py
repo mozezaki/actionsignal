@@ -15,6 +15,7 @@ PAGE='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewpor
 'use strict';
 const rows=JSON.parse(document.getElementById('data').textContent),key='actionsignal-real-review-__HASH__';
 let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){saved={}}
+for(const legacy of __LEGACY__){try{const old=JSON.parse(localStorage.getItem('actionsignal-real-review-'+legacy.hash)||'{}');for(const id of legacy.ids){const item=old[id];if(!saved[id]&&item&&['urgent','non_urgent','unclear','hold','exclude'].includes(item.decision)){saved[id]=item}}}catch(e){}}
 let filtered=rows,index=0;const el=id=>document.getElementById(id);
 for(const source of [...new Set(rows.map(r=>r.source))]){const o=document.createElement('option');o.value=source;o.textContent=source;el('sourceFilter').appendChild(o)}
 function apply(){const q=el('search').value.toLowerCase();filtered=rows.filter(r=>(!el('labelFilter').value||r.label===el('labelFilter').value)&&(!el('sourceFilter').value||r.source===el('sourceFilter').value)&&(!el('reviewFilter').value||(el('reviewFilter').value==='done'?!!saved[r.id]:!saved[r.id]))&&((r.subject+' '+r.text).toLowerCase().includes(q)));index=0;show()}
@@ -29,9 +30,10 @@ function cell(v){let s=String(v??'');if(/^[\\s]*[=+@-]/.test(s))s="'"+s;return '
 el('backup').onclick=()=>download('ActionSignal_Real_Review_Decisions.json',JSON.stringify({dataset_sha256:'__HASH__',decisions:saved},null,2),'application/json');
 el('export').onclick=()=>{const fields=['id','source','source_group','similarity_family','subject','text','received_at','ai_label','label_origin','human_label','human_decision','human_note','human_reviewed_at','training_eligible','final_test_eligible','public_release_approved'];const lines=[fields.map(cell).join(',')];for(const r of rows){const s=saved[r.id]||{},v={...r,ai_label:r.label,human_label:['urgent','non_urgent','unclear'].includes(s.decision)?s.decision:'',human_decision:s.decision||'',human_note:s.note||'',human_reviewed_at:s.reviewed_at||'',training_eligible:false,final_test_eligible:false,public_release_approved:false};lines.push(fields.map(k=>cell(v[k])).join(','))}download('ActionSignal_Real_Messages_Reviewed.csv','\\uFEFF'+lines.join('\\r\\n'),'text/csv;charset=utf-8')};show();
 </script></html>'''
-def render(rows,digest):
+def render(rows,digest,legacy=None):
     data=json.dumps(rows,ensure_ascii=False).replace('&','\\u0026').replace('<','\\u003c').replace('>','\\u003e')
-    return PAGE.replace('__DATA__',data).replace('__HASH__',digest)
+    prior=json.dumps(legacy or []).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
+    return PAGE.replace('__DATA__',data).replace('__HASH__',digest).replace('__LEGACY__',prior)
 def main():
     p=argparse.ArgumentParser();p.add_argument('--input',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
     raw=a.input.read_bytes();rows=[json.loads(s) for s in raw.decode('utf-8').splitlines()]

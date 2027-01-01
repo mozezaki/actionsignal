@@ -13,7 +13,7 @@ Input: subject, message and a genuine receipt timestamp where available. Output:
 The branches are separate experimental systems, not an ensemble. TF-IDF and GLiClass use the matched synthetic arms; Qwen uses fixed prompts. Its extraction-plus-policy variant is not a fourth model family. The figure separates current development evidence from pending independent evaluation.
 
 - [Working final checklist](docs/ActionSignal_Final_Checklist.md)
-- [Real-data expansion and follow-up review: 2,703 working real examples and 600 additional synthetic candidates](docs/real_scale_expansion_20270101.md)
+- [Real-data expansion and follow-up review: 2,722 working real examples and 600 additional synthetic candidates](docs/real_scale_expansion_20270101.md)
 - [Frozen synthetic experimental inventory](results/new_synthetic_inventory.json) and [separate 600-message extension](results/synthetic_extension_600.json)
 - [Latest 1,200-per-arm comparison](docs/matched1200_model_comparison.md), [156-per-arm comparison](docs/matched156_model_comparison.md), and [earlier pilot](docs/reviewed_pilot_model_comparison.md)
 - [Fixed-update ablation](docs/fixed_update_ablation.md) and [class error analysis](docs/expansion_error_analysis.md)
@@ -32,7 +32,7 @@ The branches are separate experimental systems, not an ensemble. TF-IDF and GLiC
 | Separate synthetic extension | 600 | 300 Hebrew / 300 English; 50 authored scenario families; outside frozen experiments |
 | New real-source pool screened locally | 3,000 | 1,500 NUS SMS / 1,500 Enron emails; AI suggestions, private development data |
 | Frozen provisional real export v1 | 2,565 | 42 urgent, 1,502 non-urgent, 1,021 unclear; preserved for provenance |
-| Working real inventory v3 | 2,703 | 83 urgent, 1,558 non-urgent, 1,062 unclear; 471 assistant-reviewed labels and 2,232 model suggestions; includes v1 survivors and 150 new reviewed messages |
+| Working real inventory v4 | 2,722 | 86 urgent, 1,567 non-urgent, 1,069 unclear; 490 assistant-reviewed labels and 2,232 model suggestions; includes v1 survivors and 169 new reviewed messages |
 | Separate completed Enron shortlist | 266 fully read | 255 provisional labels, 10 exclusions, one hold; four additional candidates excluded by family screening |
 | Supplied real email candidates reviewed by assistant | 99 | 7urgent,43non-urgent,43unclear,6policy holds; not human gold or an independent test |
 | Seen real development messages | 36 | 6 urgent, 19 non-urgent, 11 unclear; reused development data |
@@ -43,7 +43,7 @@ The branches are separate experimental systems, not an ensemble. TF-IDF and GLiC
 
 The historical 210 synthetic rows are separate. The 10,800 imported NotifAI rows are synthetic source material, not real data or approved urgency labels. All2,400 specifications are now filled; frozen copies are not counted twice. See [generation method and repetition audit](docs/dataset_expansion_2400.md). Public-source dates are not silently treated as receipt times.
 
-**The real-data volume target is met, but label quality and urgent coverage remain open.** On the original 120-case assistant audit, local-model labels agreed on 88/115 jointly retained cases (76.5%). This is two-AI annotation agreement, not classifier accuracy. A separate 120-case follow-up corrected 29 retained labels and deferred 12 messages. All 193 subsequent immediate-action candidates are now reviewed: 150 retained messages include 40 urgent cases. All 83 urgent labels in working v3 have explicit full-text assistant review. Its 2,232 model-only labels remain provisional; no newly collected row is a final-test example. Previous Library exports remain at frozen v1. The 600-message synthetic extension brings the newer synthetic inventory to 3,000 without changing the frozen training arms or their reported scores. [Counts, methods and limitations](docs/real_scale_expansion_20270101.md).
+**The real-data volume target is met, but label quality and urgent coverage remain open.** On the original 120-case assistant audit, local-model labels agreed on 88/115 jointly retained cases (76.5%). This is two-AI annotation agreement, not classifier accuracy. A separate 120-case follow-up corrected 29 retained labels and deferred 12 messages. All 193 subsequent immediate-action candidates are now reviewed; 150 were retained initially and targeted redaction recovered 19 more. All 86 urgent labels in working v4 have explicit full-text assistant review. Its 2,232 model-only labels remain provisional; no newly collected row is a final-test example. Private review-page and CSV deliveries now reflect v4; frozen v1 and earlier inventory files remain preserved. The 600-message synthetic extension brings the newer synthetic inventory to 3,000 without changing the frozen training arms or their reported scores. [Counts, methods and limitations](docs/real_scale_expansion_20270101.md).
 
 [Simulated receipt-context protocol](docs/simulated_receipt_context_protocol.md): hypothetical timing must be stored separately and disclosed as augmentation, never as verified real metadata. No simulated dates have been added to the real inventory.
 

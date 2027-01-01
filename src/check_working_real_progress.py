@@ -68,6 +68,33 @@ def main():
         assert report['human_approved']==0 and report['training_rows_added']==0 and report['final_test_rows_added']==0
     runner(review2,'review_new_real_candidates.py')
     runner(working3,'append_reviewed_real_candidates.py')
+    repair=load('real_candidate_review_contact_repair_001.json')
+    working4=load('real_working_inventory_v4.json')
+    assert sum(repair['decisions'].values())==repair['full_text_reviewed']
+    assert sum(repair['retained_labels'].values())==repair['decisions']['keep']
+    assert working4['base_sha256']==working3['inventory_sha256']
+    assert working4['review_sha256']==repair['reviewed_sha256']
+    assert working4['base_rows']==working3['total_rows']
+    assert working4['added_retained_rows']==repair['decisions']['keep']
+    assert working4['total_rows']==working4['base_rows']+working4['added_retained_rows']
+    for label,count in working4['labels'].items():
+        assert count==working3['labels'][label]+repair['retained_labels'].get(label,0)
+    assert sum(working4['label_origins'].values())==working4['total_rows']
+    assert working4['label_origins']['local_model_suggestion']==working3['label_origins']['local_model_suggestion']
+    for report in [repair,working4]:
+        assert report['human_approved']==0 and report['training_rows_added']==0 and report['final_test_rows_added']==0
+    runner(repair,'review_new_real_candidates.py')
+    runner(working4,'append_reviewed_real_candidates.py')
+    repair_selection=load('real_contact_repair_selection.json')
+    repair_overlap=load('real_contact_repair_overlap.json')
+    assert repair_selection['candidate_sha256']==repair['input_sha256']
+    assert repair_selection['rows']==repair['full_text_reviewed']
+    assert repair_overlap['review_sha256']==repair['reviewed_sha256']
+    assert repair_overlap['base_sha256']==working3['inventory_sha256']
+    assert repair_overlap['repaired_kept_rows']==working4['added_retained_rows']
+    assert repair_overlap['links']==0 and not repair_overlap['reserved_semantic_review']
+    runner(repair_selection,'repair_real_contact_exclusions.py')
+    runner(repair_overlap,'audit_repaired_real_overlap.py')
     print('Validated frozen-to-working real inventory lineage, counts, review provenance, and no gold/training/test promotion.')
 
 

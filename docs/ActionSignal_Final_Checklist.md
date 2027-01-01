@@ -86,6 +86,8 @@ Qwen extraction-plus-policy achieved development macro-F1 0.642 versus 0.610 for
 - [x] Scan unused sources for immediate-action candidates and review the first 60 of 193. Add 46 retained messages, including 16 urgent: working v2 has 2,599 rows and 59 urgent labels. [Evidence](../results/real_working_inventory_v2.json).
 - [x] Review all remaining 133 immediate-action candidates: 104 retained, including 24 urgent. Working v3 now contains 2,703 rows, 83 urgent, 471 assistant-reviewed labels and 2,232 model suggestions. [Evidence](../results/real_working_inventory_v3.json).
 - [ ] Repair eligible privacy exclusions before considering their inclusion. These source groups overlap development and cannot be called a group-independent test.
+- [x] Review 21 targeted redaction repairs and recover 19 messages (3 urgent), while retaining one exclusion and one policy hold. Working v4 contains 2,722 messages, 86 urgent, 490 assistant-reviewed labels and 2,232 model suggestions. [Evidence](../results/real_working_inventory_v4.json).
+- [x] Refresh private offline review page and CSV to working v4, preserving compatible prior browser decisions without treating AI labels as human reviews.
 - [x] Document [simulated receipt context](simulated_receipt_context_protocol.md) separately from original real timestamps and genuine real-data counts. No simulated dates or new training results claimed.
 - [ ] Review relevant candidates, redact identifiers, deduplicate and preserve source/template/contributor groups. Avoid Indian content as requested.
 - [ ] Prioritize genuine required-action urgent cases and Hebrew coverage. Aim for 50 validation and 100 test examples, with 25/class in test if feasible; never force labels or conceal enriched sampling.

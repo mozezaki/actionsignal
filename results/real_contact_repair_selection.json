@@ -1,0 +1,44 @@
+{
+  "rows": 21,
+  "sources": {
+    "review_001": "d1464f7822c99776c3b49bb6803f39d347208806bb751fb50653a112ac17c8ec",
+    "review_002": "67f40e17dc48bcbaf72e99a0b41b8baf90f0ccd6a06bb282e7943999362e7dd8"
+  },
+  "plan": {
+    "review_001": [
+      25,
+      26,
+      34,
+      35,
+      46,
+      53
+    ],
+    "review_002": [
+      1,
+      8,
+      12,
+      15,
+      31,
+      34,
+      35,
+      64,
+      65,
+      83,
+      96,
+      98,
+      103,
+      117,
+      131
+    ]
+  },
+  "candidate_sha256": "5161b9bc08bda9bca944abb9a63e71ff1ed12ffca3855b4eb370c072bed4031a",
+  "runner_sha256": "54eeccb4455a3cffd217732c6f26cc5d3b00b1ecedfeb37072a3ca0aa2b70b4e",
+  "labels_assigned": 0,
+  "training_rows_added": 0,
+  "final_test_rows_added": 0,
+  "limitations": [
+    "Redaction candidates only; complete transformed text still requires review.",
+    "Source copies and prior exclusions remain unchanged. No dates or deadlines are invented.",
+    "Names and residual identifiers may remain; no publication or training approval."
+  ]
+}
