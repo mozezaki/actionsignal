@@ -1,0 +1,34 @@
+{
+  "version": "v3",
+  "base_rows": 2599,
+  "new_reviewed_rows": 133,
+  "added_retained_rows": 104,
+  "total_rows": 2703,
+  "labels": {
+    "unclear": 1062,
+    "non_urgent": 1558,
+    "urgent": 83
+  },
+  "label_origins": {
+    "assistant_full_text_review": 471,
+    "local_model_suggestion": 2232
+  },
+  "sources": {
+    "NUS English 2015 XML": 1395,
+    "user_supplied_enron_csv": 1308
+  },
+  "all_urgent_assistant_reviewed": true,
+  "human_approved": 0,
+  "training_rows_added": 0,
+  "final_test_rows_added": 0,
+  "base_sha256": "8b2675b01934c40f728870a7e8f324db61c2ad0c752fb6149e971383614b6baa",
+  "review_sha256": "67f40e17dc48bcbaf72e99a0b41b8baf90f0ccd6a06bb282e7943999362e7dd8",
+  "inventory_sha256": "26b4f4151734fff22e9b0d586ced23dcec132094ef28f58ebc08a7c6a1ce25d8",
+  "runner_sha256": "191778d87b7ba02d46f027a73f73f7b9cbca05f76569fb11a023d86629b67d75",
+  "limitations": [
+    "Provisional private development inventory, not human gold or a final test.",
+    "Approximate similarity screening does not certify semantic independence.",
+    "Source groups overlap existing development data. Residual privacy and unverified receipt limitations remain.",
+    "Frozen v1, previous Library exports, and old experimental inputs remain unchanged."
+  ]
+}

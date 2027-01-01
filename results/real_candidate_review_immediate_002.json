@@ -1,0 +1,33 @@
+{
+  "batch_id": "immediate_002",
+  "full_text_reviewed": 133,
+  "candidate_pool_rows": 133,
+  "remaining_candidates": 0,
+  "decisions": {
+    "exclude": 28,
+    "keep": 104,
+    "hold": 1
+  },
+  "retained_labels": {
+    "unclear": 35,
+    "non_urgent": 45,
+    "urgent": 24
+  },
+  "sources": {
+    "user_supplied_enron_csv": 133
+  },
+  "input_sha256": "3d388a80b2e1309bb3431c33f671861ee884e4f55eda1c4bc39e60badca794a4",
+  "selected_sha256": "25af101e4eca74a58eac16d5a9508abaae764a0448ba59571ba2e2ab265b0952",
+  "reviewed_sha256": "67f40e17dc48bcbaf72e99a0b41b8baf90f0ccd6a06bb282e7943999362e7dd8",
+  "runner_sha256": "76f82e700d2d53b317eccf73a1ba0e89339299e25d7e4f2c1ab51ac6a8d1fa1f",
+  "human_approved": 0,
+  "training_rows_added": 0,
+  "final_test_rows_added": 0,
+  "limitations": [
+    "Keyword-enriched assistant AI review, not independent human gold or a prevalence estimate.",
+    "New bodies share source groups with development data and are not an untouched group-independent test.",
+    "Original receipt times remain unknown. No attachments or links opened.",
+    "Retained messages remain private, with residual identifier and family limitations.",
+    "No original or hypothetical receipt timestamps were invented."
+  ]
+}

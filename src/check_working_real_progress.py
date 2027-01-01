@@ -48,6 +48,26 @@ def main():
                         (review,'review_new_real_candidates.py'),
                         (working,'append_reviewed_real_candidates.py')]:
         runner(report,name)
+    review2=load('real_candidate_review_immediate_002.json')
+    working3=load('real_working_inventory_v3.json')
+    assert review2['candidate_pool_rows']==review['remaining_candidates']
+    assert review2['remaining_candidates']==0
+    assert review['full_text_reviewed']+review2['full_text_reviewed']==selection['rows']
+    assert sum(review2['decisions'].values())==review2['full_text_reviewed']
+    assert sum(review2['retained_labels'].values())==review2['decisions']['keep']
+    assert working3['base_sha256']==working['inventory_sha256']
+    assert working3['review_sha256']==review2['reviewed_sha256']
+    assert working3['base_rows']==working['total_rows']
+    assert working3['added_retained_rows']==review2['decisions']['keep']
+    assert working3['total_rows']==working3['base_rows']+working3['added_retained_rows']
+    for label,count in working3['labels'].items():
+        assert count==working['labels'][label]+review2['retained_labels'].get(label,0)
+    assert sum(working3['label_origins'].values())==working3['total_rows']
+    assert working3['label_origins']['local_model_suggestion']==working['label_origins']['local_model_suggestion']
+    for report in [review2,working3]:
+        assert report['human_approved']==0 and report['training_rows_added']==0 and report['final_test_rows_added']==0
+    runner(review2,'review_new_real_candidates.py')
+    runner(working3,'append_reviewed_real_candidates.py')
     print('Validated frozen-to-working real inventory lineage, counts, review provenance, and no gold/training/test promotion.')
 
 
