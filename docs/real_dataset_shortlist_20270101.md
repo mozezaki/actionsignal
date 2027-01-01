@@ -46,6 +46,8 @@ Aggregates: `results/spamassassin_real_intake.json` and `results/spamassassin_pi
 
 ## Current local availability check
 
+**Reservation audit correction:** the full NUS XML contains 10,117 repeated source-ID values. Eighty-two IDs in the development-exposure ledger map to more than one contributor. Conservatively retaining every possible contributor flags 4 of the 20 reserved NUS candidates for potential development-group overlap. These four cannot be described as contributor-independent until the ledger is disambiguated using original representations. The reservation files remain unchanged and no bodies were displayed. The other 16 are not thereby certified independent; this is only a metadata audit. See `results/reserved_nus_group_audit.json`. The earlier screen-only reservation check was insufficient for a final split.
+
 An automated full-NUS scan (no new bodies shown to the assistant) found2,985 rows from162 contributors outside currently reviewed/reserved contributor groups, but zero matched both the existing action and time keyword filters;39 matched action only. This is a retrieval result, not a claim that no urgent messages exist. Country metadata excludes India/unknown; it does not verify each message's origin.
 
 The existing500-row Enron screen contains77 rows from13 mailboxes outside reviewed/reserved mailbox groups, including45 action-and-time keyword matches. These are candidates only. More messages can come from reserved mailboxes if family-level partitioning is preserved; no independent-row count is inferred from mailbox counts. All existing reserved messages remain unread in this search.

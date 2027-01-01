@@ -1,0 +1,20 @@
+{
+  "exposed_contributors": 66,
+  "reserved_rows": 20,
+  "group_audit_passed": false,
+  "audit_date": "2027-01-01",
+  "disposition": "Keep original reservation immutable; affected rows cannot be called contributor-independent of development.",
+  "semantic_exposure_added": false,
+  "source_bodies_displayed": false,
+  "affected_reserved_rows": 4,
+  "duplicate_source_id_values": 10117,
+  "exposure_ids_with_multiple_contributors": 82,
+  "mapping_policy": "Conservative union of all contributors for repeated source IDs; IDs alone are not unique in this XML.",
+  "unmapped_exposure_count": 0,
+  "input_sha256": {
+    "data\\external\\nus_real_audit_v1\\source.zip": "bf73d77fce35c703dab21826cd2c1698205358c2c25b2d43da1f08671b825bdc",
+    "data\\external\\nus_real_audit_v1\\screen_v1\\development_exposure.jsonl": "6e606b3bb651e67911b435ce3ac3dddca93a1a9ab2c0a8490eb714f53ca1d02e",
+    "data\\private\\fresh_public_review_v1\\source_records.jsonl": "c4e4a95c020cfef759cf468c2e45a89add13c6734fa05688adeecfb210102fea"
+  },
+  "limitation": "This checks contributor overlap, not semantic independence or pretraining exposure. No labels or final split are assigned."
+}
