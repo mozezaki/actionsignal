@@ -39,4 +39,4 @@ Before accessing final test predictions, write a manifest containing: policy ver
 
 Run all locked systems and seeds as one scheduled evaluation batch. After scoring, analyze errors without changing the evaluated system. Any test-informed fix belongs to a new exploratory version and requires genuinely new test data for an independent claim. A deterministic rerun of identical artifacts may check reproducibility but does not create new evidence.
 
-The current blockers are human review, receipt/family verification, cancellation policy, training-data shortfall and an approved split—not missing evaluation code. Present these honestly if the deadline arrives before they are resolved.
+As of 1 January, the 2,400-row training target and its development comparison are complete. Remaining final-evaluation gates are independent label review, receipt/family verification, cancellation policy and a locked split. Assistant-reviewed real candidates remain explicitly AI-labeled; they can support exploratory analysis but do not satisfy the independent human-gold gate. Present any unmet gates honestly if the deadline arrives before they are resolved.

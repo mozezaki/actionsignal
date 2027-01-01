@@ -61,6 +61,8 @@ Hiding receipt time in the three targeted GLiClass checkpoints reduced mean macr
 
 ## Data quality and reproducibility
 
+For a runnable CPU example without private data or a model download, follow the [public inference demo](docs/public_inference_demo.md). It regenerates the frozen synthetic bundles and runs both TF-IDF baselines on an authored notification. This is an execution example, not a new evaluation result.
+
 Each accepted new row records its source method, review decision, literal evidence and AI attribution. Authoring and review are not independent. The new batches have matched class/language/domain counts between arms; the full 2,400-row inventory now has equal domain counts. The local-generation trial and its repairs are preserved separately from assistant-authored batches.
 
 ```bash
