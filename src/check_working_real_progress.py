@@ -116,6 +116,29 @@ def main():
     assert origins['local_model_suggestion']==old['local_model_suggestion']-follow2['full_text_reviewed']
     assert follow2['human_approved']==0 and follow2['training_rows_added']==0 and follow2['final_test_rows_added']==0
     runner(follow2,'review_real_inventory_batch.py')
+    groups=load('real_working_group_audit_followup002.json')
+    holds=load('reserved_group_hold_followup002.json')
+    assert groups['input_sha256']==follow2['updated_inventory_sha256']
+    assert groups['rows']==follow2['retained_rows'] and groups['labels']==follow2['retained_labels']
+    assert sum(int(size)*count for size,count in groups['group_size_histogram'].items())==groups['rows']
+    assert sum(groups['group_size_histogram'].values())==groups['conservative_split_groups']
+    assert groups['conservative_split_groups']<=groups['source_groups']<=groups['rows']
+    assert groups['largest_group']==max(map(int,groups['group_size_histogram']))
+    assert all(0<n<=groups['conservative_split_groups'] for n in groups['groups_with_each_label'].values())
+    assert sum(groups['urgent_count_by_source'].values())==groups['labels']['urgent']
+    assert groups['development_exposed_rows']==groups['rows'] and groups['human_approved_rows']==0
+    assert not groups['split_assigned'] and groups['training_rows_added']==groups['final_test_rows_added']==0
+    assert groups['direct_reserved_linked_rows']<=groups['propagated_reserved_hold_rows']<=groups['rows']
+    assert holds['source_records_sha256']==groups['reserved_source_records_sha256']
+    assert holds['development_rows_in_linked_groups']==groups['propagated_reserved_hold_rows']
+    assert holds['group_held_candidates']+holds['unflagged_not_independence_approved']==holds['reserved_candidates']==60
+    assert holds['directly_flagged_candidates']<=holds['group_held_candidates']
+    assert holds['independent_test_approved']==0 and not holds['original_reserved_inputs_modified']
+    group_bytes=(ROOT/'results/real_working_group_audit_followup002.json').read_bytes()
+    assert holds['group_audit_sha256'] in [hashlib.sha256(group_bytes).hexdigest(),hashlib.sha256(group_bytes.replace(b'\r\n',b'\n')).hexdigest()]
+    for report,name in [(groups,'audit_working_real_groups.py'),(holds,'propagate_reserved_group_holds.py')]:
+        assert not report['reserved_semantic_review'] and not report['private_nine_read']
+        runner(report,name)
     print('Validated frozen-to-working real inventory lineage, counts, review provenance, and no gold/training/test promotion.')
 
 

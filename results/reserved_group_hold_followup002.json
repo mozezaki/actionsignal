@@ -1,0 +1,23 @@
+{
+  "reserved_candidates": 60,
+  "directly_flagged_candidates": 1,
+  "held_source_groups": 1,
+  "group_held_candidates": 1,
+  "unflagged_not_independence_approved": 59,
+  "independent_test_approved": 0,
+  "source_group_overlap_with_development_rows": 0,
+  "development_rows_in_linked_groups": 14,
+  "original_reserved_inputs_modified": false,
+  "reserved_semantic_review": false,
+  "private_nine_read": false,
+  "group_audit_sha256": "1cfe5c47982d50a497a6cf07b01ee4fbd825f72029551b2ed11cd71925ef0ef2",
+  "source_records_sha256": "c4e4a95c020cfef759cf468c2e45a89add13c6734fa05688adeecfb210102fea",
+  "sidecar_sha256": "9565f4610a3e00394b9bf71b0325e2f42173dc2aad5b8c4e5bb36770975f5db5",
+  "runner_sha256": "5df1641858555a5cad3b97eb24df159f2f85b85aa3a8b6a4d7e0b7ff4f4c8b3b",
+  "limitations": [
+    "A similarity flag is a conservative hold, not proof of a semantic duplicate.",
+    "All candidates sharing the flagged reserved source contributor/mailbox are held together.",
+    "Unflagged candidates still require label, receipt, privacy and semantic-family review before any independent-test claim.",
+    "Source reservations remain intact; only a separate eligibility sidecar is created."
+  ]
+}

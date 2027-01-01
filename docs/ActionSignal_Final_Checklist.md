@@ -95,6 +95,7 @@ Qwen extraction-plus-policy achieved development macro-F1 0.642 versus 0.610 for
 - [ ] Prioritize genuine required-action urgent cases and Hebrew coverage. Aim for 50 validation and 100 test examples, with 25/class in test if feasible; never force labels or conceal enriched sampling.
 - [ ] Resolve the six cancellation-policy holds before label freeze; document changes and affected historical results.
 - [ ] Finish privacy, receipt, exposure and family audits. Real/held-out text must never become generation input. Translations are derivatives, not new native Hebrew messages.
+- [x] Audit the current source/family graph: 268 conservative groups; urgent cases span 55 groups. Record one possible reserved-candidate overlap and propagate a hold across 14 linked development rows. Reserved text remains semantically unread; 59 unflagged public candidates are not automatically approved. [Audit](real_split_group_audit_20270101.md).
 - [ ] Seek independent second review where feasible. Otherwise disclose single/AI annotation; never claim inter-human agreement or independent human gold.
 - [ ] Lock labels, group assignments, hashes, model revisions, prompts, hyperparameters and selection rules before scoring.
 - [ ] Execute the [final evaluation protocol](final_evaluation_protocol.md), report all declared systems/seeds, invalid outputs, class support, latency and memory. Do not tune on the test and call the rerun independent.

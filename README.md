@@ -23,6 +23,7 @@ The branches are separate experimental systems, not an ensemble. TF-IDF and GLiC
 - [Final-presentation evidence draft](docs/final_evidence_draft.md)
 - [Recorded synthetic input/output and failure cases](docs/recorded_prediction_examples.md): all 24 cases and seven system/checkpoint outputs, with no private messages
 - [Updated real-evaluation readiness](docs/real_evaluation_readiness_update_20270101.md): potential exposure links and remaining class-coverage gaps
+- [Current split-group audit](docs/real_split_group_audit_20270101.md): 268 conservative groups; one possible reserved overlap held for review
 
 ## Current evidence - 1 January 2027
 
