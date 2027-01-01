@@ -21,18 +21,19 @@ Input: subject, message and a genuine receipt timestamp where available. Output:
 
 | Material | Count | Status |
 |---|---:|---|
-| New synthetic training messages | 312 | AI self-reviewed; 156/arm; target 2,400 |
+| New synthetic training messages | 2,400 | 1,200/arm; includes2,088 controlled template instantiations; bank/rule review and automated QA |
+| Supplied real email candidates reviewed by assistant | 99 | 7urgent,43non-urgent,43unclear,6policy holds; not human gold or an independent test |
 | Seen real development messages | 36 | 6 urgent, 19 non-urgent, 11 unclear; reused development data |
 | Additional human decisions | 38 | 36 non-urgent, 1 urgent, 1 unclear; pending group audit |
 | Public real provisional AI labels | 157 | Development only; no human gold claim |
 | Fresh real candidates | 60 | Awaiting human decisions; reserved from further development review |
 | Earlier private reserved candidates | 9 | Not evaluated; labels/split still to validate |
 
-The historical 210 synthetic rows are separate. The 10,800 imported NotifAI rows are synthetic source material, not real data or approved urgency labels. Generation specifications do not count as generated messages. Public-source dates are not silently treated as receipt times.
+The historical 210 synthetic rows are separate. The 10,800 imported NotifAI rows are synthetic source material, not real data or approved urgency labels. All2,400 specifications are now filled; frozen copies are not counted twice. See [generation method and repetition audit](docs/dataset_expansion_2400.md). Public-source dates are not silently treated as receipt times.
 
 ## Matched training pilot
 
-**Expanded experiment:** all 312 accepted rows have now been used in matched 156-per-arm runs. Three-seed GLiClass mean macro-F1 was **0.478 general / 0.468 targeted**; TF-IDF was **0.333 / 0.310**. Both models' means declined relative to the earlier pilot below. All six GLiClass checkpoints reloaded successfully, but all missed the expected 49-to-48-hour transition in the separate synthetic diagnostic. These are negative development findings, not final-test results. See [settings, limitations and reproduction](docs/matched156_model_comparison.md).
+**Earlier expanded experiment:** the312-row bundle was used in matched156-per-arm runs. The new2,400-row bundle has not yet been trained. Three-seed GLiClass mean macro-F1 was **0.478 general / 0.468 targeted**; TF-IDF was **0.333 / 0.310**. Both models' means declined relative to the earlier pilot below. All six GLiClass checkpoints reloaded successfully, but all missed the expected 49-to-48-hour transition in the separate synthetic diagnostic. These are negative development findings, not final-test results. See [settings, limitations and reproduction](docs/matched156_model_comparison.md).
 
 The earlier runs below used **only the first 60 new synthetic messages: 30 per arm**, evaluated on the same 36 previously seen real messages. Their results are preserved separately from the expanded experiment.
 

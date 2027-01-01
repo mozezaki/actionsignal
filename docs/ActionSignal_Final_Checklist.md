@@ -45,7 +45,7 @@ The requirement column condenses the professor's guides. Evidence and targets ar
 - **9 reserved real candidates:**still need human labels and split checks. No model evaluation on them during this work.
 - **10,800 newly downloaded public synthetic rows:**NotifAI source snapshot. English-script filter and exact deduplication yielded8,450 candidates, **zero accepted urgency labels**. Source claims16,000; actual pinned file has10,800.
 - **40 recent emails retrieved;38 reviewed:**two from20December omitted conservatively. Imported36 non-urgent,1 urgent and1 unclear human decisions. All38 remain unassigned pending privacy/scope/family audit; they are not a locked test set.
-- **2,400 new generation specifications:**1,200 per arm, matched across class/language/domain. These are instructions, **not2,400 generated messages**.
+- **2,400 generation specifications now filled:**1,200 rows per arm, matched across class/language/domain. Template reuse and review coverage are disclosed; independent evaluation remains pending.
 
 ## Data target and quality gates
 

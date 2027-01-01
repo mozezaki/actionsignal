@@ -1,0 +1,26 @@
+{
+  "rows_read": 99,
+  "reviewed_at": "2027-01-01",
+  "label_counts": {
+    "unclear": 43,
+    "non_urgent": 43,
+    "policy_hold": 6,
+    "urgent": 7
+  },
+  "decisions": {
+    "retain": 87,
+    "policy_hold": 6,
+    "revise": 6
+  },
+  "human_approved": 0,
+  "new_training_rows": 0,
+  "independent_final_test_rows": 0,
+  "source_snapshot_sha256": "e718996089a840a5874741a682d9db58ce09049135a8c35e07b829a1f49319a9",
+  "limitations": [
+    "All 99 are now assistant-exposed; AI review is not human gold.",
+    "Source is parsed redacted text, not byte-verified original mailbox messages.",
+    "Receipt claims, absolute-deadline timezones and authenticity are not independently verified.",
+    "Existing cross-source family overlap remains; do not count 99 as new independent messages.",
+    "Schedule-change policy holds retained; no inference of urgency solely from topic."
+  ]
+}

@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-BATCHES=['final_assistant_reviewed_v1','briefed_reviewed_v1','assistant_expansion_batch2_v1','assistant_deadline_batch3_v1','assistant_boundary_batch4_v1']
+BATCHES=['final_assistant_reviewed_v1','briefed_reviewed_v1','assistant_expansion_batch2_v1','assistant_deadline_batch3_v1','assistant_boundary_batch4_v1','controlled_expansion_20270101']
 
 def main():
     rows=[];batches=[]
@@ -28,7 +28,8 @@ def main():
                 limitations=['AI self-review, not independent human gold.',
                              'Matched arm distributions do not establish scenario independence.',
                              'Generation methods differ by batch; retain matched method strata.',
-                             'Cumulative domains are not yet equal because the12-row trial covers only two domains.'])
+                             '2088 rows use 50 bilingual scenario definitions with controlled rendering; not independent situations.',
+                             'New batch review covers bank/rules plus exhaustive automated checks, not individual semantic review.'])
     (ROOT/'results/new_synthetic_inventory.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

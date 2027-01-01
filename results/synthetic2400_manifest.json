@@ -1,0 +1,88 @@
+{
+  "rows": 2400,
+  "new_rows": 2088,
+  "previous_rows": 312,
+  "rows_per_arm": 1200,
+  "balance": {
+    "general": {
+      "label": {
+        "urgent": 400,
+        "non_urgent": 400,
+        "unclear": 400
+      },
+      "language": {
+        "he": 600,
+        "en": 600
+      },
+      "domain": {
+        "payments": 240,
+        "appointments": 240,
+        "deliveries_services": 240,
+        "administration": 240,
+        "personal_work": 240
+      }
+    },
+    "targeted": {
+      "label": {
+        "urgent": 400,
+        "non_urgent": 400,
+        "unclear": 400
+      },
+      "language": {
+        "he": 600,
+        "en": 600
+      },
+      "domain": {
+        "payments": 240,
+        "appointments": 240,
+        "deliveries_services": 240,
+        "administration": 240,
+        "personal_work": 240
+      }
+    }
+  },
+  "new_batch": "controlled_expansion_20270101",
+  "new_batch_sha256": "e9da4ed9a782fd2b197eb348cc8d6780fa635f5e38c6af67d13b7ef68a88f44f",
+  "sources": [
+    {
+      "batch": "final_assistant_reviewed_v1",
+      "sha256": "2f38f830108772daef160c5afea548749853bc35ff73138758c1bc3125ecaedd"
+    },
+    {
+      "batch": "briefed_reviewed_v1",
+      "sha256": "421fd0275672e9ac08179eb7255e5636e02fad20fe38c77951c05aeeed834c80"
+    },
+    {
+      "batch": "assistant_expansion_batch2_v1",
+      "sha256": "7d3aa31519be5c74be407d01ef1d67a9142c733ab268e623455f9be440c212ef"
+    },
+    {
+      "batch": "assistant_deadline_batch3_v1",
+      "sha256": "6f30c57cc9853e000d8d611ee2204948c4edc831f4ecaaefdf41b3eb5107df48"
+    },
+    {
+      "batch": "assistant_boundary_batch4_v1",
+      "sha256": "d0b753b9ede497b4f15f625409ac70450dfe5dde1b3129a5214399e327745185"
+    }
+  ],
+  "arm_sha256": {
+    "general": "60f985ed3dfa32959f66bb75589ee6150c093d6baaaec323ffbd2262ce0ea8a7",
+    "targeted": "2465dce6af665cf2790a31519d7634fcc7553d6448cc2374814fba6c8b640d23"
+  },
+  "specs_sha256": "a7721960016d44acb954d26b59e35b956d6846b23a2af835fcaed126f3dab93f",
+  "generator_sha256": "77b7938b985a129eaf705134d642437d41dcae76adaa85fe62dfc886a0d9c484",
+  "exact_duplicate_bodies": 0,
+  "new_bilingual_scenario_definitions": 50,
+  "reviewed_at": "2027-01-01",
+  "human_approved": 0,
+  "final_test_used": false,
+  "real_message_seed_used": false,
+  "new_rows_individually_semantically_reviewed": 0,
+  "limitations": [
+    "2088 rows are controlled template instantiations, not 2088 independent situations.",
+    "AI reviewed the bilingual scenario bank and rendering branches; exhaustive automated QA is not independent semantic review.",
+    "Template families overlap between experimental arms intentionally; all rows are training-only.",
+    "Repeated phrasing and explicit timing cues may inflate synthetic evaluation; real evaluation is essential.",
+    "Prior312 generation methods differ; retain method strata and frozen earlier experiments."
+  ]
+}

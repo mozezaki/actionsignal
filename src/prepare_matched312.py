@@ -11,7 +11,7 @@ def main():
     out=ROOT/'data/synthetic/matched312_v1'
     if out.exists():raise FileExistsError('Preserve frozen training bundle')
     rows=[];sources=[]
-    for batch in BATCHES:
+    for batch in BATCHES[:5]:  # Historical five-batch experiment; never include later expansion.
         path=ROOT/f'data/synthetic/{batch}/reviewed.jsonl';raw=path.read_bytes()
         values=[json.loads(s) for s in raw.decode('utf-8').splitlines()]
         rows+=values;sources.append(dict(batch=batch,rows=len(values),sha256=hashlib.sha256(raw).hexdigest()))

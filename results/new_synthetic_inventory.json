@@ -1,7 +1,7 @@
 {
-  "new_accepted_training_rows": 312,
+  "new_accepted_training_rows": 2400,
   "target": 2400,
-  "remaining": 2088,
+  "remaining": 0,
   "human_approved": 0,
   "batches": [
     {
@@ -28,43 +28,48 @@
       "name": "assistant_boundary_batch4_v1",
       "rows": 120,
       "sha256": "d0b753b9ede497b4f15f625409ac70450dfe5dde1b3129a5214399e327745185"
+    },
+    {
+      "name": "controlled_expansion_20270101",
+      "rows": 2088,
+      "sha256": "e9da4ed9a782fd2b197eb348cc8d6780fa635f5e38c6af67d13b7ef68a88f44f"
     }
   ],
   "arms": {
     "general": {
       "label": {
-        "urgent": 52,
-        "non_urgent": 52,
-        "unclear": 52
+        "urgent": 400,
+        "non_urgent": 400,
+        "unclear": 400
       },
       "language": {
-        "he": 78,
-        "en": 78
+        "he": 600,
+        "en": 600
       },
       "domain": {
-        "payments": 33,
-        "appointments": 33,
-        "deliveries_services": 30,
-        "administration": 30,
-        "personal_work": 30
+        "payments": 240,
+        "appointments": 240,
+        "deliveries_services": 240,
+        "administration": 240,
+        "personal_work": 240
       }
     },
     "targeted": {
       "label": {
-        "urgent": 52,
-        "non_urgent": 52,
-        "unclear": 52
+        "urgent": 400,
+        "non_urgent": 400,
+        "unclear": 400
       },
       "language": {
-        "he": 78,
-        "en": 78
+        "he": 600,
+        "en": 600
       },
       "domain": {
-        "payments": 33,
-        "appointments": 33,
-        "deliveries_services": 30,
-        "administration": 30,
-        "personal_work": 30
+        "payments": 240,
+        "appointments": 240,
+        "deliveries_services": 240,
+        "administration": 240,
+        "personal_work": 240
       }
     }
   },
@@ -76,6 +81,7 @@
     "AI self-review, not independent human gold.",
     "Matched arm distributions do not establish scenario independence.",
     "Generation methods differ by batch; retain matched method strata.",
-    "Cumulative domains are not yet equal because the12-row trial covers only two domains."
+    "2088 rows use 50 bilingual scenario definitions with controlled rendering; not independent situations.",
+    "New batch review covers bank/rules plus exhaustive automated checks, not individual semantic review."
   ]
 }

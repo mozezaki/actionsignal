@@ -1,0 +1,26 @@
+{
+  "rows": 2400,
+  "passed": true,
+  "exact_duplicate_bodies": 0,
+  "unique_digit_masked_bodies": 1454,
+  "digit_masked_repeated_groups": 808,
+  "digit_masked_repeated_rows": 1754,
+  "character_5gram_tfidf_cosine_threshold": 0.9,
+  "near_duplicate_candidate_pairs": 1356,
+  "rows_in_near_duplicate_candidates": 1853,
+  "new_batch_template_families": 50,
+  "authored_policy_checks": 2088,
+  "independent_semantic_checks": 0,
+  "lengths": {
+    "general": {
+      "mean_characters": 171.56583333333333,
+      "median_characters": 167.0
+    },
+    "targeted": {
+      "mean_characters": 170.71,
+      "median_characters": 165.0
+    }
+  },
+  "scope": "training data only; no evaluation messages read",
+  "interpretation": "Near duplicates are expected controlled variants, retained with family IDs. Row count is not independent scenario count."
+}
