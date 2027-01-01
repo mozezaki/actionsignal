@@ -1,22 +1,30 @@
 # Final-presentation evidence draft
 
-**Latest 1 January refresh completed:** the saved 18-slide PPTX/PDF (16 main slides plus two optional Q&A appendices) and Hebrew notes cover the 2,709-message working real inventory, its 597 assistant-reviewed labels and 2,112 model suggestions, plus 2,400 frozen synthetic training rows and a separate 600-row extension. The completed 1,200-per-arm development experiments remain unchanged: GLiClass mean macro-F1 is 0.423 general / 0.411 targeted; TF-IDF is 0.391 / 0.411. Earlier 30/156-per-arm evidence remains visible. All reported scores still use 36 reused real development messages, not the expanded inventory.
+The 1 January refresh contains 18 slides: 16 main slides planned for 900 seconds and two optional question appendices. English PPTX/PDF and Hebrew speaking notes now cover **2,698 real-source messages** (706 full-text assistant labels and 1,992 model suggestions), 2,400 frozen synthetic training rows and 600 separate extension candidates.
 
-The unchanged temporal diagnostic shows only 0-1 of four correct deadline transitions across the latest GLiClass runs, zero correct missing-receipt cases, and no fully correct six-variant family. The extraction-plus-policy comparison is retained with its separate diagnostic and development limitations.
+The main results use the **same 594 assistant-labeled references in 135 groups** for twelve TF-IDF/GLiClass runs and four fixed Qwen variants. These measure AI-reference agreement, not independent human-gold accuracy. Historical 36-message results remain separate controls; all required historical predictions reproduced.
 
-Verification: 18 PPTX slides, 18 PDF page objects, Hebrew notes on every slide, 900-second timing, source/artifact hashes checked, no shape outside the slide bounds, and the revised data, annotation and submission slides visually inspected. The saved files retain their Library identities at version 4. Native PowerPoint rendering remains untested; the PDF is produced from the shared slide specification rather than PowerPoint rendering.
+GLiClass mean agreement macro-F1 is 0.345 general / 0.361 targeted, with inconsistent effects across seeds. Qwen3 zero-shot / three-shot / extraction-policy scored 0.521 / 0.625 / 0.602; Qwen3.5 zero-shot scored 0.627. Extraction has 126 validation failures, kept in the score. The small observed Qwen3.5 advantage over three-shot is not an established superiority claim; Qwen3.5's source-screening role creates possible annotation-family bias.
 
-The talk covers the task, actual synthetic examples, provenance, generation method/repetition, three models, training settings, results, diagnostics, errors, uncertainty and remaining gates. AI labels are not presented as independent human gold. The final version still needs the real-data lock and approved qualitative prediction examples. Private message bodies are not read by the builder or included in these artifacts.
+The talk explains generation and repetition, actual synthetic examples, review provenance, training settings, paired uncertainty, truncation, invalid outputs and remaining gates. The separate 24-row timing diagnostic is explicitly synthetic. No real-message bodies or private per-row predictions are included. The builder reads public aggregate results and authored synthetic examples only.
 
-Reproduce with `requirements-presentation.txt`, aggregate results and the repository's dependencies:
+Verification: 193 unit tests passed; the four-variant aggregate checker validated all class metrics, provenance and nine paired comparisons. The bundle checker confirmed 18 PPTX slides, 18 PDF pages, Hebrew notes on every slide, 900-second timing, source/artifact hashes and shape bounds. Revised inventory/baseline slides and the final Qwen table, confusion matrix and conclusion were visually inspected. Native PowerPoint rendering remains untested: the PDF comes from the shared slide specification, not PowerPoint rendering.
+
+## Files and reproduction
+
+- [English slides](../presentation/final_evidence/ActionSignal_Final_Evidence_Draft.pptx)
+- [English PDF](../presentation/final_evidence/ActionSignal_Final_Evidence_Draft.pdf)
+- [Hebrew speaking notes](../presentation/final_evidence/ActionSignal_Hebrew_Speaking_Notes_Draft.html)
+- [45-minute preparation guide](presentation_rehearsal.md)
+
+Install `requirements-presentation.txt` and the repository dependencies, then run:
 
 ```powershell
+python src/check_qwen_expanded_agreement.py
 python src/build_final_evidence_draft.py --out <fresh-output-directory>
+python src/check_presentation_bundle.py --bundle <fresh-output-directory>
 ```
 
-PPTX titles, tables and body text are editable; charts are embedded images. Source and artifact hashes are in `results/final_evidence_draft_manifest.json`; the preceding manifest is preserved in `results/final_evidence_draft_manifest_v8.json`. Earlier midterm artifacts remain unchanged. The builder reads only public aggregates and authored synthetic examples; it does not read private real bodies.
+PPTX titles, tables and body text are editable; charts are embedded images. Source and artifact hashes are in `results/final_evidence_draft_manifest.json`; the previous manifest is preserved as `results/final_evidence_draft_manifest_v9.json`. Midterm artifacts remain unchanged.
 
-
-The main talk remains 900 seconds. Appendix A presents recorded synthetic prediction counts and an extraction failure; Appendix B diagrams the alternative pipelines. Hebrew appendix notes explicitly sit outside the 15-minute budget. All source and output hashes were checked, both appendices visually inspected, and the Windows JSON reader was made explicitly UTF-8.
-
-The revised data slides separate inventory size, annotation depth and actual evaluation support. The annotation slide reports 53 retained-label corrections and 25 deferrals across the two 120-case follow-ups without calling that an accuracy estimate. Hebrew Q&A covers source overlap, AI annotations, missing timestamps and the proposed simulated-context experiment. No simulated timestamp experiment or independent final-test result is claimed.
+These remain evidence drafts. Independent human labels, native Hebrew coverage, policy/group freeze and source-release rights remain unfinished. No simulated timestamp experiment or independent final-test result is claimed. The original proposal artifact has not been located in the current repository.

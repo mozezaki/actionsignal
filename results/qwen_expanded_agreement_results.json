@@ -1,0 +1,896 @@
+{
+  "stage": "qwen_expanded_ai_reference_agreement",
+  "final_test": false,
+  "independent_human_gold": false,
+  "reference_rows": 594,
+  "reference_labels": {
+    "unclear": 227,
+    "non_urgent": 280,
+    "urgent": 87
+  },
+  "reference_sources": {
+    "user_supplied_enron_csv": 366,
+    "NUS English 2015 XML": 228
+  },
+  "comparison_groups": 135,
+  "runs": [
+    {
+      "variant": "qwen3_zero",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "rows": 594,
+      "agreement_macro_f1": 0.5214891088989705,
+      "agreement_accuracy": 0.5808080808080808,
+      "per_class": {
+        "urgent": {
+          "precision": 0.6605504587155964,
+          "recall": 0.8275862068965517,
+          "f1-score": 0.7346938775510204,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.565121412803532,
+          "recall": 0.9142857142857143,
+          "f1-score": 0.6984993178717599,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.53125,
+          "recall": 0.07488986784140969,
+          "f1-score": 0.13127413127413126,
+          "support": 227.0
+        },
+        "accuracy": 0.5808080808080808,
+        "macro avg": {
+          "precision": 0.5856406238397095,
+          "recall": 0.6055872630078919,
+          "f1-score": 0.5214891088989705,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.5661542685071479,
+          "recall": 0.5808080808080808,
+          "f1-score": 0.48703266691962854,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          72,
+          12,
+          3,
+          0
+        ],
+        [
+          12,
+          256,
+          12,
+          0
+        ],
+        [
+          25,
+          185,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.3531474703652408,
+      "inference_seconds": 209.76959739695303,
+      "peak_allocated_bytes": 8719526912,
+      "truncated_rows": 0,
+      "structural_errors": {},
+      "action_status_counts": {},
+      "source_slices": {
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.4926891348754443,
+          "agreement_accuracy": 0.5710382513661202,
+          "per_class": {
+            "urgent": {
+              "precision": 0.6805555555555556,
+              "recall": 0.8305084745762712,
+              "f1-score": 0.7480916030534351,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.5432525951557093,
+              "recall": 0.9401197604790419,
+              "f1-score": 0.6885964912280702,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.6,
+              "recall": 0.02142857142857143,
+              "f1-score": 0.041379310344827586,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              49,
+              10,
+              0,
+              0
+            ],
+            [
+              8,
+              157,
+              2,
+              0
+            ],
+            [
+              15,
+              122,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.5560359289411161,
+          "agreement_accuracy": 0.5964912280701754,
+          "per_class": {
+            "urgent": {
+              "precision": 0.6216216216216216,
+              "recall": 0.8214285714285714,
+              "f1-score": 0.7076923076923077,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0.6036585365853658,
+              "recall": 0.8761061946902655,
+              "f1-score": 0.7148014440433214,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.5185185185185185,
+              "recall": 0.16091954022988506,
+              "f1-score": 0.24561403508771928,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              23,
+              2,
+              3,
+              0
+            ],
+            [
+              4,
+              99,
+              10,
+              0
+            ],
+            [
+              10,
+              63,
+              14,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "historical_control_labels_reproduced": true,
+      "max_input_tokens_observed": 1144,
+      "mean_output_tokens": 8.57912457912458,
+      "prediction_sha256": "71ae6e46811298f350b8a1e94fdddabf756b7d0101cc0d8c739ed14c5afbda03",
+      "metrics_sha256": "efc0b3027188d38b0c4a04997348c810ed29845a9723c0c9fbfdda065cbf68f9"
+    },
+    {
+      "variant": "qwen3_three",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "rows": 594,
+      "agreement_macro_f1": 0.6253906939845599,
+      "agreement_accuracy": 0.6178451178451179,
+      "per_class": {
+        "urgent": {
+          "precision": 0.651685393258427,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.6590909090909091,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.803680981595092,
+          "recall": 0.46785714285714286,
+          "f1-score": 0.5914221218961625,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.52046783625731,
+          "recall": 0.7841409691629956,
+          "f1-score": 0.6256590509666081,
+          "support": 227.0
+        },
+        "accuracy": 0.6178451178451179,
+        "macro avg": {
+          "precision": 0.6586114037036097,
+          "recall": 0.639554926228935,
+          "f1-score": 0.6253906939845599,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.6731877153039028,
+          "recall": 0.6178451178451179,
+          "f1-score": 0.6144170164835936,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          58,
+          0,
+          29,
+          0
+        ],
+        [
+          14,
+          131,
+          135,
+          0
+        ],
+        [
+          17,
+          32,
+          178,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.4371535218801343,
+      "inference_seconds": 259.6691919967998,
+      "peak_allocated_bytes": 9151676416,
+      "truncated_rows": 0,
+      "structural_errors": {},
+      "action_status_counts": {},
+      "source_slices": {
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.624039896047199,
+          "agreement_accuracy": 0.6147540983606558,
+          "per_class": {
+            "urgent": {
+              "precision": 0.6323529411764706,
+              "recall": 0.7288135593220338,
+              "f1-score": 0.6771653543307087,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.8202247191011236,
+              "recall": 0.437125748502994,
+              "f1-score": 0.5703125,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.5215311004784688,
+              "recall": 0.7785714285714286,
+              "f1-score": 0.6246418338108882,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              43,
+              0,
+              16,
+              0
+            ],
+            [
+              10,
+              73,
+              84,
+              0
+            ],
+            [
+              15,
+              16,
+              109,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.6199461602822948,
+          "agreement_accuracy": 0.6228070175438597,
+          "per_class": {
+            "urgent": {
+              "precision": 0.7142857142857143,
+              "recall": 0.5357142857142857,
+              "f1-score": 0.6122448979591837,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0.7837837837837838,
+              "recall": 0.5132743362831859,
+              "f1-score": 0.6203208556149733,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.518796992481203,
+              "recall": 0.7931034482758621,
+              "f1-score": 0.6272727272727273,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              15,
+              0,
+              13,
+              0
+            ],
+            [
+              4,
+              58,
+              51,
+              0
+            ],
+            [
+              2,
+              16,
+              69,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "historical_control_labels_reproduced": true,
+      "max_input_tokens_observed": 1560,
+      "mean_output_tokens": 8.124579124579125,
+      "prediction_sha256": "3134e581936eeb1e0c49785cf21eba506a62268c8c1a6c2fccb0123430d31378",
+      "metrics_sha256": "48cd5b616497dc06fce3b430d8279478a40c03876b1fa973c0be3b96b1bbf702"
+    },
+    {
+      "variant": "qwen3_extract",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "rows": 594,
+      "agreement_macro_f1": 0.6019160173582498,
+      "agreement_accuracy": 0.5774410774410774,
+      "per_class": {
+        "urgent": {
+          "precision": 0.7014925373134329,
+          "recall": 0.5402298850574713,
+          "f1-score": 0.6103896103896104,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.7165109034267912,
+          "recall": 0.8214285714285714,
+          "f1-score": 0.7653910149750416,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.825,
+          "recall": 0.2907488986784141,
+          "f1-score": 0.42996742671009774,
+          "support": 227.0
+        },
+        "micro avg": {
+          "precision": 0.7329059829059829,
+          "recall": 0.5774410774410774,
+          "f1-score": 0.6459510357815442,
+          "support": 594.0
+        },
+        "macro avg": {
+          "precision": 0.7476678135800746,
+          "recall": 0.5508024517214856,
+          "f1-score": 0.6019160173582498,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.7557708816595458,
+          "recall": 0.5774410774410774,
+          "f1-score": 0.6145050272055554,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          47,
+          5,
+          8,
+          27
+        ],
+        [
+          9,
+          230,
+          6,
+          35
+        ],
+        [
+          11,
+          86,
+          66,
+          64
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 126,
+      "mean_seconds_per_message": 2.6014016271017724,
+      "inference_seconds": 1545.2325664984528,
+      "peak_allocated_bytes": 8890419712,
+      "truncated_rows": 0,
+      "structural_errors": {
+        "nonliteral_evidence": 122,
+        "deadline_evidence_mismatch": 2,
+        "invalid_deadline": 2
+      },
+      "action_status_counts": {
+        "none": 284,
+        "required": 140,
+        "optional": 30,
+        "resolved": 7,
+        "unknown": 7
+      },
+      "source_slices": {
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.5846941799418642,
+          "agreement_accuracy": 0.5300546448087432,
+          "per_class": {
+            "urgent": {
+              "precision": 0.75,
+              "recall": 0.5084745762711864,
+              "f1-score": 0.6060606060606061,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.7309941520467836,
+              "recall": 0.7485029940119761,
+              "f1-score": 0.7396449704142012,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.7647058823529411,
+              "recall": 0.2785714285714286,
+              "f1-score": 0.4083769633507853,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 104,
+          "confusion_matrix": [
+            [
+              30,
+              2,
+              7,
+              20
+            ],
+            [
+              6,
+              125,
+              5,
+              31
+            ],
+            [
+              4,
+              44,
+              39,
+              53
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.6273927156712,
+          "agreement_accuracy": 0.6535087719298246,
+          "per_class": {
+            "urgent": {
+              "precision": 0.6296296296296297,
+              "recall": 0.6071428571428571,
+              "f1-score": 0.6181818181818182,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0.7,
+              "recall": 0.9292035398230089,
+              "f1-score": 0.7984790874524715,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.9310344827586207,
+              "recall": 0.3103448275862069,
+              "f1-score": 0.46551724137931033,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 22,
+          "confusion_matrix": [
+            [
+              17,
+              3,
+              1,
+              7
+            ],
+            [
+              3,
+              105,
+              1,
+              4
+            ],
+            [
+              7,
+              42,
+              27,
+              11
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "historical_control_labels_reproduced": true,
+      "max_input_tokens_observed": 1324,
+      "mean_output_tokens": 71.24747474747475,
+      "prediction_sha256": "b7579c5b57f6ca2a55669eb314f2900e6b4ca3218f109d8654117e8fd88a96ee",
+      "metrics_sha256": "b6e3a92e5ceb701861f339bbb721d1ef2fbcdab5fcd48f40c5c4ca16b4af7300"
+    },
+    {
+      "variant": "qwen35_zero",
+      "model": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "rows": 594,
+      "agreement_macro_f1": 0.6270011077702168,
+      "agreement_accuracy": 0.6313131313131313,
+      "per_class": {
+        "urgent": {
+          "precision": 0.6363636363636364,
+          "recall": 0.6436781609195402,
+          "f1-score": 0.64,
+          "support": 87.0
+        },
+        "non_urgent": {
+          "precision": 0.6875,
+          "recall": 0.7071428571428572,
+          "f1-score": 0.6971830985915493,
+          "support": 280.0
+        },
+        "unclear": {
+          "precision": 0.555045871559633,
+          "recall": 0.5330396475770925,
+          "f1-score": 0.5438202247191011,
+          "support": 227.0
+        },
+        "accuracy": 0.6313131313131313,
+        "macro avg": {
+          "precision": 0.6263031693077564,
+          "recall": 0.6279535552131633,
+          "f1-score": 0.6270011077702168,
+          "support": 594.0
+        },
+        "weighted avg": {
+          "precision": 0.6293923387334563,
+          "recall": 0.6313131313131313,
+          "f1-score": 0.6301994252809254,
+          "support": 594.0
+        }
+      },
+      "confusion_label_order": [
+        "urgent",
+        "non_urgent",
+        "unclear",
+        "invalid"
+      ],
+      "confusion_matrix": [
+        [
+          56,
+          7,
+          24,
+          0
+        ],
+        [
+          9,
+          198,
+          73,
+          0
+        ],
+        [
+          23,
+          83,
+          121,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "invalid_outputs": 0,
+      "mean_seconds_per_message": 0.5058948124530772,
+      "inference_seconds": 300.50151859712787,
+      "peak_allocated_bytes": 8828674048,
+      "truncated_rows": 0,
+      "structural_errors": {},
+      "action_status_counts": {},
+      "source_slices": {
+        "user_supplied_enron_csv": {
+          "rows": 366,
+          "agreement_macro_f1": 0.6028810890309488,
+          "agreement_accuracy": 0.6038251366120219,
+          "per_class": {
+            "urgent": {
+              "precision": 0.6111111111111112,
+              "recall": 0.7457627118644068,
+              "f1-score": 0.6717557251908397,
+              "support": 59
+            },
+            "non_urgent": {
+              "precision": 0.6368421052631579,
+              "recall": 0.7245508982035929,
+              "f1-score": 0.6778711484593838,
+              "support": 167
+            },
+            "unclear": {
+              "precision": 0.5384615384615384,
+              "recall": 0.4,
+              "f1-score": 0.45901639344262296,
+              "support": 140
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              44,
+              5,
+              10,
+              0
+            ],
+            [
+              8,
+              121,
+              38,
+              0
+            ],
+            [
+              20,
+              64,
+              56,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "NUS English 2015 XML": {
+          "rows": 228,
+          "agreement_macro_f1": 0.6406928448379959,
+          "agreement_accuracy": 0.6754385964912281,
+          "per_class": {
+            "urgent": {
+              "precision": 0.75,
+              "recall": 0.42857142857142855,
+              "f1-score": 0.5454545454545454,
+              "support": 28
+            },
+            "non_urgent": {
+              "precision": 0.7857142857142857,
+              "recall": 0.6814159292035398,
+              "f1-score": 0.7298578199052133,
+              "support": 113
+            },
+            "unclear": {
+              "precision": 0.5701754385964912,
+              "recall": 0.7471264367816092,
+              "f1-score": 0.6467661691542289,
+              "support": 87
+            }
+          },
+          "invalid_outputs": 0,
+          "confusion_matrix": [
+            [
+              12,
+              2,
+              14,
+              0
+            ],
+            [
+              1,
+              77,
+              35,
+              0
+            ],
+            [
+              3,
+              19,
+              65,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "historical_control_labels_reproduced": null,
+      "max_input_tokens_observed": 1148,
+      "mean_output_tokens": 10.353535353535353,
+      "prediction_sha256": "08af6daf0131ff54c460bd1de866aac35ad7d5fbb92285cb49b138ee9ac55673",
+      "metrics_sha256": "4f72490ab7a024619ae1e979beb1e1568f9ba3c493238f7b2485cf0ec405b62e"
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "comparison": "qwen3_three minus qwen3_zero",
+      "point_difference": 0.10390158508558944,
+      "percentile_95_interval": [
+        0.05489500378938896,
+        0.1489998558075367
+      ]
+    },
+    {
+      "comparison": "qwen3_extract minus qwen3_three",
+      "point_difference": -0.023474676626309976,
+      "percentile_95_interval": [
+        -0.07718709548546436,
+        0.03409344595807525
+      ]
+    },
+    {
+      "comparison": "qwen35_zero minus qwen3_zero",
+      "point_difference": 0.1055119988712463,
+      "percentile_95_interval": [
+        0.06298182310131759,
+        0.14559353230478556
+      ]
+    },
+    {
+      "comparison": "qwen3_three minus gliclass_general_seed42",
+      "point_difference": 0.28131448735909864,
+      "percentile_95_interval": [
+        0.22688408898204065,
+        0.3308742110288228
+      ]
+    },
+    {
+      "comparison": "qwen3_three minus gliclass_general_seed123",
+      "point_difference": 0.24092131125733746,
+      "percentile_95_interval": [
+        0.18915841011212906,
+        0.28960537413186493
+      ]
+    },
+    {
+      "comparison": "qwen3_three minus gliclass_general_seed2026",
+      "point_difference": 0.31785428718766845,
+      "percentile_95_interval": [
+        0.2526405054538987,
+        0.3785252599928046
+      ]
+    },
+    {
+      "comparison": "qwen3_three minus gliclass_targeted_seed42",
+      "point_difference": 0.2816873048137709,
+      "percentile_95_interval": [
+        0.21783119983114474,
+        0.34774323207689173
+      ]
+    },
+    {
+      "comparison": "qwen3_three minus gliclass_targeted_seed123",
+      "point_difference": 0.2735803948207398,
+      "percentile_95_interval": [
+        0.21717288510720972,
+        0.32722432396315126
+      ]
+    },
+    {
+      "comparison": "qwen3_three minus gliclass_targeted_seed2026",
+      "point_difference": 0.23907738861675715,
+      "percentile_95_interval": [
+        0.18895260184151894,
+        0.28497000428178776
+      ]
+    }
+  ],
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 42,
+    "unit": "conservative comparison_group",
+    "paired": true,
+    "percentile_interval": 95
+  },
+  "plan_sha256": "55449f8248b23dd3cda04d52b58f65027c1bce8e7e936b5c762d4de2c23ae30a",
+  "baseline_result_sha256": "7a761aebd5deac5b9578d99236ae60af3a9346bb13468df67e2580996ef5a4cc",
+  "summarizer_sha256": "b54c613e68cf2c6067f6453c86224cf7d3f161331189ff50dca065ef686d3130",
+  "parser_policy_replay_verified": true,
+  "limitations": [
+    "References are assistant AI annotations from model-screened and targeted review, not human gold.",
+    "Selection is enriched and English-only by source metadata; no population prevalence or native Hebrew claim.",
+    "Historical public source text may occur in model pretraining; current references are development-exposed.",
+    "This is a new exploratory agreement analysis, not satisfaction of the independent final-evaluation gate.",
+    "TF-IDF seeds repeat a deterministic solver; seed variability is not sampling uncertainty.",
+    "Any result-informed fix requires a separately identified follow-up; no checkpoint or threshold selection on these results.",
+    "Qwen3.5 initially screened the source pool. Its agreement with assistant-reviewed labels can retain model-family annotation bias.",
+    "The new Qwen3.5 zero-shot comparison has no historical 36-row control; its frozen local revision and same direct prompt are recorded.",
+    "All historical three-shot examples are Hebrew while this reference set is historical English; examples are not replaced to improve scores.",
+    "Extraction has a larger output budget than direct classification; compare latency and invalid outputs, not only agreement.",
+    "Paired intervals are descriptive with no multiplicity correction; no confirmatory significance claim."
+  ],
+  "execution_note": "Qwen3.5 logged reference PyTorch fallbacks for causal_conv1d and gated-delta kernels. Latencies reflect this local configuration, not optimized architecture-level speed comparisons."
+}

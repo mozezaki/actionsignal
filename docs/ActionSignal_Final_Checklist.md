@@ -40,7 +40,7 @@ These entries summarize the guides. Completion requires evidence in the final pa
 | New real-source pool screened locally | 3,000 | 1,500 NUS SMS and 1,500 Enron emails; development-only AI annotations |
 | Frozen filtered real representatives v1 | 2,565 | Historical snapshot; not additional messages |
 | Current real inventory after follow-up 003 | 2,698 | 90 urgent / 1,563 non-urgent / 1,045 unclear; 706 full-text assistant labels and 1,992 model suggestions |
-| Latest additions within inventory | 2,088 | Template rendering from 50 bilingual task definitions; substantial reuse |
+| Template-generated portion of frozen synthetic training | 2,088 | Rendering from 50 bilingual task definitions; substantial reuse; included in the 2,400 synthetic rows |
 | Historical synthetic material | 210 | Separate from the controlled comparison |
 | Reused real development set | 36 | 6 urgent, 19 non-urgent, 11 unclear; never an independent final test |
 | Dot email candidates reviewed by assistant | 99 | 7 urgent, 43 non-urgent, 43 unclear, 6 policy holds; AI labels |
@@ -70,6 +70,7 @@ NUS ID collisions were resolved by source ID plus body hash: no contributor over
 - [x] Refresh and verify the English PPTX/PDF and Hebrew notes (16 main slides plus two optional appendices) using these results; saved as evidence drafts, not final submission.
 - [x] Complete a separate 594-message AI-reference agreement comparison: twelve runs, all historical controls reproduced, every seed and 5,000-resample group-bootstrap intervals reported. GLiClass mean agreement macro-F1 0.345 general / 0.361 targeted; TF-IDF 0.226 / 0.199. This does not satisfy the independent human-gold evaluation gate. [Evidence](expanded_ai_agreement_results.md).
 - [ ] Complete the prospective final comparison after a real-data lock. Final seeds are 13/42/73; never rename development runs as final.
+- [x] Complete all four fixed Qwen variants on the same 594 AI references: zero-shot 0.521, three-shot 0.625, extraction/policy 0.602, Qwen3.5 zero-shot 0.627 macro-F1 agreement. Validate all class metrics, 126 extraction failures, three historical controls and nine paired comparisons. [Results](qwen_expanded_agreement_results.md). These do not close the independent evaluation gate.
 
 Historical GLiClass mean macro-F1: 0.496/0.535 at 30 rows per arm; 0.478/0.468 at 156 (general/targeted). The larger historical sample did not improve those means. Size, content and optimizer steps changed together; this is not a causal size-only learning curve. [Expanded comparison](matched156_model_comparison.md).
 
@@ -102,7 +103,7 @@ Qwen extraction-plus-policy achieved development macro-F1 0.642 versus 0.610 for
 - [ ] Lock labels, group assignments, hashes, model revisions, prompts, hyperparameters and selection rules before scoring.
 - [ ] Execute the [final evaluation protocol](final_evaluation_protocol.md), report all declared systems/seeds, invalid outputs, class support, latency and memory. Do not tune on the test and call the rerun independent.
 
-The real-evaluation gap and annotation quality take priority over further synthetic volume. The newer synthetic inventory now totals 3,000, including the separate 600-row extension. No paid cloud services without a budget. The evidence slides and Hebrew notes now include the expanded inventory and annotation depth, explicitly separated from the 36-message development evaluation. Final split decisions and final results remain pending.
+The real-evaluation gap and annotation quality take priority over further synthetic volume. The newer synthetic inventory now totals 3,000, including the separate 600-row extension. No paid cloud services without a budget. The presentation refresh separates the 594 AI-reference comparison from the historical 36-message controls. Final split decisions and final results remain pending.
 
 **Exposure audit update:** an automated comparison of the 38 human decisions against 142 already exposed representations flags five potential family links (4 non-urgent, 1 unclear). The 33 unflagged rows include only one urgent and no unclear messages; they are not cleared as independent test data. Labels remain unchanged. See [the updated readiness assessment](real_evaluation_readiness_update_20270101.md).
 
@@ -110,12 +111,14 @@ The real-evaluation gap and annotation quality take priority over further synthe
 
 - [ ] Align README, results, figures, slides and Hebrew notes to validated evidence.
 - [x] Refresh the evidence draft with 2,709 real messages, 597 full-text assistant labels, 2,112 model suggestions, and the separate synthetic extension. Keep 16 main slides / 900 seconds plus two appendices; final evaluation remains open.
+- [x] Refresh again after follow-up 003 and the completed Qwen comparison: 2,698 real messages, 706 assistant labels, 1,992 model suggestions, and all sixteen model conditions on 594 AI references. Verify the 18-slide bundle, Hebrew notes, 900-second plan and source hashes. Preserve the preceding manifest.
 - [ ] Show generation steps, model inputs/outputs and success/failure cases. Mark illustrative examples separately from measured predictions.
 - [x] Publish a pipeline figure and all 24 recorded synthetic diagnostic cases, including six GLiClass checkpoints and Qwen extraction outputs. Keep their synthetic, post-development provenance explicit; integrate selected examples into the final talk.
 - [x] Verify public setup, synthetic preparation, tests, aggregate checks, CPU inference and presentation generation in a clean checkout. [Successful workflow for the follow-up 003 snapshot](https://github.com/mozezaki/actionsignal/actions/runs/53159989036). Private message scores still require authorized local data and pinned model/checkpoint access; public CI verifies execution and arithmetic, not independent annotation correctness.
 - [ ] Check licenses, dependencies, model revisions, sample/access instructions, visual abstract, pipeline and contributions.
 - [ ] Keep private bodies, per-message predictions, secrets and unnecessary checkpoints off GitHub; publish an explicit reviewed file list.
 - [ ] Retain proposal/midterm artifacts; publish final English PPTX/PDF and Hebrew notes; verify links and readability.
+- [ ] Locate the original proposal artifact. The current repository tree contains the midterm PDF/PPTX but no identifiable proposal file; do not reconstruct a document and present it as the original submission.
 - [ ] Rehearse the complete 15-minute talk and explain provenance, novelty, negative results and leakage controls without reading slides.
 
 ## Schedule

@@ -22,4 +22,4 @@ The project has several different evidence sets. Their scores must not be combin
 
 The final evaluation gate remains open. The next useful improvement is trustworthy labels and native Hebrew coverage, not a larger count of repetitive generated messages. A negative result on the controlled synthetic comparison is still a result and must remain visible.
 
-See the [594-message comparison](expanded_ai_agreement_results.md), [Qwen extension protocol](qwen_expanded_agreement_protocol.md), [group audit](real_split_group_audit_20270101.md), and [final checklist](ActionSignal_Final_Checklist.md).
+See the [594-message trained-model comparison](expanded_ai_agreement_results.md), [completed four-variant Qwen comparison](qwen_expanded_agreement_results.md), [Qwen extension protocol](qwen_expanded_agreement_protocol.md), [group audit](real_split_group_audit_20270101.md), and [final checklist](ActionSignal_Final_Checklist.md).

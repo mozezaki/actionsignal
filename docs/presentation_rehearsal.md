@@ -1,6 +1,6 @@
 # ActionSignal: presentation preparation
 
-Use the latest saved English slides with the Hebrew speaking notes. The main talk is 16 slides and 15 minutes; the two appendices are for questions. The presentation remains an evidence draft while the planned Qwen comparison and final-evaluation gates are unfinished.
+Use the latest saved English slides with the Hebrew speaking notes. The main talk is 16 slides and 15 minutes; the two appendices are for questions. All four Qwen variants completed on the 594 AI references. The presentation remains an evidence draft because the independent final-evaluation gates are unfinished.
 
 ## A practical 45-minute preparation session
 

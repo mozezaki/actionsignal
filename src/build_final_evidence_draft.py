@@ -34,7 +34,8 @@ def main():
     files += ['synthetic2400_manifest','synthetic2400_quality','real_email_ai_review_20270101']
     files += ['real_inventory_review_followup_001','real_inventory_review_followup_002',
               'real_scale_pool_selection','synthetic_extension_600']
-    for optional in ['matched1200_model_comparison','temporal_v1_1200','temporal_prediction_examples']:
+    for optional in ['matched1200_model_comparison','temporal_v1_1200','temporal_prediction_examples',
+                     'expanded_ai_agreement_results','qwen_expanded_agreement_results','real_inventory_review_followup_003']:
         if (ROOT/f'results/{optional}.json').exists():files.append(optional)
     reports={n:json.loads((ROOT/f'results/{n}.json').read_text(encoding='utf-8')) for n in files}
     g=reports[files[0]];t=reports[files[1]];receipt=reports[files[2]];q=reports[files[3]]
@@ -62,18 +63,24 @@ def main():
         ax.plot([0,1],values,'o-',color=color,linewidth=2,label=f"Seed {run['seed']}")
     ax.set(xticks=[0,1],xticklabels=['Receipt present','Receipt hidden'],ylabel='Macro-F1',ylim=(.40,.65),xlim=(-.2,1.2))
     ax.legend(facecolor=BG,labelcolor=FG);fig.savefig(p,dpi=170);plt.close(fig)
-    qm=q['extraction_policy']['metrics'];fig,ax,p=chart('extraction_confusion.png')
-    matrix=qm['confusion_matrix'][:3];image=ax.imshow(matrix,cmap='Blues',vmin=0,vmax=19,aspect='auto')
+    qm=q['extraction_policy']['metrics']
+    if 'qwen_expanded_agreement_results' in reports:
+        qm=next(r for r in reports['qwen_expanded_agreement_results']['runs'] if r['variant']=='qwen3_extract')
+        qm=dict(qm,macro_f1=qm['agreement_macro_f1'])
+    fig,ax,p=chart('extraction_confusion.png')
+    matrix=qm['confusion_matrix'][:3];maximum=max(max(row) for row in matrix)
+    image=ax.imshow(matrix,cmap='Blues',vmin=0,vmax=maximum,aspect='auto')
     for i,row in enumerate(matrix):
-        for j,value in enumerate(row):ax.text(j,i,str(value),ha='center',va='center',fontsize=23,color='white' if value>9 else BG)
+        for j,value in enumerate(row):ax.text(j,i,str(value),ha='center',va='center',fontsize=23,color='white' if value>maximum/2 else BG)
     ax.set(xticks=range(4),xticklabels=['Urgent','Non-urgent','Unclear','Invalid'],yticks=range(3),
-           yticklabels=['Urgent (6)','Non-urgent (19)','Unclear (11)'],xlabel='Predicted label',ylabel='Human development label')
+           yticklabels=[f'{label} ({sum(row)})' for label,row in zip(['Urgent','Non-urgent','Unclear'],matrix)],
+           xlabel='Predicted label',ylabel='AI reference label' if 'qwen_expanded_agreement_results' in reports else 'Human development label')
     fig.savefig(p,dpi=170);plt.close(fig)
     slides=[]
     def add(title,kicker,body,notes,seconds=55,table=None,plot=None,caption=''):
         slides.append(dict(title=title,kicker=kicker,body=body,notes=notes,seconds=seconds,table=table,plot=plot,caption=caption))
     add('ActionSignal','BILINGUAL NOTIFICATION URGENCY',
-        ['Can matched action/deadline contrasts improve urgency classification?',
+        ['Can matched action/deadline contrasts improve triage for Hebrew/English users?',
          'Input: message, subject and genuine receipt time when available.',
          'Output: urgent / non-urgent / unclear.',
          'Evidence draft: experiments completed; independent final evaluation pending.'],
@@ -259,7 +266,7 @@ def main():
             ['All six variants correct',range4('all_six_correct'),'3/4 families']]
         slides[10]['notes']='זהו אבחון סינתטי קטן, באותן ארבע משפחות ששימשו קודם. אנו בודקים מעבר מדויק בין 49 ל-48 שעות, מידע חסר והצעות שאינן מחייבות פעולה. הטבלה מציגה את הטווח בכל ששת המודלים לאחר ההרחבה. אין להסיק מציון באבחון הזה על דיוק בעולם האמיתי.'
     # New source inventory is development material, not the evaluation support for old scores.
-    real=reports['real_inventory_review_followup_002']
+    real=reports.get('real_inventory_review_followup_003',reports['real_inventory_review_followup_002'])
     extension=reports['synthetic_extension_600']
     assert real['human_approved']==0 and real['final_test_rows_added']==0
     assert extension['training_rows_added']==0 and not extension['frozen_experiment_changed']
@@ -276,19 +283,20 @@ def main():
         ['Reserved candidates','60 + 9','Unread; not a certified final test']],
         caption=f'{reviewed_count} retained real labels have assistant full-text review; {model_only_count} are model suggestions. No independent human gold.',
         notes=f'חשוב להפריד בין המאגר שצברנו לבין ההודעות שעליהן חושבו הציונים. יש {current_count} הודעות אמיתיות במאגר העבודה, אבל התוצאות בהמשך עדיין מבוססות על 36 הודעות פיתוח מוכרות. מתוך המאגר, {reviewed_count} תוויות נבדקו בקריאה מלאה של העוזר ו-{model_only_count} הן עדיין הצעות של מודל מקומי. אלה אינן תוויות אמת עצמאיות. 600 הדוגמאות הסינתטיות החדשות הן הרחבה נפרדת ולא חלק מהניסויים שכבר הושלמו. המאגרים חופפים ולכן אסור לחבר את כל הספירות.')
-    first_follow=reports['real_inventory_review_followup_001']
-    reviewed_follow=first_follow['full_text_reviewed']+real['full_text_reviewed']
-    corrected_follow=first_follow['label_changes']+real['label_changes']
-    deferred_follow=first_follow['newly_deferred']+real['newly_deferred']
+    follows=[reports[n] for n in ['real_inventory_review_followup_001','real_inventory_review_followup_002','real_inventory_review_followup_003'] if n in reports]
+    reviewed_follow=sum(r['full_text_reviewed'] for r in follows)
+    corrected_follow=sum(r['label_changes'] for r in follows)
+    deferred_follow=sum(r['newly_deferred'] for r in follows)
     slides[4].update(title='Real volume is not label quality',kicker='SOURCE EXPANSION AND ANNOTATION AUDIT',body=[],
         table=[['Stage','Evidence and limitation'],
             ['Initial local screening','3,000 NUS/Enron messages; historical English'],
             ['Current review depth',f'{reviewed_count} assistant-read; {model_only_count} model-only'],
-            ['Two follow-up batches',f'{reviewed_follow} read; {corrected_follow} label corrections; {deferred_follow} deferrals'],
+            [f'{len(follows)} follow-up batches',f'{reviewed_follow} read; {corrected_follow} label corrections; {deferred_follow} deferrals'],
             ['Remaining coverage gap',f"Only {labels['urgent']} urgent; native Hebrew and independent review"]],
         widths=[4.1,7.9],
         caption='No invented receipt times. Source/family groups and privacy exclusions are tracked; private bodies stay off GitHub.',
         notes='הסינון המקומי נעשה בעזרת Qwen3.5-4B, והוא מייצר הצעות תיוג ולא תוויות אמת. זהו כלי עזר לנתונים, בנפרד ממודלי ההשוואה שמופיעים בהמשך. שני סבבי ההמשך כללו 240 קריאות מלאות, ותוקנו בהם 53 תוויות שנשארו במאגר. 25 הודעות הוצאו או הושהו. לכן אי אפשר להסתפק בכמות גדולה של פלט מודל. כל 88 הדוגמאות הדחופות קיבלו קריאה מלאה של העוזר, אבל חסרות לנו הודעות עבריות אמיתיות ובדיקה בלתי תלויה. זמני קבלה חסרים נשארו חסרים; לא המצאנו תאריכים.')
+    slides[4]['notes']=f'הסינון הראשוני השתמש במודל מקומי, ואחריו בוצעו ביקורות נפרדות של הטקסט המלא. בשלוש ביקורות ההמשך נקראו {reviewed_follow} הודעות, תוקנו {corrected_follow} תוויות של הודעות שנשמרו, ונדחו {deferred_follow} הודעות. אלו החלטות של עוזר AI ולא ביקורת אנושית עצמאית. כעת יש {reviewed_count} תוויות עם קריאה מלאה ו-{model_only_count} הצעות מודל בלבד. כל {labels["urgent"]} הדוגמאות הדחופות עברו קריאה מלאה. כיסוי עברית והערכה עצמאית עדיין חסרים.'
     slides[13]['table']=[['Completed evidence','Still required before final claims'],
         [f'{current_count} real-source messages','Finish annotation, privacy and policy audit'],
         ['2,400 trained + 600 separate synthetic','Do not attribute old scores to new data'],
@@ -296,6 +304,59 @@ def main():
         ['Temporal and fixed-update diagnostics','Evidence beyond 36 reused messages']]
     slides[13]['notes']='היעד הכמותי של יותר מאלפיים הודעות אמיתיות הושג. איכות התיוג וההערכה הסופית עדיין לא הושלמו. הרחבת הנתונים לא משנה בדיעבד את התוצאות: האימון שעליו דיווחנו השתמש ב-2,400 הודעות סינתטיות, והציון חושב על 36 הודעות פיתוח. צריך לסיים בדיקות פרטיות וקבוצות, לפתור את מדיניות הביטולים, ולנעול הערכה אמיתית לפני שמציגים טענה סופית.'
     slides[15]['body'][2]='Next: finish annotation and Hebrew intake, freeze groups/policy, run locked evaluation.'
+    if 'expanded_ai_agreement_results' in reports:
+        agreement=reports['expanded_ai_agreement_results'];summaries=agreement['summaries']
+        assert agreement['reference_rows']==594 and agreement['comparison_groups']==135 and len(agreement['runs'])==12
+        assert not agreement['final_test'] and not agreement['independent_human_gold']
+        slides[3]['table'][4]=['Real comparison','594','AI references: 87 U / 280 N / 227 C']
+        slides[3]['caption']='594 AI references in 135 groups; 3 reviewed overlap-held rows excluded. Historical 36-message scores remain separate.'
+        slides[3]['notes']=f'המאגר כולל כעת {current_count} הודעות אמיתיות, אבל ההשוואה המורחבת נשארת קפואה על 594 תוויות שנבחרו לפני הביקורת האחרונה. שלוש הודעות נבדקות נוספות הוצאו בגלל קבוצת חפיפה שמורה. יש 87 דחופות, 280 לא דחופות ו-227 לא ברורות, ב-135 קבוצות מקור ומשפחה. אלה תוויות AI ולא אמת אנושית עצמאית. 36 ההודעות הישנות נשארות סט בקרה היסטורי נפרד. 600 הדוגמאות הסינתטיות החדשות לא שימשו לאימון המודלים כאן.'
+        slides[7]['body'][3]='Frozen models now scored on 594 AI references; all 36-row controls reproduce.'
+        slides[7]['notes']='האימון לא השתנה: 1,200 דוגמאות בכל זרוע, חמישה סבבים ושלושה זרעים. בהשוואה החדשה נטענו כל ששת המודלים השמורים, בלי לבחור מודל לפי התוצאה. גם מודלי הבסיס נבנו מאותם קבצים קפואים. לפני ההשוואה המורחבת אומתו שוב כל התחזיות על 36 הודעות הבקרה ההיסטוריות. אין כאן אימון על ההודעות האמיתיות ואין שינוי בתוויות בעקבות התוצאות.'
+        slides[8].update(title='Targeted effects depend on model and seed',kicker='594 AI REFERENCES / 135 GROUPS',plot=None,
+            table=[['Measure','General','Targeted'],
+                ['TF-IDF macro-F1 agreement',f"{summaries['tfidf']['general']['mean_agreement_macro_f1']:.3f}",f"{summaries['tfidf']['targeted']['mean_agreement_macro_f1']:.3f}"],
+                ['GLiClass macro-F1 agreement',f"{summaries['gliclass']['general']['mean_agreement_macro_f1']:.3f}",f"{summaries['gliclass']['targeted']['mean_agreement_macro_f1']:.3f}"],
+                ['GLiClass seed SD',f"{summaries['gliclass']['general']['sample_sd']:.3f}",f"{summaries['gliclass']['targeted']['sample_sd']:.3f}"],
+                ['GLiClass urgent recall',f"{summaries['gliclass']['general']['mean_urgent_recall']:.3f}",f"{summaries['gliclass']['targeted']['mean_urgent_recall']:.3f}"]],
+            caption='Three seeds, every run reported. Agreement with AI labels; not independent human-gold accuracy. TF-IDF urgent recall is zero.',
+            notes='זו ההשוואה החדשה על 594 הודעות, ולא אותם 36 מקרים מהפיילוט. ההסכמה של מודל הבסיס חלשה, והנתונים הממוקדים אפילו מורידים אותה. ב-GLiClass יש עלייה ממוצעת קטנה, מ-0.345 ל-0.361, אבל הכיוון משתנה בין זרעים. רוב המקרים הדחופים עדיין מוחמצים. לכן אי אפשר לטעון שהרחבה ממוקדת מספקת שיפור אמין או שהמערכת מוכנה לשימוש אמיתי.')
+        slides[12].update(title='A small mean hides unstable effects',kicker='PAIRED GROUP ANALYSIS AND INPUT LIMITS',
+            body=['GLiClass targeted-minus-general effects: 0.000, -0.033, +0.079 by seed.',
+                  'Two of three paired 95% intervals include zero; 5,000 group resamples.',
+                  '122 / 594 inputs (20.5%) exceed the fixed 384-token GLiClass limit.',
+                  'Annotation bias, historical English sources and selection limit generalization.'],
+            notes='חשוב להסתכל על כל הזרעים, ולא רק על הממוצע או התוצאה הכי טובה. השינוי כמעט אפס בזרע אחד, שלילי בשני וחיובי בשלישי. שניים משלושת רווחי האחוזונים כוללים אפס. הדגימה מחדש נעשתה לפי קבוצות מקור ומשפחה, אבל אינה מתקנת תוויות שגויות או הטיית בחירה. בנוסף, 122 הודעות נחתכו בגבול 384 הטוקנים. זו מגבלה שנמדדה, לא הוכחה שהחיתוך גרם לטעויות.')
+        slides[13]['table'][3]=['594-message AI-reference comparison','Independent human-labeled evaluation']
+        slides[13]['table'][4]=['Temporal and fixed-update diagnostics','Resolve failures and validate Hebrew coverage']
+        slides[8]['widths']=[7.0,2.5,2.5]
+        slides[13]['notes']='המאגר וההשוואה המורחבת הושלמו, אבל שער ההערכה העצמאית עדיין פתוח. יש 594 הודעות עם תוויות AI להשוואת המודלים, בנוסף ל-36 הודעות הבקרה ההיסטוריות. לפני טענה על ביצועים בעולם האמיתי צריך להקפיא מדיניות, קבוצות מקור ותוויות, ולבצע הערכה נפרדת עם ביקורת אנושית וכיסוי עברית. מספר גדול יותר של הודעות אינו מחליף את הבדיקות האלה.'
+        slides[14]['body'][1]='Observed: targeted effects vary by model, seed and source; no reliable overall gain.'
+        slides[14]['notes']='התרומה כרגע היא השוואה מבוקרת ושקופה, עם נתונים אמיתיים וסינתטיים, כמה מודלים ואבחון טעויות. אין יתרון כללי אמין לנתונים הממוקדים. גם כשיש ציון טוב יותר, מדובר בהסכמה עם תוויות AI על מקורות היסטוריים. המסקנה היא שצריך לבדוק איכות תיוג, כיסוי שפה והקשר זמן, ולא רק להוסיף עוד דוגמאות דומות.'
+        slides[14]['caption']='Related work: Kaushik et al. (2020), counterfactual data; Zheng et al. (2025), PersoNo. No first-use or new-architecture claim.'
+        slides[14]['notes']+=' כבר קיימים מחקרים על דאטה נגד-עובדתי ועל סיווג דחיפות באמצעות מודלי שפה, למשל PersoNo. ההבדל שלנו הוא המדיניות המפורשת של פעולה בתוך 48 שעות וההשוואה המבוקרת, ולא עצם השימוש ב-LLM.'
+    if 'qwen_expanded_agreement_results' in reports:
+        expanded_q=reports['qwen_expanded_agreement_results'];qrows={r['variant']:r for r in expanded_q['runs']}
+        assert expanded_q['reference_rows']==594 and len(qrows)==4 and not expanded_q['final_test']
+        best_q=max(qrows,key=lambda key:qrows[key]['agreement_macro_f1'])
+        slides[6]['table'][3]=['Qwen3 / Qwen3.5 4B','Instruction comparator','Direct / three-shot / extraction + policy']
+        slides[6]['caption']='Three model families on the same 594 AI references. Qwen3.5 also screened the pool: possible annotation-family bias.'
+        slides[6]['notes']='משווים שלוש משפחות: מודל בסיס סטטיסטי, GLiClass שעבר אימון מלא, ומשפחת Qwen. בתוך Qwen משווים אפס דוגמאות, שלוש דוגמאות וחילוץ עובדות עם כלל החלטה; בנוסף נוספה גרסת 3.5 החדשה יותר. אלה חלופות ולא אנסמבל. חשוב לציין ש-Qwen3.5 גם סינן את מאגר המקור, ולכן ההסכמה שלו עלולה להיות מושפעת מהטיית משפחת המודל.'
+        slides[9].update(title='Qwen variants on the same 594 references',kicker='FROZEN PROMPTS / NO RETRIES',
+            table=[['Condition','Macro-F1','Urgent recall','Sec / msg','Invalid']]+[
+                [title+(' *' if key==best_q else ''),f"{qrows[key]['agreement_macro_f1']:.3f}",f"{qrows[key]['per_class']['urgent']['recall']:.3f}",f"{qrows[key]['mean_seconds_per_message']:.2f}",str(qrows[key]['invalid_outputs'])]
+                for title,key in [('Qwen3 zero-shot','qwen3_zero'),('Qwen3 three-shot','qwen3_three'),
+                                  ('Qwen3 extraction + policy','qwen3_extract'),('Qwen3.5 zero-shot','qwen35_zero')]],
+            caption='* Highest observed Qwen agreement, not independent accuracy. Batch one; extraction output cap 320 tokens, direct 64; no input truncation.',
+            notes='כל ארבע האפשרויות קיבלו את אותן 594 הודעות. הפרומפטים, שלוש הדוגמאות וכלל ההחלטה נשארו קבועים; אין תיקון אוטומטי של תשובה שגויה. לחילוץ מוקצים יותר טוקנים ולכן צריך להשוות גם זמן ושגיאות מבנה. Qwen3.5 הוא מודל חדש יותר, אבל הוא גם סינן את מאגר המקור, ולכן ההסכמה שלו עלולה ליהנות מהטיית התיוג. אין לפרש את הציון כאימות אנושי בלתי תלוי.')
+        slides[9]['widths']=[4.4,1.8,2.3,2.0,1.5]
+        slides[11]['title']='Extraction + policy: class-level error counts'
+        slides[11]['caption']='Counts on 594 AI references. Invalid extraction/evidence outputs remain errors; no private message text shown.'
+        slides[11]['notes']='המטריצה מציגה ספירות מול תוויות העוזר, לא תוויות אמת אנושיות. מסתכלים במיוחד על דחופות שהוחמצו, אזעקות שווא ועל תשובות לא תקינות. בדיקה של ציטוט מילולי מונעת חלק מההמצאות, אבל לא מבטיחה שהמשמעות חולצה נכון. כל שגיאה נשארת במכנה; לא מוחקים פלטים בעייתיים כדי לשפר את הציון.'
+        extraction=qrows['qwen3_extract']
+        slides[11]['notes']+=f' בפועל זוהו {extraction["confusion_matrix"][0][0]} מתוך 87 הודעות דחופות. {extraction["invalid_outputs"]} פלטים נכשלו באימות; רוב הכשלים היו ציטוטי ראיה שלא הופיעו בדיוק בקלט. אלה כשלי המערכת לפי הפרוטוקול הקבוע, ולא הוכחה שכל התוויות שנדחו היו שגויות סמנטית.'
+        slides[14]['body'][2]=f'Extraction: {extraction["invalid_outputs"]}/594 validation failures; strong synthetic timing results did not transfer cleanly.'
+        slides[14]['notes']+=' בחילוץ נמצאו הרבה פלטים שלא עברו אימות ראיות. לכן הצלחה באבחון סינתטי קצר אינה מספיקה כדי להמליץ על המערכת. לא שינינו את הבודק לאחר שראינו את התוצאות.'
     main_slide_count=len(slides)
     if 'temporal_prediction_examples' in reports:
         examples={r['id']:r for r in reports['temporal_prediction_examples']['examples']}
@@ -375,11 +436,13 @@ def main():
     notes.append('<h2>תשובות קצרות לשאלות צפויות</h2><p><b>מה החידוש?</b> בדיקה מבוקרת של פעולה, מועד והקשר חסר, בדאטה דו-לשוני. לא טענת ראשוניות.</p><p><b>למה רק36 דוגמאות בהערכה?</b> זהו סט פיתוח קיים. עדיין צריך להשלים הערכה עצמאית עם יותר דוגמאות נדירות.</p><p><b>למה AI בודק את הדאטה שלו?</b> זו מגבלה מפורשת. בדיקת מבנה וביקורת של העוזר אינן תחליף לאימות אנושי עצמאי.</p><p><b>האם היעד2400 הושג?</b> לא. יש72 הודעות חדשות שאושרו לביקורת AI; כל יתר התכנון אינו דאטה שהופק.</p><p><b>האם timestamps עוזרים?</b> בממוצע בפיילוט כן, אבל האפקט לא אחיד ואינו מוכיח חישוב תאריכים תקין.</p></html>')
     notes=[n.replace('יש72 הודעות','יש312 הודעות') for n in notes]
     notes[-1]='<h2>תשובות קצרות לשאלות צפויות</h2><p><b>מה התרומה?</b> השוואה מבוקרת של דרישת פעולה, זמן ומידע חסר בשתי שפות, לצד חילוץ עובדות וכלל החלטה מפורש. אין טענת ראשוניות.</p><p><b>האם יש 2,400 דוגמאות?</b> כן. מתוכן 2,088 הן מופעים של תבניות מבוקרות. מספר השורות אינו מספר המצבים העצמאיים.</p><p><b>מי בדק את ההודעות?</b> ה-AI בדק את 99 ייצוגי האימיילים ואת הגדרות היצירה. בדיקות אוטומטיות מכסות את כל התוספת הסינתטית. אין טענה לבדיקה אנושית עצמאית.</p><p><b>האם זה מבחן סופי?</b> לא. תוצאות המודלים משתמשות ב-36 הודעות פיתוח שכבר נצפו. נדרשים סט הערכה מתועד ומגבלות ברורות.</p><p><b>האם זמני הקבלה אמינים?</b> זמני המקורות האמיתיים לא אומתו באופן עצמאי. זמני הדוגמאות הסינתטיות נכתבו כחלק מהתרחיש.</p></html>'
+    evaluation_answer=('בהשוואה המורחבת יש 594 הודעות עם תוויות AI. 36 הודעות הפיתוח ההיסטוריות נשמרו לבקרת שחזור. אין כאן מבחן אנושי עצמאי.'
+        if 'expanded_ai_agreement_results' in reports else 'על 36 הודעות פיתוח מוכרות. המאגר החדש אינו מגדיל בדיעבד את גודל ההערכה.')
     notes[-1]=('<h2>שאלות שכדאי לדעת לענות עליהן</h2>'
         '<p><b>מה החידוש?</b> השוואה מבוקרת של ניגודי פעולה וזמן בשתי שפות, לצד אבחון טעויות. מודל חדש או מאגר גדול לבדם אינם חידוש.</p>'
         '<p><b>כמה הודעות יש?</b> '+current_count+' במאגר האמיתי הנוכחי; 2,400 סינתטיות בניסויים ועוד 600 בהרחבה נפרדת. אין לחבר מאגרים חופפים.</p>'
         '<p><b>כמה תוויות נבדקו?</b> '+reviewed_count+' תוויות אמיתיות קיבלו קריאה מלאה של העוזר, ו-'+model_only_count+' הן עדיין הצעות מודל. אף אחת מהקבוצות האלה אינה אמת אנושית עצמאית.</p>'
-        '<p><b>על כמה הודעות חושבו הציונים?</b> על 36 הודעות פיתוח מוכרות. המאגר החדש אינו מגדיל בדיעבד את גודל ההערכה.</p>'
+        '<p><b>על כמה הודעות חושבו הציונים?</b> '+evaluation_answer+'</p>'
         '<p><b>אפשר להוסיף תאריכים מדומים?</b> רק כניסוי הרחבה מסומן ונפרד, בלי לשנות את זמן הקבלה המקורי. לא הוספנו תאריכים כאלה, ולא הצגנו תוצאה מהניסוי המוצע.</p>'
         '<p><b>האם הפרויקט מוכן להגשה סופית?</b> עדיין חסרה הערכה עצמאית. המצגת מציגה ראיות פיתוח ומגבלות, ולא טענת ביצועים סופית.</p></html>')
     (out/'ActionSignal_Hebrew_Speaking_Notes_Draft.html').write_text('\n'.join(notes),encoding='utf-8')

@@ -4,7 +4,7 @@
   "target_seconds": 900,
   "main_slides": 16,
   "appendix_slides": 2,
-  "runner_sha256": "5bbc38342a48f1e800de1265ca5063e5eb10292de8481630cea1db3f232b7648",
+  "runner_sha256": "a89e5cb01274ee8fb28708059318dbe986ceff4e035dafd8de29d642c4c90f79",
   "source_hashes": {
     "gliclass_reviewed_pilot_multiseed": "4b168cb17ca65fb1288730dd8f323aa294b9b4d36f1d24f5d76548193db35e2a",
     "reviewed_pilot_model_comparison": "84da72acda89b1305c0da41e2fcc86379dd54939d81a46385597a8e646e96df8",
@@ -27,13 +27,16 @@
     "synthetic_extension_600": "494b6d670daacb89bee11ba17489501dfd951fdf86058e815cbb921ba70ebb9f",
     "matched1200_model_comparison": "a9302598e08a45e5cfb0628a7fcaf7be1e37f14325e6d9a4eb1c91fdf561c5ea",
     "temporal_v1_1200": "b5d585d2ca3d00f9fea0b7881dec16c3aab0bd617985ff0386573db1e3e5ca76",
-    "temporal_prediction_examples": "e58d770e7dbe2f0f81ad00eaca6060fa7f15b6d19f8ba6c515907ef14470bf9a"
+    "temporal_prediction_examples": "e58d770e7dbe2f0f81ad00eaca6060fa7f15b6d19f8ba6c515907ef14470bf9a",
+    "expanded_ai_agreement_results": "7a761aebd5deac5b9578d99236ae60af3a9346bb13468df67e2580996ef5a4cc",
+    "qwen_expanded_agreement_results": "ac3946a271d052bab40adf14321634287e39e1b15f900576fa6803fb4e372cd4",
+    "real_inventory_review_followup_003": "d460b8ba0d7330a985003f9ab8ff6902b559c7c659f22e70288d87f505c8da8f"
   },
   "private_message_bodies_read": false,
   "final_test_results": false,
   "artifacts": {
-    "ActionSignal_Final_Evidence_Draft.pdf": "2e8f9fa28592113fda48789dad5801ae92eafa9845294a3fdb986142d510816d",
-    "ActionSignal_Final_Evidence_Draft.pptx": "f7d0ed7b272f4f3eee53d040239a614d5ece4e913648507f279de218f2a82ce6",
-    "ActionSignal_Hebrew_Speaking_Notes_Draft.html": "d25ad9dda72b16cf1e95740ecd11f72e93ec89c98da0087922872fb589b02db1"
+    "ActionSignal_Final_Evidence_Draft.pdf": "b602918cec79141d4b04dc00d416de8f0ec7f0e736da50639e2a95f735f9e9b6",
+    "ActionSignal_Final_Evidence_Draft.pptx": "0f8c3f6ad4d04c13f754ca593572260d187e822629e806e0d65fed8839a42aac",
+    "ActionSignal_Hebrew_Speaking_Notes_Draft.html": "1a052998ccaa6a1a8a258322b2184c5150effe5d74a0f057907df05e24bafd68"
   }
 }

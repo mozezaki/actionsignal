@@ -26,6 +26,7 @@ The branches are separate experimental systems, not an ensemble. TF-IDF and GLiC
 - [Updated real-evaluation readiness](docs/real_evaluation_readiness_update_20270101.md): potential exposure links and remaining class-coverage gaps
 - [Split-group audit](docs/real_split_group_audit_20270101.md): 267 inherited groups after the latest review; one possible reserved overlap remains held
 - [New 594-message AI-reference comparison](docs/expanded_ai_agreement_results.md): all twelve runs complete; exploratory agreement, not independent human-gold accuracy
+- [Four Qwen variants on the same 594 references](docs/qwen_expanded_agreement_results.md): fixed prompts, class metrics, invalid outputs and paired intervals
 - [Evaluation evidence map](docs/evaluation_evidence_map.md): what each reference set and diagnostic can establish
 - [Source distribution check](docs/source_distribution_check_20270101.md): primary-source terms and unresolved CSV release attribution
 
@@ -55,6 +56,17 @@ The historical 210 synthetic rows are separate. The 10,800 imported NotifAI rows
 ## Latest matched development comparison
 
 A separate larger **AI-reference agreement** analysis now uses 594 fully assistant-labeled development messages in 135 groups (87 urgent / 280 non-urgent / 227 unclear). It excludes the three reviewed members of the group linked to a reserved candidate. All twelve systems reproduced their old control predictions. Mean macro-F1 agreement is **0.226 / 0.199 for TF-IDF** and **0.345 / 0.361 for GLiClass** (general / targeted). GLiClass's targeted effect varies by seed; its 384-token input limit truncates 122 messages. These are historical English, enriched, AI-labeled references; no independent human-gold performance or overall reliable gain is established. [Protocol, every seed and paired intervals](docs/expanded_ai_agreement_results.md).
+
+The four fixed Qwen variants also completed on these same 594 references:
+
+| Condition | Macro-F1 agreement | Urgent recall | Invalid outputs |
+|---|---:|---:|---:|
+| Qwen3 zero-shot | 0.521 | 0.828 | 0 |
+| Qwen3 three-shot | 0.625 | 0.667 | 0 |
+| Qwen3 extraction + policy | 0.602 | 0.540 | 126 |
+| Qwen3.5 zero-shot | 0.627 | 0.644 | 0 |
+
+Three-shot improves macro-F1 agreement over Qwen3 zero-shot but lowers urgent recall. Extraction has 122 nonliteral-evidence failures, two deadline-evidence mismatches and two invalid deadlines; all remain errors. Its difference from three-shot is -0.023, with a paired 95% group-bootstrap interval [-0.077, +0.034]. Qwen3.5 also screened the source pool, creating possible annotation-family bias; the tiny observed difference from three-shot does not establish superiority. [All runs, nine paired comparisons and local latency limitations](docs/qwen_expanded_agreement_results.md).
 
 The historical comparison below remains unchanged and uses a different reference set:
 
