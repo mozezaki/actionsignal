@@ -2,7 +2,10 @@
 import json
 import math
 import statistics
+import hashlib
 from pathlib import Path
+from evaluate_temporal_diagnostic import contrast_metrics
+from action_policy import decide
 
 ROOT=Path(__file__).resolve().parents[1]
 LABELS=['urgent','non_urgent','unclear']
@@ -43,6 +46,26 @@ def main():
         for run in result['runs']:
             check_run(run,[8,12,4] if name.startswith('temporal') else [6,19,11]);checked+=1
     print(f'Validated{checked} expanded/fixed-update/temporal runs: support, per-class metrics, accuracy, macro-F1 and complete seed coverage.')
+    examples=json.loads((ROOT/'results/temporal_prediction_examples.json').read_text(encoding='utf-8'))
+    source=ROOT/'data/diagnostics/temporal_v1.jsonl'
+    if hashlib.sha256(source.read_bytes()).hexdigest()!=examples['source_sha256']:raise ValueError('Example source changed')
+    rows=[json.loads(s) for s in source.read_text(encoding='utf-8').splitlines()]
+    exported=examples['examples']
+    if len(exported)!=24 or len({r['id'] for r in exported})!=24:raise ValueError('Missing/duplicate examples')
+    for row,ex in zip(rows,exported):
+        if any(row[k]!=ex[k] for k in ['id','text','subject','received_at','variant','language']):raise ValueError('Example input changed')
+        if row['label']!=ex['policy_label'] or row['source_type']!='synthetic':raise ValueError('Example provenance changed')
+        facts=ex['qwen_extracted_facts']
+        if ('invalid' if facts is None else decide(facts))!=ex['predictions']['qwen_extraction_policy']:
+            raise ValueError('Extracted facts/policy output mismatch')
+    temporal=json.loads((ROOT/'results/temporal_v1_1200.json').read_text())
+    for run in temporal['runs']:
+        key=f"gliclass_{run['arm']}_seed{run['seed']}"
+        if contrast_metrics(rows,[r['predictions'][key] for r in exported])!=run['contrasts']:raise ValueError('Example contrasts differ')
+    q=json.loads((ROOT/'results/temporal_extraction_v1.json').read_text())
+    if contrast_metrics(rows,[r['predictions']['qwen_extraction_policy'] for r in exported])!=q['contrasts']:
+        raise ValueError('Qwen example contrasts differ')
+    print('Validated all24 public synthetic inputs and recorded predictions against diagnostic aggregates.')
 
 
 if __name__=='__main__':main()

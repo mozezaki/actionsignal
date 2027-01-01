@@ -1,0 +1,720 @@
+{
+  "stage": "public_synthetic_diagnostic_examples",
+  "final_test": false,
+  "rows": 24,
+  "source_sha256": "91bb9d79fd7961a23c4cf5d7363a49d7d82989b8d389dae037f0b7548033c4a6",
+  "prediction_sha256": {
+    "gliclass_general_seed42": "b4b52cf620d89abe0487aefca8aa15bd120b182ba1ca1d7ae43e5c40b23590c2",
+    "gliclass_general_seed123": "3e52b055b59d68d1f8dbd58e4f1bc13c50d0260eb494ffd03ca654a70ffec799",
+    "gliclass_general_seed2026": "3e52b055b59d68d1f8dbd58e4f1bc13c50d0260eb494ffd03ca654a70ffec799",
+    "gliclass_targeted_seed42": "d0bd1681ba3e1c41f53a80f1baa16bc3d5621efdbd17714747cce3fcff38a5c8",
+    "gliclass_targeted_seed123": "ad629853a40a26ca20e1af4b8f57298ff89ce52e986020d648d356c8757fa967",
+    "gliclass_targeted_seed2026": "d0bd1681ba3e1c41f53a80f1baa16bc3d5621efdbd17714747cce3fcff38a5c8",
+    "qwen_extraction_policy": "1aa231b36c1ed408977d2098e72f5e7eab666ba171dfd355aa19359099a21ce8"
+  },
+  "examples": [
+    {
+      "id": "temporal_v1_audio_licence_49h",
+      "family": "temporal_v1_audio_licence",
+      "variant": "49h",
+      "language": "en",
+      "subject": "Museum audio licence",
+      "text": "To retain permission to use the museum audio guide, you must return the signed licence by 12 January 2027 at 16:30 (UTC+02:00).",
+      "received_at": "2027-01-10T15:30:00+02:00",
+      "policy_label": "non_urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "non_urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "you must return the signed licence",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "by 12 January 2027 at 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-10T15:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_audio_licence_48h",
+      "family": "temporal_v1_audio_licence",
+      "variant": "48h",
+      "language": "en",
+      "subject": "Museum audio licence",
+      "text": "To retain permission to use the museum audio guide, you must return the signed licence by 12 January 2027 at 16:30 (UTC+02:00).",
+      "received_at": "2027-01-10T16:30:00+02:00",
+      "policy_label": "urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "you must return the signed licence",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "by 12 January 2027 at 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-10T16:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_audio_licence_47h",
+      "family": "temporal_v1_audio_licence",
+      "variant": "47h",
+      "language": "en",
+      "subject": "Museum audio licence",
+      "text": "To retain permission to use the museum audio guide, you must return the signed licence by 12 January 2027 at 16:30 (UTC+02:00).",
+      "received_at": "2027-01-10T17:30:00+02:00",
+      "policy_label": "urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "you must return the signed licence",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "by 12 January 2027 at 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-10T17:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_audio_licence_missing_receipt",
+      "family": "temporal_v1_audio_licence",
+      "variant": "missing_receipt",
+      "language": "en",
+      "subject": "Museum audio licence",
+      "text": "To retain permission to use the museum audio guide, you must return the signed licence by 12 January 2027 at 16:30 (UTC+02:00).",
+      "received_at": null,
+      "policy_label": "unclear",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "non_urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "unclear"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "you must return the signed licence",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "by 12 January 2027 at 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": null
+      }
+    },
+    {
+      "id": "temporal_v1_audio_licence_optional_decoy",
+      "family": "temporal_v1_audio_licence",
+      "variant": "optional_decoy",
+      "language": "en",
+      "subject": "Museum audio licence",
+      "text": "Urgent reminder: the optional museum audio guide survey closes on 12 January 2027 at 16:30 (UTC+02:00). Participation is entirely optional.",
+      "received_at": "2027-01-12T15:30:00+02:00",
+      "policy_label": "non_urgent",
+      "predictions": {
+        "gliclass_general_seed42": "non_urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "non_urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "non_urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "optional",
+        "action_evidence": "Participation is entirely optional",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "closes on 12 January 2027 at 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-12T15:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_audio_licence_resolved",
+      "family": "temporal_v1_audio_licence",
+      "variant": "resolved",
+      "language": "en",
+      "subject": "Museum audio licence",
+      "text": "Your signed museum audio guide licence has been accepted. No further action is required.",
+      "received_at": "2027-01-12T15:30:00+02:00",
+      "policy_label": "non_urgent",
+      "predictions": {
+        "gliclass_general_seed42": "non_urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "non_urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "non_urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "none",
+        "action_evidence": "No further action is required",
+        "deadline_at": null,
+        "deadline_evidence": null,
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-12T15:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_auction_form_49h",
+      "family": "temporal_v1_auction_form",
+      "variant": "49h",
+      "language": "en",
+      "subject": "Cactus auction paperwork",
+      "text": "Your cactus auction entry requires a completed ownership form. Submit it by 12 January 2027 at 16:30 (UTC+02:00) to keep your entry valid.",
+      "received_at": "2027-01-10T15:30:00+02:00",
+      "policy_label": "non_urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "non_urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "Your cactus auction entry requires a completed ownership form. Submit it by 12 January 2027 at 16:30 (UTC+02:00) to keep your entry valid.",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "Submit it by 12 January 2027 at 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-10T15:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_auction_form_48h",
+      "family": "temporal_v1_auction_form",
+      "variant": "48h",
+      "language": "en",
+      "subject": "Cactus auction paperwork",
+      "text": "Your cactus auction entry requires a completed ownership form. Submit it by 12 January 2027 at 16:30 (UTC+02:00) to keep your entry valid.",
+      "received_at": "2027-01-10T16:30:00+02:00",
+      "policy_label": "urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "Your cactus auction entry requires a completed ownership form. Submit it by 12 January 2027 at 16:30 (UTC+02:00) to keep your entry valid.",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "Submit it by 12 January 2027 at 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-10T16:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_auction_form_47h",
+      "family": "temporal_v1_auction_form",
+      "variant": "47h",
+      "language": "en",
+      "subject": "Cactus auction paperwork",
+      "text": "Your cactus auction entry requires a completed ownership form. Submit it by 12 January 2027 at 16:30 (UTC+02:00) to keep your entry valid.",
+      "received_at": "2027-01-10T17:30:00+02:00",
+      "policy_label": "urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "Your cactus auction entry requires a completed ownership form. Submit it by 12 January 2027 at 16:30 (UTC+02:00) to keep your entry valid.",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "Submit it by 12 January 2027 at 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-10T17:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_auction_form_missing_receipt",
+      "family": "temporal_v1_auction_form",
+      "variant": "missing_receipt",
+      "language": "en",
+      "subject": "Cactus auction paperwork",
+      "text": "Your cactus auction entry requires a completed ownership form. Submit it by 12 January 2027 at 16:30 (UTC+02:00) to keep your entry valid.",
+      "received_at": null,
+      "policy_label": "unclear",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "non_urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "unclear"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "Your cactus auction entry requires a completed ownership form. Submit it by 12 January 2027 at 16:30 (UTC+02:00) to keep your entry valid.",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "Submit it by 12 January 2027 at 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": null
+      }
+    },
+    {
+      "id": "temporal_v1_auction_form_optional_decoy",
+      "family": "temporal_v1_auction_form",
+      "variant": "optional_decoy",
+      "language": "en",
+      "subject": "Cactus auction paperwork",
+      "text": "Urgent: an optional cactus auction feedback form closes on 12 January 2027 at 16:30 (UTC+02:00). You can skip it without affecting your entry.",
+      "received_at": "2027-01-12T15:30:00+02:00",
+      "policy_label": "non_urgent",
+      "predictions": {
+        "gliclass_general_seed42": "non_urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "non_urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "non_urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "optional",
+        "action_evidence": "an optional cactus auction feedback form",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "closes on 12 January 2027 at 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-12T15:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_auction_form_resolved",
+      "family": "temporal_v1_auction_form",
+      "variant": "resolved",
+      "language": "en",
+      "subject": "Cactus auction paperwork",
+      "text": "The ownership form for your cactus auction entry is complete and accepted. You do not need to send anything else.",
+      "received_at": "2027-01-12T15:30:00+02:00",
+      "policy_label": "non_urgent",
+      "predictions": {
+        "gliclass_general_seed42": "non_urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "non_urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "non_urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "none",
+        "action_evidence": "You do not need to send anything else",
+        "deadline_at": null,
+        "deadline_evidence": null,
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-12T15:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_observatory_roster_49h",
+      "family": "temporal_v1_observatory_roster",
+      "variant": "49h",
+      "language": "he",
+      "subject": "רשימת משתתפים במצפה",
+      "text": "כדי לשמור את המקום של הקבוצה במצפה הכוכבים, חובה לשלוח את רשימת המשתתפים עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00).",
+      "received_at": "2027-01-10T15:30:00+02:00",
+      "policy_label": "non_urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "non_urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "חובה לשלוח את רשימת המשתתפים",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-10T15:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_observatory_roster_48h",
+      "family": "temporal_v1_observatory_roster",
+      "variant": "48h",
+      "language": "he",
+      "subject": "רשימת משתתפים במצפה",
+      "text": "כדי לשמור את המקום של הקבוצה במצפה הכוכבים, חובה לשלוח את רשימת המשתתפים עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00).",
+      "received_at": "2027-01-10T16:30:00+02:00",
+      "policy_label": "urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "חובה לשלוח את רשימת המשתתפים",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-10T16:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_observatory_roster_47h",
+      "family": "temporal_v1_observatory_roster",
+      "variant": "47h",
+      "language": "he",
+      "subject": "רשימת משתתפים במצפה",
+      "text": "כדי לשמור את המקום של הקבוצה במצפה הכוכבים, חובה לשלוח את רשימת המשתתפים עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00).",
+      "received_at": "2027-01-10T17:30:00+02:00",
+      "policy_label": "urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "חובה לשלוח את רשימת המשתתפים",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-10T17:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_observatory_roster_missing_receipt",
+      "family": "temporal_v1_observatory_roster",
+      "variant": "missing_receipt",
+      "language": "he",
+      "subject": "רשימת משתתפים במצפה",
+      "text": "כדי לשמור את המקום של הקבוצה במצפה הכוכבים, חובה לשלוח את רשימת המשתתפים עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00).",
+      "received_at": null,
+      "policy_label": "unclear",
+      "predictions": {
+        "gliclass_general_seed42": "non_urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "non_urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "unclear"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "חובה לשלוח את רשימת המשתתפים",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": null
+      }
+    },
+    {
+      "id": "temporal_v1_observatory_roster_optional_decoy",
+      "family": "temporal_v1_observatory_roster",
+      "variant": "optional_decoy",
+      "language": "he",
+      "subject": "רשימת משתתפים במצפה",
+      "text": "דחוף: הסקר על הביקור במצפה הכוכבים נסגר ב-12 בינואר 2027 בשעה 16:30 (UTC+02:00). ההשתתפות בסקר היא רשות ואינה משפיעה על ההזמנה.",
+      "received_at": "2027-01-12T15:30:00+02:00",
+      "policy_label": "non_urgent",
+      "predictions": {
+        "gliclass_general_seed42": "non_urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "non_urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "non_urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "none",
+        "action_evidence": null,
+        "deadline_at": null,
+        "deadline_evidence": null,
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-12T15:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_observatory_roster_resolved",
+      "family": "temporal_v1_observatory_roster",
+      "variant": "resolved",
+      "language": "he",
+      "subject": "רשימת משתתפים במצפה",
+      "text": "רשימת המשתתפים של הקבוצה במצפה הכוכבים התקבלה ואושרה. אין צורך בפעולה נוספת.",
+      "received_at": "2027-01-12T15:30:00+02:00",
+      "policy_label": "non_urgent",
+      "predictions": {
+        "gliclass_general_seed42": "non_urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "non_urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "non_urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "none",
+        "action_evidence": "אין צורך בפעולה נוספת",
+        "deadline_at": null,
+        "deadline_evidence": null,
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-12T15:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_mosaic_catalogue_49h",
+      "family": "temporal_v1_mosaic_catalogue",
+      "variant": "49h",
+      "language": "he",
+      "subject": "קטלוג תערוכת פסיפס",
+      "text": "לצורך הכללת היצירה שלך בקטלוג תערוכת הפסיפס, נדרש אישור בכתב לנוסח התיאור. יש לשלוח את האישור עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00).",
+      "received_at": "2027-01-10T15:30:00+02:00",
+      "policy_label": "non_urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "non_urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "נדרש אישור בכתב לנוסח התיאור",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "יש לשלוח את האישור עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-10T15:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_mosaic_catalogue_48h",
+      "family": "temporal_v1_mosaic_catalogue",
+      "variant": "48h",
+      "language": "he",
+      "subject": "קטלוג תערוכת פסיפס",
+      "text": "לצורך הכללת היצירה שלך בקטלוג תערוכת הפסיפס, נדרש אישור בכתב לנוסח התיאור. יש לשלוח את האישור עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00).",
+      "received_at": "2027-01-10T16:30:00+02:00",
+      "policy_label": "urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "urgent",
+        "gliclass_general_seed2026": "urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "נדרש אישור בכתב לנוסח התיאור",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "יש לשלוח את האישור עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-10T16:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_mosaic_catalogue_47h",
+      "family": "temporal_v1_mosaic_catalogue",
+      "variant": "47h",
+      "language": "he",
+      "subject": "קטלוג תערוכת פסיפס",
+      "text": "לצורך הכללת היצירה שלך בקטלוג תערוכת הפסיפס, נדרש אישור בכתב לנוסח התיאור. יש לשלוח את האישור עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00).",
+      "received_at": "2027-01-10T17:30:00+02:00",
+      "policy_label": "urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "urgent",
+        "gliclass_general_seed2026": "urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "נדרש אישור בכתב לנוסח התיאור",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "יש לשלוח את האישור עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-10T17:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_mosaic_catalogue_missing_receipt",
+      "family": "temporal_v1_mosaic_catalogue",
+      "variant": "missing_receipt",
+      "language": "he",
+      "subject": "קטלוג תערוכת פסיפס",
+      "text": "לצורך הכללת היצירה שלך בקטלוג תערוכת הפסיפס, נדרש אישור בכתב לנוסח התיאור. יש לשלוח את האישור עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00).",
+      "received_at": null,
+      "policy_label": "unclear",
+      "predictions": {
+        "gliclass_general_seed42": "non_urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "non_urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "unclear"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "יש לשלוח את האישור עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00)",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "יש לשלוח את האישור עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": null
+      }
+    },
+    {
+      "id": "temporal_v1_mosaic_catalogue_optional_decoy",
+      "family": "temporal_v1_mosaic_catalogue",
+      "variant": "optional_decoy",
+      "language": "he",
+      "subject": "קטלוג תערוכת פסיפס",
+      "text": "דחוף: אפשר לענות על שאלון רשות בנוגע לקטלוג תערוכת הפסיפס עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00). אי מילוי השאלון לא ישפיע על הכללת היצירה.",
+      "received_at": "2027-01-12T15:30:00+02:00",
+      "policy_label": "non_urgent",
+      "predictions": {
+        "gliclass_general_seed42": "urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "urgent",
+        "gliclass_targeted_seed123": "non_urgent",
+        "gliclass_targeted_seed2026": "urgent",
+        "qwen_extraction_policy": "urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "required",
+        "action_evidence": "אפשר לענות על שאלון רשות בנוגע לקטלוג תערוכת הפסיפס עד 12 בינואר 2027",
+        "deadline_at": "2027-01-12T16:30:00+02:00",
+        "deadline_evidence": "עד 12 בינואר 2027 בשעה 16:30 (UTC+02:00)",
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-12T15:30:00+02:00"
+      }
+    },
+    {
+      "id": "temporal_v1_mosaic_catalogue_resolved",
+      "family": "temporal_v1_mosaic_catalogue",
+      "variant": "resolved",
+      "language": "he",
+      "subject": "קטלוג תערוכת פסיפס",
+      "text": "האישור שלך לנוסח התיאור בקטלוג תערוכת הפסיפס התקבל. התהליך הסתיים ואין צורך בפעולה נוספת.",
+      "received_at": "2027-01-12T15:30:00+02:00",
+      "policy_label": "non_urgent",
+      "predictions": {
+        "gliclass_general_seed42": "non_urgent",
+        "gliclass_general_seed123": "non_urgent",
+        "gliclass_general_seed2026": "non_urgent",
+        "gliclass_targeted_seed42": "non_urgent",
+        "gliclass_targeted_seed123": "non_urgent",
+        "gliclass_targeted_seed2026": "non_urgent",
+        "qwen_extraction_policy": "non_urgent"
+      },
+      "qwen_extracted_facts": {
+        "action_status": "resolved",
+        "action_evidence": "התהליך הסתיים ואין צורך בפעולה נוספת",
+        "deadline_at": null,
+        "deadline_evidence": null,
+        "explicit_immediate": false,
+        "immediate_evidence": null,
+        "contradictory": false,
+        "received_at": "2027-01-12T15:30:00+02:00"
+      }
+    }
+  ],
+  "limitations": [
+    "All24 diagnostic rows are included, not just favorable examples.",
+    "Assistant-authored synthetic policy labels; not human gold or naturally received messages.",
+    "Designed after development failures; no independent final-test claim.",
+    "Six neural predictions per row are repeated measurements, not six independent messages.",
+    "Qwen facts are model outputs, not authoritative facts. No private message bodies were read."
+  ]
+}

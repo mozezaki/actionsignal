@@ -86,6 +86,7 @@ The real-evaluation gap takes priority over further synthetic volume. No paid cl
 
 - [ ] Align README, results, figures, slides and Hebrew notes to validated evidence.
 - [ ] Show generation steps, model inputs/outputs and success/failure cases. Mark illustrative examples separately from measured predictions.
+- [x] Publish a pipeline figure and all 24 recorded synthetic diagnostic cases, including six GLiClass checkpoints and Qwen extraction outputs. Keep their synthetic, post-development provenance explicit; integrate selected examples into the final talk.
 - [ ] Verify public setup, synthetic preparation, tests, aggregate checks and inference in a clean checkout. Explain limits to reproducing private scores.
 - [ ] Check licenses, dependencies, model revisions, sample/access instructions, visual abstract, pipeline and contributions.
 - [ ] Keep private bodies, per-message predictions, secrets and unnecessary checkpoints off GitHub; publish an explicit reviewed file list.

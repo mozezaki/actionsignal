@@ -8,6 +8,10 @@ Input: subject, message and a genuine receipt timestamp where available. Output:
 
 ## Start here
 
+![ActionSignal input, model alternatives and urgency output](visuals/pipeline.svg)
+
+The branches are separate experimental systems, not an ensemble. TF-IDF and GLiClass use the matched synthetic arms; Qwen uses fixed prompts. Its extraction-plus-policy variant is not a fourth model family. The figure separates current development evidence from pending independent evaluation.
+
 - [Working final checklist](docs/ActionSignal_Final_Checklist.md)
 - [Current synthetic inventory](results/new_synthetic_inventory.json)
 - [Latest 1,200-per-arm comparison](docs/matched1200_model_comparison.md), [156-per-arm comparison](docs/matched156_model_comparison.md), and [earlier pilot](docs/reviewed_pilot_model_comparison.md)
@@ -16,6 +20,7 @@ Input: subject, message and a genuine receipt timestamp where available. Output:
 - [Receipt-time ablation](docs/receipt_masking_development_ablation.md)
 - [Real-source audit](docs/real_dataset_search.md) and [human-review preparation](docs/fresh_public_human_review.md)
 - [Final-presentation evidence draft](docs/final_evidence_draft.md)
+- [Recorded synthetic input/output and failure cases](docs/recorded_prediction_examples.md): all 24 cases and seven system/checkpoint outputs, with no private messages
 
 ## Current evidence — 30 December 2026
 
