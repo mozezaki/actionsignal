@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "pending",
+  "evaluation_scope": "not_assigned",
+  "gates": {
+    "human_review_complete": false,
+    "policy_resolved": false,
+    "privacy_audit_complete": false,
+    "family_audit_complete": false,
+    "receipt_audit_complete": false,
+    "model_and_prompt_lock_complete": false
+  },
+  "artifacts": {},
+  "evaluation_splits": {},
+  "notes": [
+    "This is a readiness marker, not an executable evaluation lock.",
+    "No placeholder paths or hashes count as approved artifacts.",
+    "59 public reserved candidates are prepared for human review; none has been imported from that page.",
+    "The source-group overlap hold and nine private reservations remain intact.",
+    "The private SMS upload was not readable as plain SQLite; no SMS rows were extracted."
+  ]
+}

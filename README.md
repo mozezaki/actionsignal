@@ -21,6 +21,7 @@ The branches are separate experimental systems, not an ensemble. TF-IDF and GLiC
 - [Receipt-time ablation](docs/receipt_masking_development_ablation.md)
 - [Real-source audit](docs/real_dataset_search.md) and [human-review preparation](docs/fresh_public_human_review.md)
 - [Next human-review step: 59 reserved candidates](docs/reserved_review_next_step.md), excluding the overlap-held candidate and preserving label blindness
+- [Final-evaluation lock contract](docs/final_lock_contract.md): required human/audit evidence; the current lock remains pending
 - [Final-presentation evidence draft](docs/final_evidence_draft.md)
 - [45-minute rehearsal plan and Hebrew practice answers](docs/presentation_rehearsal.md)
 - [Recorded synthetic input/output and failure cases](docs/recorded_prediction_examples.md): all 24 cases and seven system/checkpoint outputs, with no private messages

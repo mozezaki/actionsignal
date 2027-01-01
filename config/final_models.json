@@ -3,18 +3,18 @@
     "revision": "0bd888b6c3ef9fca5f0a9d407bddfbbc7623486b",
     "gated": false,
     "license": "apache-2.0",
-    "status": "historical_development_finetunes_completed_final_training_pending"
+    "status": "matched1200_finetunes_and_594_ai_reference_comparison_completed_final_training_pending"
   },
   "Qwen/Qwen3-4B-Instruct-2507": {
     "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
     "gated": false,
     "license": "apache-2.0",
-    "status": "historical_zero_and_three_shot_evaluated_generation_pilot_failed_final_test_pending"
+    "status": "594_ai_reference_zero_three_shot_and_extraction_completed_posthoc_whitespace_replay_recorded_final_test_pending"
   },
   "Qwen/Qwen3.5-4B": {
     "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
     "gated": false,
     "license": "apache-2.0",
-    "status": "local_inference_works_native_hebrew_generator_pilot_rejected"
+    "status": "594_ai_reference_zero_shot_classifier_completed_native_hebrew_generator_pilot_rejected_final_test_pending"
   }
 }
