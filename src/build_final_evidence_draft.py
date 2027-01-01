@@ -35,7 +35,8 @@ def main():
     files += ['real_inventory_review_followup_001','real_inventory_review_followup_002',
               'real_scale_pool_selection','synthetic_extension_600']
     for optional in ['matched1200_model_comparison','temporal_v1_1200','temporal_prediction_examples',
-                     'expanded_ai_agreement_results','qwen_expanded_agreement_results','real_inventory_review_followup_003']:
+                     'expanded_ai_agreement_results','qwen_expanded_agreement_results','real_inventory_review_followup_003',
+                     'qwen_extraction_quote_audit','qwen_whitespace_parser_ablation']:
         if (ROOT/f'results/{optional}.json').exists():files.append(optional)
     reports={n:json.loads((ROOT/f'results/{n}.json').read_text(encoding='utf-8')) for n in files}
     g=reports[files[0]];t=reports[files[1]];receipt=reports[files[2]];q=reports[files[3]]
@@ -391,6 +392,22 @@ def main():
         add('Three model families, separate predictions','APPENDIX B - PIPELINE',[],
             'זה תרשים ההשוואה, ולא אנסמבל. כל ענף מחזיר תחזית נפרדת לאותם שדות קלט. הבסיס ו-GLiClass אומנו על שתי זרועות סינתטיות תואמות. שתי האפשרויות של Qwen הן אותה משפחת מודלים: סיווג ישיר, או חילוץ עובדות עם כלל החלטה. זמן קבלה שאינו ידוע נשאר חסר. אי אפשר להסיק שהמערכת מוכנה לפריסה רק מהתרשים או מתוצאות הפיתוח.',
             seconds=0,plot='pipeline_slide.png',caption='Branches are alternatives, not an ensemble. Qwen variants share one family. Independent real evaluation remains pending.')
+    if 'qwen_whitespace_parser_ablation' in reports:
+        replay=reports['qwen_whitespace_parser_ablation'];audit=reports['qwen_extraction_quote_audit']
+        assert replay['stage']=='posthoc_whitespace_parser_ablation' and not replay['final_test']
+        strict=next(r for r in reports['qwen_expanded_agreement_results']['runs'] if r['variant']=='qwen3_extract')
+        paired=replay['paired_difference'];low,high=paired['percentile_95_interval']
+        slides[-1].update(title='A formatting failure led to a narrow replay',kicker='APPENDIX B - POST-HOC IMPROVEMENT CYCLE',plot=None,
+            table=[['Same saved model responses','Strict parser','Whitespace replay'],
+                ['Macro-F1 agreement',f"{strict['agreement_macro_f1']:.3f}",f"{replay['metrics']['agreement_macro_f1']:.3f}"],
+                ['Urgent recall',f"{strict['per_class']['urgent']['recall']:.3f}",f"{replay['metrics']['per_class']['urgent']['recall']:.3f}"],
+                ['Invalid outputs',str(strict['invalid_outputs']),str(replay['metrics']['invalid_outputs'])],
+                ['Formerly valid predictions changed','-','0 / 468']],
+            widths=[6.0,3.0,3.0],
+            caption=f"Post-hoc choice; no model rerun. Paired difference {paired['point_difference']:+.3f}, 95% group interval [{low:+.3f}, {high:+.3f}]. Original scores stay unchanged.",
+            notes='זהו נספח על שיפור הנדסי שנבחר אחרי שראינו את התוצאות, ולא ניסוי אישור עצמאי. מתוך 122 כשלים בציטוט ראיות, 93 התאימו אחרי איחוד רווחים ומעברי שורה בלבד. הקפאנו כלל מצומצם לפני חישוב הציון החדש: איחוד רווחים בלי שינוי אותיות, תאריכים או משמעות. לא הרצנו את המודל מחדש; השתמשנו באותן תשובות שמורות. 86 פלטים הפכו לתקינים, אבל רק 54 מהם הסכימו עם תווית העוזר. שבעה מקרים חשפו שגיאות אימות נוספות. כל 468 התחזיות שהיו תקינות קודם נשארו זהות. הציון 0.671 הוא עדיין הסכמה עם תוויות AI על דאטה שכבר נבדק, ואינו מחליף את 0.602 בטבלת הפרוטוקול המקורי. צריך לבדוק את השינוי באופן עתידי על מדגם עצמאי.')
+        slides[14]['body'][2]='Post-hoc whitespace replay: 126 to 40 rejections; independent validation pending.'
+        slides[14]['notes']+=' בבדיקת המשך מצומצמת, איחוד רווחים בראיות הוריד את מספר הפסילות ל-40 בלי לשנות אף תחזית תקינה קודמת. זהו שיפור הנדסי לאחר ניתוח התוצאות; הפרוטוקול המקורי והציונים שלו נשמרים. פירוט מופיע בנספח ב.'
     prs=Presentation();prs.slide_width=Inches(W);prs.slide_height=Inches(H)
     def rgb(c):return RGBColor.from_string(c.lstrip('#'))
     with PdfPages(out/'ActionSignal_Final_Evidence_Draft.pdf') as pdf:

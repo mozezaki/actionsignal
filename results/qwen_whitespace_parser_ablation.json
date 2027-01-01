@@ -1,0 +1,211 @@
+{
+  "stage": "posthoc_whitespace_parser_ablation",
+  "final_test": false,
+  "independent_human_gold": false,
+  "model_rerun": false,
+  "original_predictions_modified": false,
+  "reference_labels_modified": false,
+  "plan_sha256": "0f72f1a149d40e311d63e9cab0ebd7e8314764654ba1ace33bd11fc9319a434f",
+  "strict_variant": "qwen3_extract",
+  "reference_rows": 594,
+  "comparison_groups": 135,
+  "metrics": {
+    "rows": 594,
+    "agreement_macro_f1": 0.6714567500013873,
+    "agreement_accuracy": 0.6683501683501684,
+    "per_class": {
+      "urgent": {
+        "precision": 0.6630434782608695,
+        "recall": 0.7011494252873564,
+        "f1-score": 0.6815642458100558,
+        "support": 87
+      },
+      "non_urgent": {
+        "precision": 0.7023809523809523,
+        "recall": 0.8428571428571429,
+        "f1-score": 0.7662337662337663,
+        "support": 280
+      },
+      "unclear": {
+        "precision": 0.7936507936507936,
+        "recall": 0.44052863436123346,
+        "f1-score": 0.56657223796034,
+        "support": 227
+      }
+    },
+    "invalid_outputs": 40,
+    "confusion_matrix": [
+      [
+        61,
+        5,
+        8,
+        13
+      ],
+      [
+        17,
+        236,
+        18,
+        9
+      ],
+      [
+        14,
+        95,
+        100,
+        18
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "strict_agreement_macro_f1": 0.6019160173582498,
+  "strict_invalid_outputs": 126,
+  "valid_predictions_preserved": 468,
+  "transitions": {
+    "non_urgent -> non_urgent": 321,
+    "invalid -> unclear": 46,
+    "invalid -> urgent": 25,
+    "urgent -> urgent": 67,
+    "unclear -> unclear": 80,
+    "invalid -> invalid": 40,
+    "invalid -> non_urgent": 15
+  },
+  "remaining_structural_errors": {
+    "nonliteral_evidence": 29,
+    "immediate_evidence_mismatch": 2,
+    "deadline_evidence_mismatch": 7,
+    "invalid_deadline": 2
+  },
+  "paired_difference": {
+    "point_difference": 0.06954073264313732,
+    "percentile_95_interval": [
+      0.04024733069396478,
+      0.10097438555582652
+    ]
+  },
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 42,
+    "unit": "comparison_group",
+    "interval": "percentile_95"
+  },
+  "prediction_sha256": "93a9b0a2c2faa5048075d1439c5a1b3b8facf5fb5634e37fca674885f231530a",
+  "source_slices": {
+    "user_supplied_enron_csv": {
+      "rows": 366,
+      "agreement_macro_f1": 0.6813943505865319,
+      "agreement_accuracy": 0.6666666666666666,
+      "per_class": {
+        "urgent": {
+          "precision": 0.671875,
+          "recall": 0.7288135593220338,
+          "f1-score": 0.6991869918699187,
+          "support": 59
+        },
+        "non_urgent": {
+          "precision": 0.7065217391304348,
+          "recall": 0.7784431137724551,
+          "f1-score": 0.7407407407407407,
+          "support": 167
+        },
+        "unclear": {
+          "precision": 0.7473684210526316,
+          "recall": 0.5071428571428571,
+          "f1-score": 0.6042553191489362,
+          "support": 140
+        }
+      },
+      "invalid_outputs": 23,
+      "confusion_matrix": [
+        [
+          43,
+          2,
+          7,
+          7
+        ],
+        [
+          14,
+          130,
+          17,
+          6
+        ],
+        [
+          7,
+          52,
+          71,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "NUS English 2015 XML": {
+      "rows": 228,
+      "agreement_macro_f1": 0.6447941888619856,
+      "agreement_accuracy": 0.6710526315789473,
+      "per_class": {
+        "urgent": {
+          "precision": 0.6428571428571429,
+          "recall": 0.6428571428571429,
+          "f1-score": 0.6428571428571429,
+          "support": 28
+        },
+        "non_urgent": {
+          "precision": 0.6973684210526315,
+          "recall": 0.9380530973451328,
+          "f1-score": 0.8,
+          "support": 113
+        },
+        "unclear": {
+          "precision": 0.9354838709677419,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.4915254237288136,
+          "support": 87
+        }
+      },
+      "invalid_outputs": 17,
+      "confusion_matrix": [
+        [
+          18,
+          3,
+          1,
+          6
+        ],
+        [
+          3,
+          106,
+          1,
+          3
+        ],
+        [
+          7,
+          43,
+          29,
+          8
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "No change to trained checkpoints, prompts, raw responses, received_at, deadlines or original real labels.",
+    "All 468 formerly valid predictions must remain identical.",
+    "Report remaining invalid outputs and all three class metrics.",
+    "Never substitute the ablation result for the original fixed-protocol result.",
+    "AI-reference agreement and conditional bootstrap do not establish independent accuracy.",
+    "Specified after observing strict results and the rejected-quote audit; not an independent confirmatory test.",
+    "A literal normalized quote does not establish correct semantic interpretation."
+  ]
+}

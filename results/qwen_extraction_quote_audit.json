@@ -1,0 +1,56 @@
+{
+  "stage": "posthoc_rejected_evidence_format_audit",
+  "final_test": false,
+  "independent_human_gold": false,
+  "model_rerun": false,
+  "predictions_modified": false,
+  "reference_labels_modified": false,
+  "parser_modified": false,
+  "rescored": false,
+  "new_accepted_rows": 0,
+  "reference_rows": 594,
+  "invalid_outputs": 126,
+  "structural_errors": {
+    "nonliteral_evidence": 122,
+    "deadline_evidence_mismatch": 2,
+    "invalid_deadline": 2
+  },
+  "quote_rejection_rows": 122,
+  "row_categories": {
+    "whitespace_only": 93,
+    "unicode_or_case_normalization": 4,
+    "not_matched_after_normalization": 25
+  },
+  "field_categories": {
+    "action_evidence": {
+      "whitespace_only": 90,
+      "not_matched_after_normalization": 22,
+      "strict_match": 6,
+      "unicode_or_case_normalization": 4
+    },
+    "deadline_evidence": {
+      "strict_match": 110,
+      "not_matched_after_normalization": 3,
+      "whitespace_only": 9
+    },
+    "immediate_evidence": {
+      "strict_match": 107,
+      "whitespace_only": 12,
+      "unicode_or_case_normalization": 1,
+      "not_matched_after_normalization": 2
+    }
+  },
+  "prediction_sha256": "b7579c5b57f6ca2a55669eb314f2900e6b4ca3218f109d8654117e8fd88a96ee",
+  "reference_sha256": "ea1f3a7f6739f79df92c2b3edba72fad7f89f72d8bcd94e4dc0193c7d04aaf1c",
+  "comparison_sha256": "ac3946a271d052bab40adf14321634287e39e1b15f900576fa6803fb4e372cd4",
+  "runner_sha256": "98b02f4560d0d9aa13af17868424e7a65c6586f86ef3e10c5a901835319d2b70",
+  "limitations": [
+    "Post-hoc diagnosis after observing the 126 failures; not a preregistered repair experiment.",
+    "A normalized string match does not establish semantic correctness or policy validity.",
+    "Whitespace and Unicode/case checks preserve subject and body as separate sources.",
+    "Not matched is not proof of hallucination: paraphrase, partial quotations or redaction may also explain a mismatch.",
+    "The strict parser stops at its first error; a quote-format difference may coexist with later validation failures.",
+    "All original 126 invalid outputs remain invalid in the published comparison.",
+    "Only aggregate counts are published; source text, quotes and row identifiers remain private."
+  ]
+}

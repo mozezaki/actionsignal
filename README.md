@@ -27,6 +27,7 @@ The branches are separate experimental systems, not an ensemble. TF-IDF and GLiC
 - [Split-group audit](docs/real_split_group_audit_20270101.md): 267 inherited groups after the latest review; one possible reserved overlap remains held
 - [New 594-message AI-reference comparison](docs/expanded_ai_agreement_results.md): all twelve runs complete; exploratory agreement, not independent human-gold accuracy
 - [Four Qwen variants on the same 594 references](docs/qwen_expanded_agreement_results.md): fixed prompts, class metrics, invalid outputs and paired intervals
+- [Post-hoc whitespace-parser ablation](docs/qwen_whitespace_parser_ablation.md): diagnose and replay formatting failures; the original fixed scores remain unchanged
 - [Evaluation evidence map](docs/evaluation_evidence_map.md): what each reference set and diagnostic can establish
 - [Source distribution check](docs/source_distribution_check_20270101.md): primary-source terms and unresolved CSV release attribution
 

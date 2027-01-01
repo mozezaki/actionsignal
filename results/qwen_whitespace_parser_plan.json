@@ -1,0 +1,37 @@
+{
+  "stage": "posthoc_whitespace_parser_ablation",
+  "final_test": false,
+  "independent_human_gold": false,
+  "model_rerun": false,
+  "original_predictions_modified": false,
+  "reference_labels_modified": false,
+  "hypothesis": "Whitespace-only evidence matching can reduce formatting rejections while leaving valid predictions unchanged.",
+  "intervention": "Collapse Unicode whitespace to one ASCII space and strip edges in evidence and each separate source field; no case folding, Unicode normalization, paraphrase or retry.",
+  "motivation": "Specified after observing strict results and the rejected-quote audit; not an independent confirmatory test.",
+  "prediction_sha256": "b7579c5b57f6ca2a55669eb314f2900e6b4ca3218f109d8654117e8fd88a96ee",
+  "reference_sha256": "ea1f3a7f6739f79df92c2b3edba72fad7f89f72d8bcd94e4dc0193c7d04aaf1c",
+  "comparison_sha256": "ac3946a271d052bab40adf14321634287e39e1b15f900576fa6803fb4e372cd4",
+  "audit_sha256": "eec5bb24ecd5c295bed1bf18e152e3096f1cab46f5913173a6fe4a66dea21a2b",
+  "code_sha256": {
+    "evaluate_extraction_development.py": "9cf5a39f78b634e4a6302c50a3aabde05837aede8acdd9749b663d317524f1c1",
+    "action_policy.py": "1c3568303fa4e62175e0cd9d5236fd112957b3ffc49ec9a81392920599c6a54d",
+    "audit_qwen_extraction_failures.py": "98b02f4560d0d9aa13af17868424e7a65c6586f86ef3e10c5a901835319d2b70",
+    "summarize_expanded_ai_agreement.py": "6c0ac6692215d643b725eb2a68d7457a716b3952a6170bd00b22f7f219d0a0e5",
+    "evaluate_whitespace_parser_ablation.py": "50ebe58fdf407dbe49a65ec8e046a2fa59091ad7f3666e6131b6ab41465a05bb"
+  },
+  "reference_rows": 594,
+  "comparison_groups": 135,
+  "bootstrap": {
+    "resamples": 5000,
+    "seed": 42,
+    "unit": "comparison_group",
+    "interval": "percentile_95"
+  },
+  "constraints": [
+    "No change to trained checkpoints, prompts, raw responses, received_at, deadlines or original real labels.",
+    "All 468 formerly valid predictions must remain identical.",
+    "Report remaining invalid outputs and all three class metrics.",
+    "Never substitute the ablation result for the original fixed-protocol result.",
+    "AI-reference agreement and conditional bootstrap do not establish independent accuracy."
+  ]
+}
