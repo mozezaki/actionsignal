@@ -10,6 +10,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 from action_policy import decide
+from plan_final_generation import specs as make_specs
 
 ROOT=Path(__file__).resolve().parents[1]
 LEGACY=['final_assistant_reviewed_v1','briefed_reviewed_v1','assistant_expansion_batch2_v1',
@@ -165,6 +166,12 @@ def main():
         sources.append(dict(batch=name,sha256=hashlib.sha256(raw).hexdigest()))
     assert len(old)==312
     specs_path=ROOT/'data/generated/final_v1/generation_specs.jsonl'
+    # The original frozen plan used Windows CRLF. Preserve its exact bytes on Linux too.
+    if not specs_path.exists():
+        planned=(''.join(json.dumps(r)+'\r\n' for r in make_specs())).encode('utf-8')
+        specs_path.parent.mkdir(parents=True,exist_ok=True)
+        specs_path.write_bytes(planned)
+    assert hashlib.sha256(specs_path.read_bytes()).hexdigest()=='a7721960016d44acb954d26b59e35b956d6846b23a2af835fcaed126f3dab93f','Generation plan changed'
     specs=[json.loads(s) for s in specs_path.read_text(encoding='utf-8').splitlines()]
     used={r['id'] for r in old}
     fresh=[render(s) for s in specs if s['id'] not in used]
