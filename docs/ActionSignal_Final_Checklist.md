@@ -99,13 +99,14 @@ Qwen extraction-plus-policy achieved development macro-F1 0.642 versus 0.610 for
 - [ ] Lock labels, group assignments, hashes, model revisions, prompts, hyperparameters and selection rules before scoring.
 - [ ] Execute the [final evaluation protocol](final_evaluation_protocol.md), report all declared systems/seeds, invalid outputs, class support, latency and memory. Do not tune on the test and call the rerun independent.
 
-The real-evaluation gap and annotation quality take priority over further synthetic volume. The newer synthetic inventory now totals 3,000, including the separate 600-row extension. No paid cloud services without a budget. The existing evidence slides predate this expansion and still need an updated data slide after the annotation and final-split decisions.
+The real-evaluation gap and annotation quality take priority over further synthetic volume. The newer synthetic inventory now totals 3,000, including the separate 600-row extension. No paid cloud services without a budget. The evidence slides and Hebrew notes now include the expanded inventory and annotation depth, explicitly separated from the 36-message development evaluation. Final split decisions and final results remain pending.
 
 **Exposure audit update:** an automated comparison of the 38 human decisions against 142 already exposed representations flags five potential family links (4 non-urgent, 1 unclear). The 33 unflagged rows include only one urgent and no unclear messages; they are not cleared as independent test data. Labels remain unchanged. See [the updated readiness assessment](real_evaluation_readiness_update_20270101.md).
 
 ## Submission and rehearsal
 
 - [ ] Align README, results, figures, slides and Hebrew notes to validated evidence.
+- [x] Refresh the evidence draft with 2,709 real messages, 597 full-text assistant labels, 2,112 model suggestions, and the separate synthetic extension. Keep 16 main slides / 900 seconds plus two appendices; final evaluation remains open.
 - [ ] Show generation steps, model inputs/outputs and success/failure cases. Mark illustrative examples separately from measured predictions.
 - [x] Publish a pipeline figure and all 24 recorded synthetic diagnostic cases, including six GLiClass checkpoints and Qwen extraction outputs. Keep their synthetic, post-development provenance explicit; integrate selected examples into the final talk.
 - [ ] Verify public setup, synthetic preparation, tests, aggregate checks and inference in a clean checkout. Explain limits to reproducing private scores.

@@ -32,6 +32,8 @@ def main():
            'extraction_development_ablation','real_evaluation_readiness','public_real_review_progress','briefed_generation_pilot_review',
            'new_synthetic_inventory','matched156_model_comparison','fixed30_update_comparison','temporal_v1_156','temporal_extraction_v1']
     files += ['synthetic2400_manifest','synthetic2400_quality','real_email_ai_review_20270101']
+    files += ['real_inventory_review_followup_001','real_inventory_review_followup_002',
+              'real_scale_pool_selection','synthetic_extension_600']
     for optional in ['matched1200_model_comparison','temporal_v1_1200','temporal_prediction_examples']:
         if (ROOT/f'results/{optional}.json').exists():files.append(optional)
     reports={n:json.loads((ROOT/f'results/{n}.json').read_text(encoding='utf-8')) for n in files}
@@ -256,6 +258,44 @@ def main():
             ['Optional urgency decoys',range4('optional_urgency_decoy_correct'),'3/4'],
             ['All six variants correct',range4('all_six_correct'),'3/4 families']]
         slides[10]['notes']='זהו אבחון סינתטי קטן, באותן ארבע משפחות ששימשו קודם. אנו בודקים מעבר מדויק בין 49 ל-48 שעות, מידע חסר והצעות שאינן מחייבות פעולה. הטבלה מציגה את הטווח בכל ששת המודלים לאחר ההרחבה. אין להסיק מציון באבחון הזה על דיוק בעולם האמיתי.'
+    # New source inventory is development material, not the evaluation support for old scores.
+    real=reports['real_inventory_review_followup_002']
+    extension=reports['synthetic_extension_600']
+    assert real['human_approved']==0 and real['final_test_rows_added']==0
+    assert extension['training_rows_added']==0 and not extension['frozen_experiment_changed']
+    labels=real['retained_labels'];origins=real['retained_label_origins']
+    current_count=f"{real['retained_rows']:,}"
+    reviewed_count=f"{origins['assistant_full_text_review']:,}"
+    model_only_count=f"{origins['local_model_suggestion']:,}"
+    slides[3].update(table=[['Collection','Count','Interpretation'],
+        ['Frozen synthetic', '2,400','1,200/arm; used in reported training'],
+        ['Separate extension',f"{extension['rows']:,}",'50 families; outside frozen scores'],
+        ['Working real inventory',current_count,
+         f"{labels['urgent']} U / {labels['non_urgent']:,} N / {labels['unclear']:,} C; AI labels"],
+        ['Seen real evaluation','36','Reused development; supports scores below'],
+        ['Reserved candidates','60 + 9','Unread; not a certified final test']],
+        caption=f'{reviewed_count} retained real labels have assistant full-text review; {model_only_count} are model suggestions. No independent human gold.',
+        notes=f'חשוב להפריד בין המאגר שצברנו לבין ההודעות שעליהן חושבו הציונים. יש {current_count} הודעות אמיתיות במאגר העבודה, אבל התוצאות בהמשך עדיין מבוססות על 36 הודעות פיתוח מוכרות. מתוך המאגר, {reviewed_count} תוויות נבדקו בקריאה מלאה של העוזר ו-{model_only_count} הן עדיין הצעות של מודל מקומי. אלה אינן תוויות אמת עצמאיות. 600 הדוגמאות הסינתטיות החדשות הן הרחבה נפרדת ולא חלק מהניסויים שכבר הושלמו. המאגרים חופפים ולכן אסור לחבר את כל הספירות.')
+    first_follow=reports['real_inventory_review_followup_001']
+    reviewed_follow=first_follow['full_text_reviewed']+real['full_text_reviewed']
+    corrected_follow=first_follow['label_changes']+real['label_changes']
+    deferred_follow=first_follow['newly_deferred']+real['newly_deferred']
+    slides[4].update(title='Real volume is not label quality',kicker='SOURCE EXPANSION AND ANNOTATION AUDIT',body=[],
+        table=[['Stage','Evidence and limitation'],
+            ['Initial local screening','3,000 NUS/Enron messages; historical English'],
+            ['Current review depth',f'{reviewed_count} assistant-read; {model_only_count} model-only'],
+            ['Two follow-up batches',f'{reviewed_follow} read; {corrected_follow} label corrections; {deferred_follow} deferrals'],
+            ['Remaining coverage gap',f"Only {labels['urgent']} urgent; native Hebrew and independent review"]],
+        widths=[4.1,7.9],
+        caption='No invented receipt times. Source/family groups and privacy exclusions are tracked; private bodies stay off GitHub.',
+        notes='הסינון המקומי נעשה בעזרת Qwen3.5-4B, והוא מייצר הצעות תיוג ולא תוויות אמת. זהו כלי עזר לנתונים, בנפרד ממודלי ההשוואה שמופיעים בהמשך. שני סבבי ההמשך כללו 240 קריאות מלאות, ותוקנו בהם 53 תוויות שנשארו במאגר. 25 הודעות הוצאו או הושהו. לכן אי אפשר להסתפק בכמות גדולה של פלט מודל. כל 88 הדוגמאות הדחופות קיבלו קריאה מלאה של העוזר, אבל חסרות לנו הודעות עבריות אמיתיות ובדיקה בלתי תלויה. זמני קבלה חסרים נשארו חסרים; לא המצאנו תאריכים.')
+    slides[13]['table']=[['Completed evidence','Still required before final claims'],
+        [f'{current_count} real-source messages','Finish annotation, privacy and policy audit'],
+        ['2,400 trained + 600 separate synthetic','Do not attribute old scores to new data'],
+        ['Three comparison model families','Real validation and locked evaluation'],
+        ['Temporal and fixed-update diagnostics','Evidence beyond 36 reused messages']]
+    slides[13]['notes']='היעד הכמותי של יותר מאלפיים הודעות אמיתיות הושג. איכות התיוג וההערכה הסופית עדיין לא הושלמו. הרחבת הנתונים לא משנה בדיעבד את התוצאות: האימון שעליו דיווחנו השתמש ב-2,400 הודעות סינתטיות, והציון חושב על 36 הודעות פיתוח. צריך לסיים בדיקות פרטיות וקבוצות, לפתור את מדיניות הביטולים, ולנעול הערכה אמיתית לפני שמציגים טענה סופית.'
+    slides[15]['body'][2]='Next: finish annotation and Hebrew intake, freeze groups/policy, run locked evaluation.'
     main_slide_count=len(slides)
     if 'temporal_prediction_examples' in reports:
         examples={r['id']:r for r in reports['temporal_prediction_examples']['examples']}
@@ -335,6 +375,13 @@ def main():
     notes.append('<h2>תשובות קצרות לשאלות צפויות</h2><p><b>מה החידוש?</b> בדיקה מבוקרת של פעולה, מועד והקשר חסר, בדאטה דו-לשוני. לא טענת ראשוניות.</p><p><b>למה רק36 דוגמאות בהערכה?</b> זהו סט פיתוח קיים. עדיין צריך להשלים הערכה עצמאית עם יותר דוגמאות נדירות.</p><p><b>למה AI בודק את הדאטה שלו?</b> זו מגבלה מפורשת. בדיקת מבנה וביקורת של העוזר אינן תחליף לאימות אנושי עצמאי.</p><p><b>האם היעד2400 הושג?</b> לא. יש72 הודעות חדשות שאושרו לביקורת AI; כל יתר התכנון אינו דאטה שהופק.</p><p><b>האם timestamps עוזרים?</b> בממוצע בפיילוט כן, אבל האפקט לא אחיד ואינו מוכיח חישוב תאריכים תקין.</p></html>')
     notes=[n.replace('יש72 הודעות','יש312 הודעות') for n in notes]
     notes[-1]='<h2>תשובות קצרות לשאלות צפויות</h2><p><b>מה התרומה?</b> השוואה מבוקרת של דרישת פעולה, זמן ומידע חסר בשתי שפות, לצד חילוץ עובדות וכלל החלטה מפורש. אין טענת ראשוניות.</p><p><b>האם יש 2,400 דוגמאות?</b> כן. מתוכן 2,088 הן מופעים של תבניות מבוקרות. מספר השורות אינו מספר המצבים העצמאיים.</p><p><b>מי בדק את ההודעות?</b> ה-AI בדק את 99 ייצוגי האימיילים ואת הגדרות היצירה. בדיקות אוטומטיות מכסות את כל התוספת הסינתטית. אין טענה לבדיקה אנושית עצמאית.</p><p><b>האם זה מבחן סופי?</b> לא. תוצאות המודלים משתמשות ב-36 הודעות פיתוח שכבר נצפו. נדרשים סט הערכה מתועד ומגבלות ברורות.</p><p><b>האם זמני הקבלה אמינים?</b> זמני המקורות האמיתיים לא אומתו באופן עצמאי. זמני הדוגמאות הסינתטיות נכתבו כחלק מהתרחיש.</p></html>'
+    notes[-1]=('<h2>שאלות שכדאי לדעת לענות עליהן</h2>'
+        '<p><b>מה החידוש?</b> השוואה מבוקרת של ניגודי פעולה וזמן בשתי שפות, לצד אבחון טעויות. מודל חדש או מאגר גדול לבדם אינם חידוש.</p>'
+        '<p><b>כמה הודעות יש?</b> '+current_count+' במאגר האמיתי הנוכחי; 2,400 סינתטיות בניסויים ועוד 600 בהרחבה נפרדת. אין לחבר מאגרים חופפים.</p>'
+        '<p><b>כמה תוויות נבדקו?</b> '+reviewed_count+' תוויות אמיתיות קיבלו קריאה מלאה של העוזר, ו-'+model_only_count+' הן עדיין הצעות מודל. אף אחת מהקבוצות האלה אינה אמת אנושית עצמאית.</p>'
+        '<p><b>על כמה הודעות חושבו הציונים?</b> על 36 הודעות פיתוח מוכרות. המאגר החדש אינו מגדיל בדיעבד את גודל ההערכה.</p>'
+        '<p><b>אפשר להוסיף תאריכים מדומים?</b> רק כניסוי הרחבה מסומן ונפרד, בלי לשנות את זמן הקבלה המקורי. לא הוספנו תאריכים כאלה, ולא הצגנו תוצאה מהניסוי המוצע.</p>'
+        '<p><b>האם הפרויקט מוכן להגשה סופית?</b> עדיין חסרה הערכה עצמאית. המצגת מציגה ראיות פיתוח ומגבלות, ולא טענת ביצועים סופית.</p></html>')
     (out/'ActionSignal_Hebrew_Speaking_Notes_Draft.html').write_text('\n'.join(notes),encoding='utf-8')
     manifest=dict(status='evidence_draft_not_final_submission',slides=len(slides),target_seconds=sum(s['seconds'] for s in slides),
                   main_slides=main_slide_count,appendix_slides=len(slides)-main_slide_count,

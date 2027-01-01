@@ -4,7 +4,7 @@
   "target_seconds": 900,
   "main_slides": 16,
   "appendix_slides": 2,
-  "runner_sha256": "973fb7065c57d9ccaa16882f0b2a2d538508a44bcb0c493204b620f33be04e41",
+  "runner_sha256": "5bbc38342a48f1e800de1265ca5063e5eb10292de8481630cea1db3f232b7648",
   "source_hashes": {
     "gliclass_reviewed_pilot_multiseed": "4b168cb17ca65fb1288730dd8f323aa294b9b4d36f1d24f5d76548193db35e2a",
     "reviewed_pilot_model_comparison": "84da72acda89b1305c0da41e2fcc86379dd54939d81a46385597a8e646e96df8",
@@ -21,6 +21,10 @@
     "synthetic2400_manifest": "45aec17ad40313ce4798a0067ba86aa700572d2bcefff732c44e4ba2551f452d",
     "synthetic2400_quality": "4fbd537a0e975e3f6bc0e30bb558f0f9db82954c0dc798e732fc31ada275bba3",
     "real_email_ai_review_20270101": "aea38251a2a052d9b7dc55be8e1ae7c14ef7cf497673ccb2cb676fd32bea36b6",
+    "real_inventory_review_followup_001": "599e7222c3abb02007ac131933bac48e1ea3baa41158e2f8f847e8c0c6cb1e55",
+    "real_inventory_review_followup_002": "5575f629a38ce3c3b94f2df61e6cb43bb9d2c70676bc4a15388fa9352a98ee42",
+    "real_scale_pool_selection": "f5ce4f624b1dbd4beddaa3fa0140943a1533c7d6d80d6cd118aae10fffd691a5",
+    "synthetic_extension_600": "494b6d670daacb89bee11ba17489501dfd951fdf86058e815cbb921ba70ebb9f",
     "matched1200_model_comparison": "a9302598e08a45e5cfb0628a7fcaf7be1e37f14325e6d9a4eb1c91fdf561c5ea",
     "temporal_v1_1200": "b5d585d2ca3d00f9fea0b7881dec16c3aab0bd617985ff0386573db1e3e5ca76",
     "temporal_prediction_examples": "e58d770e7dbe2f0f81ad00eaca6060fa7f15b6d19f8ba6c515907ef14470bf9a"
@@ -28,8 +32,8 @@
   "private_message_bodies_read": false,
   "final_test_results": false,
   "artifacts": {
-    "ActionSignal_Final_Evidence_Draft.pdf": "eb6d90287df656b53bd84414f1f5fb518e8fc25bd9cee8de20855adc2b821d87",
-    "ActionSignal_Final_Evidence_Draft.pptx": "5c52a09426d5b18420337b8ce92c9ebe7c64544f59482306d40cbea4dd46afb5",
-    "ActionSignal_Hebrew_Speaking_Notes_Draft.html": "0db8a542e35ff93f3f347e9d563169600fe57a6162630e8ce87c0f22b4ba12b7"
+    "ActionSignal_Final_Evidence_Draft.pdf": "2e8f9fa28592113fda48789dad5801ae92eafa9845294a3fdb986142d510816d",
+    "ActionSignal_Final_Evidence_Draft.pptx": "f7d0ed7b272f4f3eee53d040239a614d5ece4e913648507f279de218f2a82ce6",
+    "ActionSignal_Hebrew_Speaking_Notes_Draft.html": "d25ad9dda72b16cf1e95740ecd11f72e93ec89c98da0087922872fb589b02db1"
   }
 }
