@@ -78,7 +78,7 @@ Qwen extraction-plus-policy achieved development macro-F1 0.642 versus 0.610 for
 ## Data and final-evaluation gates
 
 - [x] Locate and audit all desktop downloads, duplicate archives and overlap with existing sources. [Report](downloaded_datasets_review_20270101.md).
-- [ ] Complete download URL/release/license verification before redistribution; CSV attribution remains provisional.
+- [ ] Complete download URL/release/license verification before redistribution; CSV attribution remains provisional. Primary distribution pages were rechecked on 1 January; [documented evidence and remaining gaps](source_distribution_check_20270101.md).
 - [x] Read and sort the first 60 diverse Enron candidates; preserve AI-label provenance and exposure ledger.
 - [x] Complete the 270-row Enron shortlist: 266 full-text reviews and four family-screen exclusions.
 - [x] Exceed Daniel's 2,000-real-message volume target with 2,565 provisional representatives from a screened 3,000-row pool. This is our target, not an additional professor requirement.

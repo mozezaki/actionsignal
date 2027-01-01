@@ -25,6 +25,8 @@ The branches are separate experimental systems, not an ensemble. TF-IDF and GLiC
 - [Updated real-evaluation readiness](docs/real_evaluation_readiness_update_20270101.md): potential exposure links and remaining class-coverage gaps
 - [Current split-group audit](docs/real_split_group_audit_20270101.md): 268 conservative groups; one possible reserved overlap held for review
 - [New 594-message AI-reference comparison](docs/expanded_ai_agreement_results.md): all twelve runs complete; exploratory agreement, not independent human-gold accuracy
+- [Evaluation evidence map](docs/evaluation_evidence_map.md): what each reference set and diagnostic can establish
+- [Source distribution check](docs/source_distribution_check_20270101.md): primary-source terms and unresolved CSV release attribution
 
 ## Current evidence - 1 January 2027
 
