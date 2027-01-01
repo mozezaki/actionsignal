@@ -82,6 +82,8 @@ Qwen extraction-plus-policy achieved development macro-F1 0.642 versus 0.610 for
 
 The real-evaluation gap takes priority over further synthetic volume. No paid cloud services without a budget.
 
+**Exposure audit update:** an automated comparison of the 38 human decisions against 142 already exposed representations flags five potential family links (4 non-urgent, 1 unclear). The 33 unflagged rows include only one urgent and no unclear messages; they are not cleared as independent test data. Labels remain unchanged. See [the updated readiness assessment](real_evaluation_readiness_update_20270101.md).
+
 ## Submission and rehearsal
 
 - [ ] Align README, results, figures, slides and Hebrew notes to validated evidence.

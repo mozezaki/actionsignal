@@ -21,6 +21,7 @@ The branches are separate experimental systems, not an ensemble. TF-IDF and GLiC
 - [Real-source audit](docs/real_dataset_search.md) and [human-review preparation](docs/fresh_public_human_review.md)
 - [Final-presentation evidence draft](docs/final_evidence_draft.md)
 - [Recorded synthetic input/output and failure cases](docs/recorded_prediction_examples.md): all 24 cases and seven system/checkpoint outputs, with no private messages
+- [Updated real-evaluation readiness](docs/real_evaluation_readiness_update_20270101.md): potential exposure links and remaining class-coverage gaps
 
 ## Current evidence — 30 December 2026
 
